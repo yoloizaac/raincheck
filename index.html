@@ -1543,28 +1543,35 @@ const meteo=(()=>{
    bg('past'+prev,'rainfall?date='+prev,60*minute).then(rememberRain).then(todayPaint)
   }
  }
- function core(force=false){
+ let deferred=false;
+ function details(force=false){
+  deferred=false;
+  load('humidity','relative-humidity',force?0:45000).catch(()=>null);
+  load('periods','twenty-four-hr-forecast',force?0:15*minute).catch(()=>null);
+  extras(force)
+ }
+ function complete(){if(deferred)details()}
+ function core(force=false,brief=false){
   const soft=force?0:45000;
   const fc=load('forecast','two-hr-forecast',soft),gauge=load('rain','rainfall?date='+dateSG(clock()),soft);
   load('temperature','air-temperature',soft).catch(()=>null);
-  load('humidity','relative-humidity',soft).catch(()=>null);
-  load('periods','twenty-four-hr-forecast',force?0:15*minute).catch(()=>null);
-  extras(force);
+  if(brief)deferred=true;else details(force);
   return [fc,gauge]
  }
  function samplePoint(pt){
   const g=series('rain',pt,5);
   return {rain:g,hour:historySeries(g),temp:series('temperature',pt),rh:series('humidity',pt),spd:series('speed',pt),dir:series('direction',pt),fc:forecast(pt)}
  }
- return {read,request,core,loading,samplePoint,forecast,series,history,rememberRain}
+ return {read,request,core,complete,loading,samplePoint,forecast,series,history,rememberRain}
 })();
 async function refresh(force=false){
+ if(rally.isGuest())return;
  if(updating||replay||derby.focus()&&!nowRace)return;
  force=force===true;
  const id=++req;updating=true;attempt=Date.now();$('reload').disabled=true;set('reload','Checking…');$('saveCard').disabled=true;
  if(!packet)set('state','Connecting to NEA');
  if(net)explain();
- const radar=latest(),[forecastTask,gaugeTask]=meteo.core(force);
+ const radar=latest(),[forecastTask,gaugeTask]=meteo.core(force,document.body.classList.contains('rallying'));
  todayPaint();
  try{
   const [rad,fc,rg]=await Promise.allSettled([radar,forecastTask,gaugeTask]);
@@ -2532,7 +2539,7 @@ function playRide(){
 }
 function errorHint(s){$('hint').hidden=false;set('hint',s)}
 function changeTab(journey){
- rally.close();
+ rally.close();if(!journey&&!replay)meteo.complete();
  reach.close();
  if(journey)mapAssets();
  exitDerby(journey?'#journey':'#radar');
@@ -4641,16 +4648,21 @@ const reach=(()=>{
   }
   return direct.map((s,i)=>s.path(value.end,value.alt[i]))
  }
- async function prepare(){
-  if(fullPromise)return fullPromise;
-  fullPromise=(async()=>{
-   mapAssets();
-   const [raw]=await Promise.all([packedBytes(reachPayload),mapPromise]);
+ let directory;
+ async function loadDirectory(){
+  if(!directory)directory=(async()=>{
+   const raw=await packedBytes(reachPayload);
    const compressed=new Blob([raw],{type:'application/gzip'});q('data').href=URL.createObjectURL(compressed);
    entries=JSON.parse(await new Response(compressed.stream().pipeThrough(new DecompressionStream('gzip'))).text());
-   railLines=cityData.rail;
    lookup=[...areas.map(origin),...entries.map(p=>named(p[0],p[1],p[2]))];
-  })().catch(error=>{fullPromise=null;throw error});
+  })().catch(error=>{directory=null;throw error});
+  return directory
+ }
+ async function prepare(){
+  if(!fullPromise){
+   mapAssets();
+   fullPromise=Promise.all([loadDirectory(),mapPromise]).then(()=>{railLines=cityData.rail}).catch(error=>{fullPromise=null;throw error})
+  }
   return fullPromise
  }
  let routeWorker;
@@ -5192,7 +5204,7 @@ function search(field){
   try{await navigator.clipboard.writeText(url);say('note','Link copied. It includes the destination only.')}catch{say('note',url)}
  };
  q('save').onclick=exportReach;
- return {groupData:async()=>{await prepare();return {entries,lookup,railLines,inHours}},enter,close,sync,info:()=>({open,ready:!fetching&&!!cache,count:activeRows.length,all:entries.length,stamp:latestScan,id:pick,selected:selection?.row,from:cache?.input,rail,both})}
+ return {groupData:async(placesOnly=false)=>{await (placesOnly?loadDirectory():prepare());return {entries,lookup,railLines,inHours}},enter,close,sync,info:()=>({open,ready:!fetching&&!!cache,count:activeRows.length,all:entries.length,stamp:latestScan,id:pick,selected:selection?.row,from:cache?.input,rail,both})}
 })();
 
 function groupEngine(graph,points,rail,project,nearRain){
@@ -5929,7 +5941,11 @@ function drawChoices(){
 }
 async function compareGuest(){
  if(!guestPerson||!guest)return;
- const job=++guestJob,start=net.snap(guestPerson,'walk');guestData=null;drawChoices();
+ const job=++guestJob;guestData=null;drawChoices();
+ put('gueststatus','Loading walking and MRT routes…');
+ try{await startEngine()}catch{if(job===guestJob&&guest)put('gueststatus','Routes unavailable. You can still vote.');return}
+ if(job!==guestJob||!guest)return;
+ const start=net.snap(guestPerson,'walk');
  if(!start){put('gueststatus','No walking path within 250 m. Try a nearby station.');return}
  put('gueststatus','Calculating private travel estimates…');
  let result;
@@ -6010,9 +6026,14 @@ async function enter(how){
  window.scrollTo(0,0);loadingText('Opening Singapore streets…');
  if(!packet&&!updating&&!guest)refresh();
  try{
+  if(guest){
+   const data=await reach.groupData(true);
+   if(job!==inputEpoch||!active||!guest)return;
+   entries=data.entries;names=data.lookup;inHours=data.inHours;
+   guestScreen(parseVote(hash));return
+  }
   await startEngine();if(job!==inputEpoch||!active)return;
   setReady();
-  if(guest){guestScreen(parseVote(hash));return}
   if(!roster.length)editInitial(hash!=='#group',hash==='#rally/five');
   else if(how==='#group')newOriginReset(false);
   else{renderRoster();ballotUI();run()}
@@ -6036,7 +6057,7 @@ $('rgReach').onclick=()=>{
  enter('#rally')
 };
 q('create').onclick=()=>{if(!roster.length||!shortlist.length||window.confirm('Replace the existing group and its votes?')){roster=[];shortlist=[];votes=[];enter('#group')}};
-return {enter,close,sync,info:()=>({active,guest,count:ranked.length,loading,people:roster.length,chosen,paths:paths.length,clock:latest,sample:roster.map(m=>[m.origin.name,m.via,m.limit]),shortlist,votes,position,link:shortlist.length>=2?pollLink():null,selected:chosen?.i,guests:voteChoices.length})}
+return {enter,close,sync,isGuest:()=>guest,info:()=>({active,guest,count:ranked.length,loading,people:roster.length,chosen,paths:paths.length,clock:latest,sample:roster.map(m=>[m.origin.name,m.via,m.limit]),shortlist,votes,position,link:shortlist.length>=2?pollLink():null,selected:chosen?.i,guests:voteChoices.length})}
 })();
 
 const streetReady=openStreets();
