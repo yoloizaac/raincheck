@@ -996,13 +996,18 @@ const meteo=(()=>{
   if(queue.length)timer=setTimeout(pump,Math.max(50,retryAt-t,(limits[0]||0)+10420-t))
  }
  function request(path){
-  const task=()=>new Promise((ok,fail)=>{
-   queue.push(()=>get(API+path).then(ok,e=>{
-    if(e.message==='HTTP 429')retryAt=clock()+11200;
-    fail(e)
-   }));pump();
+  const task=priority=>new Promise((ok,fail)=>{
+   const run=()=>get(API+path).then(ok,fail);
+   if(priority)queue.unshift(run);else queue.push(run);
+   pump()
   });
-  return task().catch(err=>{if(err.message==='HTTP 429')return task();if(/^HTTP 5/.test(err.message))return task();throw err})
+  return task(false).catch(err=>{
+   const blocked=err instanceof TypeError||err.name==='AbortError'||/^HTTP (429|5)/.test(err.message);
+   if(!blocked||navigator.onLine===false)throw err;
+   retryAt=Math.max(retryAt,clock()+11100+Math.floor(Math.random()*900));
+   if(!packet&&updating&&!replay)set('state','Retrying weather feeds…');
+   return task(true)
+  })
  }
  function rememberRain(a){
   if(!a||!Array.isArray(a.readings))return;
