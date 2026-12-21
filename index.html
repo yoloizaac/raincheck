@@ -690,16 +690,266 @@ body.reaching header .modes,body.reaching main>details,body.reaching main>.watch
 #rr-exact[hidden]{display:none!important}
 @media(max-width:832px){.rrlist{height:633px;max-height:660px}}
 
+#rally{--navy:#0b1c3a;--ink:#132541;--mid:#425575;--hair:#d6e2f0;--wash:#edf4fc;--blue:#144df1;--lime:#d8ff71;--teal:#047d6b}
+#rally [hidden]{display:none!important}
+body.rallying .watch,body.rallying .foot,body.rallying main>details,body.rallying header .modes{display:none!important}
+#rgTab{font-weight:760;background:#d7ff72;color:#0a2140;border-radius:24px;padding:7px 15px;white-space:nowrap}
+#rgTab[aria-pressed=true]{color:white;background:#174ee7}
+#gameTab:not([aria-pressed=true]){background:transparent;color:inherit}
+#rgHome{background:#d7ff72;color:#10244b;justify-content:center}
+#rally button,#rally select,#rally input{font-family:var(--font-sans,system-ui,sans-serif);min-height:36px;min-width:0;max-width:100%;border-radius:10px;font-size:14px}
+#rally button{padding:7px 12px;font-weight:650;justify-content:center;line-height:1.28;cursor:pointer}
+#rally button:disabled{cursor:default;opacity:.56}
+#rally button:hover:not(:disabled){box-shadow:inset 0 0 0 2px #67acff9c}
+#rally select,#rally input:not([type=checkbox]):not([type=range]){background:white;border:1px solid #c9d8eb;color:var(--ink);padding:8px 9px}
+#rally select{width:auto}#rally option{background:white;color:var(--ink)}
+#rally [type=range]{accent-color:#185ffe;margin:0;width:100%;cursor:pointer}
+.rghead,.rgline,.rgactions,.rgmaphead,.rgplayer,.rgkicker,.rgmember,.rgchoice,.rgitem,.rgpill,.rgtravel,.rgvotes,.rgcount,.rgmark{display:flex;align-items:center;gap:9px}
+.rgline,.rghead,.rgmaphead,.rgchoice,.rgitem,.rgcount,.rgplayer{justify-content:space-between}
+.rgline,.rghead,.rgactions{flex-wrap:wrap}
+.rghead{margin:12px 0 19px;align-items:end}
+.rgkicker{font:680 12px var(--font-mono,Consolas,monospace);letter-spacing:.1em}
+.rgkicker span{font:850 italic 22px 'Segoe UI',system-ui,sans-serif;letter-spacing:-1.3px;padding:2px 12px;background:#184ff0;border-radius:6px;color:white;transform:skew(-8deg)}
+#rally h1{font-size:clamp(33px,4.5vw,64px);font-weight:760;line-height:1.04;letter-spacing:-.055em;padding:0;min-height:0;margin:10px 0 8px;text-wrap:balance}
+#rally h2{font-size:clamp(18px,1.8vw,25px);line-height:1.1;letter-spacing:-.03em;margin:0}
+#rally p{margin:6px 0 10px;font-size:14px;line-height:1.45}
+#rally #rg-lead{font-size:clamp(14px,1.35vw,18px);opacity:.84;margin-bottom:0}
+#rg-example,#rg-new,#rg-create{border:1px solid var(--border,#c2ccdd);white-space:nowrap}
+#rg-new,#rg-short,#rg-link,#rg-reply,#rg-confirm{background:#1551ee;color:white}
+.rgstage,.rgdetails{display:grid;grid-template-columns:minmax(0,1fr) minmax(388px,31%);gap:14px}
+.rgmap,.rgteam,.rgbox{border-radius:21px;min-width:0}
+.rgmap{background:var(--navy);color:white;overflow:hidden;display:flex;flex-direction:column}
+.rgwindow{position:relative;flex:1;min-height:clamp(468px,38vw,730px);overflow:hidden}
+#rally #rg-canvas{position:absolute;width:100%;height:100%;inset:0;margin:0;cursor:default;touch-action:pan-y;display:block;border-radius:0}
+
+.rgmaphead,.rgmapbottom,.rgsource,#rg-load{position:absolute;pointer-events:none}
+.rgmaphead{top:14px;left:14px;right:14px}
+.rgmaphead>div,.rgmaphead>span,.rgmapbottom,#rg-load{background:#081834ee;border-radius:14px;border:1px solid #abc8ff38;box-shadow:0 5px 14px #081c362e}
+.rgmaphead>div{display:flex;gap:4px;pointer-events:auto;padding:4px}
+.rgmaphead>span{font-weight:620;font-size:13px;padding:10px 14px}
+.rgmaphead button{color:white}
+#rally .rgmaphead button[aria-pressed=true]{background:#d4fd75;color:#0b1a34}
+#rg-load{top:46%;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:88%;padding:14px 17px;font-weight:630;font-size:16px;text-align:center}
+.rgmapbottom{left:16px;bottom:23px;padding:13px 16px;max-width:85%;display:grid;gap:3px}
+#rg-place{font-size:clamp(21px,2.1vw,34px);line-height:1.12;letter-spacing:-.035em;color:var(--lime)}
+#rg-meta{font-size:13px;color:#e1ecff}
+.rgsource{right:0;bottom:0;padding:2px 6px;background:#081733b5;color:#bcd2ee;font-size:10px}
+.rgplayer{border-top:1px solid #ffffff26;padding:13px 16px;gap:13px}
+.rgplayer button{flex-shrink:0;white-space:nowrap;border:1px solid #ffffff45;color:#f0faff}
+#rally .rgplayer input{accent-color:var(--lime);flex:1;width:0;min-width:20px}
+#rally #rg-play{background:var(--lime);color:#0e2241}
+.rgplayer strong{font-size:17px;font-variant-numeric:tabular-nums}
+.rgteam,.rgbox,#rg-tools{background:white;color:var(--ink);border:1px solid var(--hair);padding:17px}
+.rgteam{display:flex;flex-direction:column}
+#rally .rgteam p{font-size:13px;color:var(--mid)}
+#rg-add{font-size:13px!important;background:#e8f1ff;color:var(--blue)}
+#rg-members{display:grid;gap:7px;margin:3px 0 15px}
+.rgmember{display:grid;gap:5px;grid-template-columns:24px minmax(0,1fr) 86px 62px 21px;position:relative}
+.rgdot{display:inline-grid;place-items:center;border-radius:50%;width:24px;height:24px;font-size:13px;font-weight:800;color:#0a192c;flex-shrink:0}
+#rally .rgmember select,#rally .rgmember input{padding:8px 4px!important;width:100%;font-size:13px;min-height:39px}
+#rally .rgmember input{padding:8px!important;text-overflow:ellipsis;font-weight:570}
+#rally .rgmember .rgremove{padding:2px;color:#536a87;font-size:19px}
+.rgsuggest{position:absolute;z-index:12;left:8px;right:0;top:100%;background:white;padding:7px;border:1px solid #bccde1;border-radius:12px;box-shadow:0 11px 27px #09183229;max-height:250px;overflow:auto}
+#rally .rgsuggest button{background:white;color:#193251;display:flex;justify-content:space-between;text-align:left;width:100%;padding:9px;font-size:13px}
+.rgsuggest small{font-size:11px;flex-shrink:0}
+.rgteam label{font-size:14px;font-weight:680}
+#rg-members+.rgline{margin-top:auto}
+#rg-cap{color:#1947cc}
+#rg-deltas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px}
+#rally #rg-deltas button{background:#ecf3fc;padding:9px 4px;display:grid;gap:3px;color:#426188;font-size:13px}
+#rally #rg-deltas button[aria-pressed=true]{background:#153dce;color:white}
+#rg-deltas strong{font-size:23px;line-height:1.1;letter-spacing:-.04em}
+.rgsignal{margin:10px 0 15px;font-size:14px;line-height:1.4;color:var(--muted-foreground,#54667b)}
+#rg-tools{border-radius:14px;padding:10px 14px;margin:0 0 13px;font-size:13px;justify-content:start;gap:10px 22px}
+#rg-tools label{display:flex;align-items:center;gap:6px;font-weight:600}
+#rg-tools input[type=checkbox]{min-height:auto;accent-color:var(--blue);width:17px;height:17px}
+.rgdetails{grid-template-columns:minmax(315px,37%) minmax(0,1fr)}
+.rgbox{padding:18px}
+#rally .rgbox p,.rgbox small{font-size:13px;color:var(--mid)}
+#rally #rg-query{width:100%;margin:13px 0 8px}
+#rg-options{max-height:462px;overflow:auto;scrollbar-width:thin;display:grid;gap:6px;padding-right:3px}
+#rally .rgchoice{display:grid;width:100%;grid-template-columns:minmax(0,1fr) auto;text-align:left;gap:3px 8px;border:1px solid #d9e3f0;color:#142344;background:white;padding:10px 12px;overflow-wrap:anywhere}
+.rgchoice strong{font-size:16px}.rgchoice b{color:#1e53cf}.rgchoice small{display:block;grid-column:1/-1;font-weight:470}
+#rally .rgchoice[aria-pressed=true]{background:#eaf3ff;border-color:#508eff}
+#rg-match{color:#145bdc}
+#rally #rg-short[aria-pressed=true]{background:#e4fae6;color:#085747}
+.rgtravel{display:grid;grid-template-columns:23px minmax(115px,30%) 1fr 54px 120px;gap:10px;margin-top:8px;padding:6px 0;border-bottom:1px solid #eef2fa;font-size:14px}
+.rgtravel .rgt{font-weight:740;text-align:right}
+.rgtravel>div{display:grid;line-height:1.3;min-width:0;overflow-wrap:anywhere}
+.rgtravel small{font-size:12px;margin-top:3px}
+.rgtravel>i{height:11px;border-radius:20px;background:#e9eff5;overflow:hidden}
+.rgtravel>i i{display:block;height:100%;border-radius:20px}
+.rgtravel time{text-align:right;font-size:13px}
+#rg-compare{font-size:14px;color:#334c6b;margin:14px 0}
+#rally #rg-event,#rally #rg-create{border:1px solid #aec7eb;color:#1752d5}
+#rg-vote{margin-top:14px}
+.rgvotes{padding:12px 0;border-top:1px solid #dde7f3;flex-wrap:wrap}
+#rally .rgvotes button{min-width:34px;padding:7px;border:1px solid #cbd9ed;background:#f6f9ff;color:var(--ink)}
+#rally .rgvotes [aria-pressed=true]{background:#104fee;color:white}
+#rally .rgvotes button:first-child{flex:1;min-width:145px;text-align:left;justify-content:start}
+#rg-tally{color:#095747;font-weight:650}#rg-guest{max-width:880px;margin:30px auto}
+#rg-guestorigin{position:relative;margin:15px 0}
+#rally #rg-guestorigin input{width:100%}
+#rally .rg-venueBtn{width:100%;background:#eef5ff;color:#112446;display:grid;text-align:left;justify-content:start;gap:5px;padding:14px 18px;font-size:17px}
+#rally .rg-venueBtn[aria-pressed=true]{box-shadow:inset 0 0 0 2px #1652ed;background:#d8f9e6}
+#rally .rgpill{margin-bottom:10px}
+#rg-message{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:100;background:#091e41;color:white;padding:12px 18px;border-radius:15px;max-width:92%;width:max-content;overflow-wrap:anywhere;box-shadow:0 4px 17px #1116}
+#rg-message:empty{display:none}
+@media(max-width:1160px){header .navmode{flex-wrap:wrap}header .navmode button{padding:6px 10px;font-size:13px}.rgstage{grid-template-columns:minmax(0,1fr) 355px}.rgteam,.rgbox{padding:13px}.rgmember{grid-template-columns:23px minmax(0,1fr) 76px 58px 21px}.rgmaphead{left:9px;right:9px}.rgtravel{grid-template-columns:23px minmax(86px,1fr) 1fr 54px 101px}}
+@media(max-width:980px){header{flex-wrap:wrap}.navmode{order:3;width:100%;justify-content:space-between}.rgstage,.rgdetails{grid-template-columns:minmax(0,1fr)}.rgwindow{min-height:clamp(365px,62vw,595px)}#rg-members{grid-template-columns:1fr 1fr;gap:7px 15px}.rgplayer{padding:10px 12px}.rghead{margin:10px 0}.rgbox{padding:15px}}
+@media(max-width:785px){#rg-members{grid-template-columns:1fr}.rgwindow{min-height:400px}.rgmaphead>span{font-size:12px}.rgtravel{grid-template-columns:23px minmax(85px,1fr) .8fr 52px 102px;gap:7px}.rgmapbottom{left:10px;bottom:21px;padding:10px 13px}}
+@media(max-width:610px){
+header .navmode,.navmode{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px!important}
+header .navmode button,#reachTab,#rgTab,#gameTab{font-size:11px!important;white-space:nowrap;padding:5px 1px!important;min-height:31px}
+#rally h1{font-size:32px}.rghead{align-items:start;gap:4px}.rgkicker{font-size:10px;letter-spacing:.06em}
+.rgkicker span{font-size:17px}.rghead .rgactions{width:100%;margin:5px 0}
+.rghead button{flex:1}.rghead .rgactions button,#rally .rgplayer button{font-size:12px;padding:7px 9px}
+.rgwindow{min-height:360px}.rgplayer{gap:7px}.rgplayer strong{font-size:14px}.rgplayer button{min-width:64px!important}#rg-play{min-width:82px!important}
+.rgmaphead>span{font-size:11px;padding:9px}.rgmaphead{top:9px}
+#rally .rgmaphead button{padding:5px 9px;font-size:12px;min-height:30px}
+.rgstage,.rgdetails{gap:9px}.rgteam,.rgbox{padding:12px}.rgmember{grid-template-columns:22px minmax(0,1fr) 77px 57px 20px;gap:3px}
+#rally .rgmember select,#rally .rgmember input{font-size:12px}#rally #rg-tools{display:grid;gap:8px}
+#rg-tools label{justify-content:space-between;flex-wrap:wrap}#rg-tools label:has([type=checkbox]){justify-content:start}
+.rgtravel{grid-template-columns:24px minmax(0,1fr) 55px 90px;font-size:13px}.rgtravel>i{display:none}.rgtravel time{font-size:12px}
+#rg-options{max-height:296px}
+#rg-meta{font-size:12px}.rgvotes{gap:5px}
+#rally .rgvotes button:first-child{flex-basis:100%}
+#rally #rg-vote .rgvotes button{min-width:26px;font-size:12px}
+}
+#rg-weather{margin:0 0 14px;padding:14px 17px}
+#rg-signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:6px;margin:12px 0}
+#rally #rg-signals button{display:grid;grid-template-columns:20px minmax(0,1fr);text-align:left;align-items:center;gap:4px 5px;min-width:0;padding:9px 7px;border:1px solid #d6e1f3;color:var(--ink);background:#f3f8ff;font-size:13px}
+#rg-signals i{font-size:12px;width:20px;line-height:20px;font-weight:790;font-style:normal;color:#0b1933;text-align:center;border-radius:50%}
+#rg-signals b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rg-signals small{grid-column:1/-1;font-weight:500;font-size:12px}
+#rally #rg-signals .rgalert{background:#fff0e5;border-color:#ffc995}
+#rally #rg-signals [aria-pressed=true]{box-shadow:inset 0 0 0 2px #2763f3;background:#eaf2ff}
+#rg-weather .rgcheck{border-top:1px solid #d6e3f3;padding-top:11px}
+#rg-weather .rgcheck>div{flex:1 1 380px}
+#rally #rg-track{margin:2px 0}
+#rg-full{color:#1749c1;background:#edf4ff;white-space:nowrap}
+@media(max-width:650px){
+ #rg-weather{padding:12px}
+ #rg-signals{display:flex;overflow:auto;scroll-snap-type:x proximity;padding-bottom:4px}
+ #rally #rg-signals button{flex:0 0 136px;scroll-snap-align:start}
+ #rg-weather .rgcheck>div{flex:1 0 100%}
+}
+
+#rally .rgpill a{white-space:nowrap}
+#rg-flex{background:#0d2345;color:white;margin-bottom:14px;border-color:#143053}
+#rally #rg-flex p{color:#d5e5ff}
+#rg-flexpanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,29%);align-items:end;gap:16px}
+#rg-steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+#rally #rg-steps button{color:white;background:#193962;min-width:0;padding:7px 4px;border:1px solid #2d4c76;display:grid;grid-template-rows:auto 36px auto;gap:4px}
+#rally #rg-steps button[aria-pressed=true]{background:#214b76;border-color:#d8ff71}
+#rg-steps span{height:36px;display:flex;align-items:end;justify-content:center;width:100%}
+#rg-steps i{background:#53bbff;display:block;min-width:24px;width:67%;border-radius:3px 3px 0 0}
+#rg-steps button[aria-pressed=true] i{background:var(--lime)}
+#rg-steps button small{color:#c1d6ef;font-size:12px}
+#rg-gain{font:750 21px/1.1 var(--font-sans,system-ui);letter-spacing:-.025em;color:var(--lime)}
+#rg-apply{background:var(--lime);color:#0d2345}
+#rg-undo{background:#264e7a;color:white}
+#rg-flex .rgoffer{padding:10px 14px;border-radius:12px;background:#16345b}
+@media(max-width:1060px){#rg-flexpanel{grid-template-columns:minmax(0,1fr);gap:9px}.rgoffer{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rgoffer p{flex:1 1 220px}}
+@media(max-width:625px){#rg-steps{grid-auto-flow:row;grid-template-columns:repeat(var(--cols),minmax(0,1fr))}#rg-steps span{height:24px}#rally #rg-steps button{grid-template-rows:auto 24px auto}}
+
 </style></head>
 <body>
 <main>
 <header><div class="brand">
 <svg viewBox="0 0 54 48" aria-hidden="true"><circle cx="38" cy="14" r="12" fill="#ffbd15"/><path fill="#2464ff" d="M12 37a11 11 0 0 1-1-22 15 15 0 0 1 29 2 10 10 0 0 1 0 20Z"/><path d="M15 30l-6 13m18-13-6 13m18-13-6 13" stroke="#04caef" stroke-width="5.5" stroke-linecap="round"/></svg>Monsoon Atlas</div>
-<div class="navmode"><button id="radarTab" aria-pressed="true">Today</button><button id="reachTab" aria-pressed="false">Reach</button><button id="gameTab" aria-pressed="false">Derby</button><button id="cityTab" aria-pressed="false">3D city</button><button id="routeTab" aria-pressed="false">Journey</button></div><div class="modes"><button id="live" aria-pressed="true">Live now</button><button id="replay" aria-pressed="false">19 Dec replay</button></div></header>
+<div class="navmode"><button id="radarTab" aria-pressed="true">Today</button><button id="rgTab" aria-pressed="false">Group</button><button id="reachTab" aria-pressed="false">Reach</button><button id="gameTab" aria-pressed="false">Derby</button><button id="cityTab" aria-pressed="false">3D city</button><button id="routeTab" aria-pressed="false">Journey</button></div><div class="modes"><button id="live" aria-pressed="true">Live now</button><button id="replay" aria-pressed="false">19 Dec replay</button></div></header>
+<section id="rally" hidden>
+ <div id="rg-host">
+  <div class="rghead"><div><div class="rgkicker"><span>RALLY</span> SINGAPORE · GROUP PLANNER</div><h1 id="rg-title">Where can everyone meet?</h1><p id="rg-lead">Compare walking and MRT trips for up to eight people.</p></div>
+   <div class="rgactions"><button id="rg-new">New group</button><button id="rg-example">Try all eight</button></div></div>
+  <div class="rgstage">
+   <div class="rgmap">
+    <div class="rgwindow"><canvas id="rg-canvas" aria-label="Estimated travel paths from each start to the shared destination"></canvas>
+     <div class="rgmaphead"><span id="rg-stamp">Checking radar</span><div><button id="rg-rain" aria-pressed="true">Rain</button><button id="rg-fit">Island</button></div></div>
+     <div id="rg-load" role="status">Finding common ground…</div>
+     <div class="rgmapbottom"><strong id="rg-place">Eight starts</strong><span id="rg-meta">Singapore</span></div>
+     <small class="rgsource">© OpenStreetMap · LTA · NEA</small>
+    </div>
+    <div class="rgplayer"><button id="rg-play">▶ Play trips</button><input id="rg-timeline" aria-label="Time through trips" type="range" min="0" max="1000" value="1000"><strong id="rg-clock">—</strong><button id="rg-download" title="Exports a map including starting points">Save PNG</button></div>
+   </div>
+   <div class="rgteam">
+    <div class="rgline"><h2>Starting points</h2><button id="rg-add">+ Person</button></div>
+    <p>Choose walking or MRT with walking, then set each limit.</p>
+    <div id="rg-members"></div>
+    <div class="rgline"><label for="rg-limit">Set all limits</label><b id="rg-cap">40 min</b></div>
+    <input type="range" id="rg-limit" min="5" max="60" step="5" value="40">
+    <div id="rg-deltas"></div>
+   </div>
+  </div>
+  <div class="rgsignal" id="rg-note" role="status"></div>
+  <div id="rg-tools" class="rgline">
+   <label>Find <select id="rg-filter" aria-label="Place type"><option value="">All places</option><option>Food</option><option>Hawkers</option><option>Coffee</option><option>Groceries</option><option>Malls</option><option>Parks</option><option>MRT</option></select></label>
+   <label>Prioritise <select id="rg-rank" aria-label="Ranking"><option value="quick">Fastest for everyone</option><option value="sum">Least total travel</option><option value="share">Most even trips</option><option value="rain">Least radar overlap</option><option value="cover">Least open walking</option></select></label>
+   <label>Meet at (SGT) <input type="datetime-local" id="rg-when" aria-label="Meeting time in Singapore"></label>
+   <label><input type="checkbox" id="rg-open"> Listed open then</label>
+   <label><input type="checkbox" id="rg-clear"> No radar overlap</label>
+  </div>
+  <section id="rg-flex" class="rgbox" hidden>
+   <div class="rgline"><h2>Who has five minutes to spare?</h2><button id="rg-undo" hidden>Undo changes</button></div>
+   <p id="rg-applied" hidden></p>
+   <div id="rg-flexpanel">
+    <div><p>Pick how many people can add five minutes. Each bar shows the most new places that change could open up.</p><div id="rg-steps"></div></div>
+    <div class="rgoffer"><strong id="rg-gain"></strong><p id="rg-offer"></p><button id="rg-apply">Try this change</button></div>
+   </div>
+  </section>
+  <section class="rgbox" id="rg-weather">
+   <div class="rgline"><h2 id="rg-checktitle">Rain across your group</h2><small id="rg-checktime"></small></div>
+   <div id="rg-signals" role="group" aria-label="Select a pin for local conditions"></div>
+   <div class="rgline rgcheck"><div><strong id="rg-focus"></strong><p id="rg-track"></p><small id="rg-conditions"></small></div><button id="rg-full">Full forecast ↗</button></div>
+  </section>
+  <div class="rgdetails">
+   <section class="rgbox">
+    <div class="rgline"><h2>Places for everyone</h2><b id="rg-match"></b></div>
+    <input id="rg-query" type="search" placeholder="Filter by name" aria-label="Filter by place name">
+    <div id="rg-options"></div>
+   </section>
+   <section class="rgbox" id="rg-trips">
+    <div class="rgline"><h2 id="rg-destination">Pick a place</h2><button id="rg-short">+ Shortlist</button></div>
+    <p id="rg-venue"></p>
+    <div id="rg-travel"></div>
+    <div id="rg-compare"></div>
+    <div class="rgactions"><button id="rg-confirm">Copy meeting plan</button><button id="rg-event">Calendar ↓</button></div>
+   </section>
+  </div>
+  <section class="rgbox" id="rg-vote">
+   <div class="rgline"><h2>Let the group decide</h2><button id="rg-link">Copy voting link ↗</button></div>
+   <p>Shortlist up to three places. Send the link in your group chat. Friends copy their vote back to you. Tap the letters here to tally replies on this device.</p>
+   <div id="rg-ballots"></div>
+   <div id="rg-tally"></div>
+   <p id="rg-private">Links include only the time and places. Your starting points and votes stay in this tab. Saved maps show the starting points.</p>
+  </section>
+ </div>
+ <div id="rg-guest" hidden>
+  <div class="rgkicker"><span>RALLY</span> SINGAPORE · INVITATION</div>
+  <h1>Where should we meet?</h1><p id="rg-guesttime"></p>
+  <div class="rgbox">
+   <div class="rgline"><h2>Check your own trip</h2><select id="rg-guestmode" aria-label="Your travel mode"><option value="rail">Walk + MRT</option><option value="walk">Walk only</option></select></div>
+   <p>Optional. Enter a starting point to compare the trips privately. It stays in your tab.</p>
+   <div id="rg-guestorigin"></div><p id="rg-gueststatus"></p>
+   <div id="rg-picks"></div>
+   <div class="rgactions"><button id="rg-reply" disabled>Copy my vote</button><button id="rg-create">Plan another meetup</button></div>
+   <p>Paste your vote into the group chat. This page does not send or store votes online.</p>
+  </div>
+ </div>
+ <p class="rgmessage" id="rg-message" role="status"></p>
+ <details><summary>How Rally calculates a meetup</summary>
+ <p>Travel times assume 80 metres per minute on foot, four minutes per MRT boarding or change, and 2½ minutes per stop. They include straight-line gaps to the nearest mapped path. They exclude crossing waits, crowding and real departure schedules. Confirm train availability at <a href="https://www.mytransport.sg/trainstatus" target="_blank" rel="noopener">MyTransport</a>, especially at night. Leave-by times use Singapore time and round travel up to whole minutes.</p>
+ <p>Every person must fit their own limit. By default, the group minimises its longest trip, then the sum of all trips. Most even minimises the difference between the shortest and longest trip. Shelter and rain rankings minimise total open walking or current radar overlap along the fastest paths. Routes on the map use mapped footpaths and straight connections between MRT stations.</p>
+ <p>The rain check compares recent scans near every pin. When nearby rain has a consistent motion, the tracker shows its direction. Experimental arrival windows cover only the next few minutes. A missing time means the movement is unclear or the patch may pass by. The scan cannot predict conditions at a future meetup. Radar resolution is about 290 m. Unmarked cover counts as exposed. Rally includes straight walking connections in the rain score and treats them as exposed. It excludes time on trains. The rain score estimates metres of open walking under a current radar signal. A zero can also mean there was no walking. Listed hours cover simple weekly schedules only. Verify access and holiday hours before travel.</p>
+ <p>Street, shelter and business data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> under ODbL. Public datasets from <a href="https://data.gov.sg/datasets/d_418e9ac3414fd927b7405631e0a7bc82/view">NEA radar</a>, <a href="https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view">NEA hawker centres</a>, <a href="https://data.gov.sg/datasets/d_0542d48f0991541706b58059381a6eca/view">NParks</a> and <a href="https://github.com/ayaka14732/singapore-hdb-map/tree/main/data">LTA station data</a>. The route database is available in Reach.</p>
+ </details>
+</section>
+
 <section id="reach" hidden>
  <div class="rrhead">
   <div><div class="rreye"><i></i>Singapore <span id="rr-stamp">Checking radar…</span></div><h1 id="rr-title">Where can I get in 15 min?</h1></div>
-  <div class="rrtoggle" id="rr-party"><button id="rr-solo" aria-pressed="true">Just me</button><button id="rr-meet" aria-pressed="false">Meet halfway</button></div>
+  <div class="rrtoggle" id="rr-party"><button id="rr-solo" aria-pressed="true">Just me</button><button id="rr-meet" aria-pressed="false">Meet halfway</button><button id="rgReach">Group ↗</button></div>
  </div>
  <div class="rrcontrols">
   <div class="rrstarts">
@@ -957,7 +1207,7 @@ body.reaching header .modes,body.reaching main>details,body.reaching main>.watch
 <div class="kv" id="facts"><div><small id="motionLabel">Rain movement</small><strong id="motion">Checking</strong><small id="speed" class="context"></small></div>
 <div><small id="nearLabel">Nearest rain signal</small><strong id="near">Checking</strong><small class="context" id="side"></small></div>
 <div><small id="extra">NEA area forecast</small><strong id="outlook">Checking</strong><small id="period" class="context"></small></div></div>
-<div id="todayActions"><button id="reachStart">Find places within 15 min →</button><button id="fromHere">Walk to the MRT →</button><button id="keepPin" aria-pressed="false">Remember place</button></div>
+<div id="todayActions"><button id="rgHome">Plan a group meetup ↗</button><button id="reachStart">Find places within 15 min →</button><button id="fromHere">Walk to the MRT →</button><button id="keepPin" aria-pressed="false">Remember place</button></div>
 <button id="check" hidden>Check what happened next</button><p id="truth" hidden></p></div>
 <div class="atlas" id="atlas">
 <div id="focusline"></div>
@@ -2282,6 +2532,7 @@ function playRide(){
 }
 function errorHint(s){$('hint').hidden=false;set('hint',s)}
 function changeTab(journey){
+ rally.close();
  reach.close();
  if(journey)mapAssets();
  exitDerby(journey?'#journey':'#radar');
@@ -2292,6 +2543,7 @@ function changeTab(journey){
 }
 let lastPacket=null,lastExpired=false;
 function weatherChanged(){
+ rally.sync();
  reach.sync();
  atlas.citySync();
  const expired=!!(packet&&!replay&&Date.now()-packet.end>600000);
@@ -2614,7 +2866,7 @@ $('live').onclick=()=>setModeLink(false);
 $('replay').onclick=()=>setModeLink(true);
 window.addEventListener('hashchange',()=>{
  const k=location.hash;
- if(/^#(reach|meet)/.test(k)){reach.enter();return}if(k.startsWith('#derby')){showDerby();return}
+ if(/^#(group|rally|vote)/.test(k)){rally.enter();return}if(/^#(reach|meet)/.test(k)){reach.enter();return}if(k.startsWith('#derby')){showDerby();return}
  if(k==='#journey'||k==='#replay')changeTab(true);
  else if(['#city','#tour','#storm'].includes(k))atlas.openCity();
  else changeTab(false);
@@ -3325,6 +3577,7 @@ function citySync(){
  requestDraw()
 }
 function openCity(){
+ rally.close();
  reach.close();
  mapAssets(true);
  exitDerby('');
@@ -3462,7 +3715,7 @@ function go(){
 }
 async function init(){
  go();
- if(/^#(reach|meet)/.test(location.hash))reach.enter();else if(location.hash.startsWith('#derby'))showDerby();else if(location.hash==='#replay'||location.hash==='#journey')changeTab(true);
+ if(/^#(group|rally|vote)/.test(location.hash))rally.enter();else if(/^#(reach|meet)/.test(location.hash))reach.enter();else if(location.hash.startsWith('#derby'))showDerby();else if(location.hash==='#replay'||location.hash==='#journey')changeTab(true);
  else if(['#city','#tour','#storm'].includes(location.hash))openCity();
  else changeTab(false);
  try{await needCity;await mapPromise;await decodeWorld();citySync();if(location.hash==='#storm'){ui('demoStorm').click()}else if(location.hash==='#tour')ui('tour').click()}catch(e){txt('flyStatus','3D data unavailable. Journey and island radar are still available.');console.error(e)}
@@ -3692,6 +3945,7 @@ function ownWalk(){
  changeTab(true);setMode('walk');window.scrollTo(0,0)
 }
 function showDerby(mine=false,forceLive=false){
+ rally.close();
  reach.close();
  document.getElementById('daily').hidden=true;
  atlas.closeCity();pauseRide();stop();
@@ -4192,12 +4446,16 @@ function reachSolver(graph,stations,lines,projectPoint,rainAt){
  function testEdge(e,a,b,len){
   if(!last||kind[e]&8)return 0;
   if(edgeRisk[e]>=0)return edgeRisk[e];
+  return edgeRisk[e^1]=edgeRisk[e]=sampleRisk(X[a],Y[a],X[b],Y[b],len)
+ }
+ function sampleRisk(x,y,u,v,len){
+  if(!last||!len)return 0;
   let steps=Math.max(1,Math.ceil(len/25)),positive=0;
   for(let k=0;k<steps;k++){
    const f=(k+.5)/steps;
-   if(wet(X[a]+(X[b]-X[a])*f,Y[a]+(Y[b]-Y[a])*f))positive++
+   if(wet(x+(u-x)*f,y+(v-y)*f))positive++
   }
-  return edgeRisk[e^1]=edgeRisk[e]=len*positive/steps
+  return len*positive/steps
  }
  function solve(input){
   const {start,max,rail,points,radar}=input;
@@ -4220,6 +4478,7 @@ function reachSolver(graph,stations,lines,projectPoint,rainAt){
     heap[i]=b;keys[i]=price
    }
    const initial=start.gap;
+   if(input.compact)overlap[start.i]=sampleRisk(input.origin.x,input.origin.y,X[start.i],Y[start.i],initial);
    cost[start.i]=distance[start.i]=travel[start.i]=open[start.i]=initial;insert(start.i,initial);
    while(heap.length){
     const a=heap[0],price=keys[0],end=heap.pop(),val=keys.pop();let i=0;
@@ -4235,12 +4494,31 @@ function reachSolver(graph,stations,lines,projectPoint,rainAt){
     }
     if(rail&&extra.has(a))for(const link of extra.get(a)){
      const ride=a>=n&&link.b>=n&&tracks[a-n][0]!==tracks[link.b-n][0];
-     relax(a,link.b,link.d,link.gap,0,link.gap,+ride)
+     let risk=0;
+     if(input.compact&&last&&link.gap){
+      const road=a<n?a:link.b,station=stations[tracks[(a<n?link.b:a)-n][0]];
+      risk=sampleRisk(X[road],Y[road],station[1],station[2],link.gap)
+     }
+     relax(a,link.b,link.d,link.gap,risk,link.gap,+ride)
     }
    }
    return {parent,distance,open,overlap,travel,hops}
   }
-  const fast=shortest(0),cover=shortest(1.5);
+  const fast=shortest(0);
+  if(input.compact){
+   // Keep only the predecessor tree and arrival time needed for playback.
+   const metrics=new Float64Array(points.length*5).fill(Infinity);
+   for(let i=0;i<points.length;i++){
+    const [,x,y,,end,gap]=points[i],mins=(fast.distance[end]+gap)/80;
+    if(mins>max)continue;
+    const j=5*i;
+    metrics[j]=mins;metrics[j+1]=fast.travel[end]+gap;metrics[j+2]=fast.open[end]+gap;
+    metrics[j+3]=last?fast.overlap[end]+sampleRisk(X[end],Y[end],x,y,gap):NaN;metrics[j+4]=fast.hops[end];
+    if(x===input.origin.x&&y===input.origin.y)metrics.fill(0,j,j+5);
+   }
+   return {metrics,parent:fast.parent,arrival:Float32Array.from(fast.distance,v=>v/80)}
+  }
+  const cover=shortest(1.5);
   solutions=[fast,cover];
   const output=[];
   for(let i=0;i<points.length;i++){
@@ -4280,7 +4558,17 @@ function reachSolver(graph,stations,lines,projectPoint,rainAt){
   }
   return {nodes:v.reverse(),railGap}
  }
- return {solve,path}
+ function itinerary(tree,end){
+  const visits=[];
+  for(let i=end;i!==-1;i=tree.parent[i]){
+   const track=i>=n?tracks[i-n]:null;
+   const [s,l]=track||[-1,-1];
+   const x=track?stations[s][1]:X[i],y=track?stations[s][2]:Y[i];
+   visits.push([x,y,tree.arrival[i],s,l])
+  }
+  return visits.reverse()
+ }
+ return {solve,path,itinerary}
 }
 
 const reach=(()=>{
@@ -4362,12 +4650,19 @@ const reach=(()=>{
    entries=JSON.parse(await new Response(compressed.stream().pipeThrough(new DecompressionStream('gzip'))).text());
    railLines=cityData.rail;
    lookup=[...areas.map(origin),...entries.map(p=>named(p[0],p[1],p[2]))];
+  })().catch(error=>{fullPromise=null;throw error});
+  return fullPromise
+ }
+ let routeWorker;
+ async function prepareRoutes(){
+  await prepare();
+  if(!routeWorker)routeWorker=(async()=>{
    const {n,X,Y,head,next,adj,kind}=net;
    try{
     buildWorker();await call('init',{graph:{n,X,Y,head,next,adj,kind},points:entries,rail:railLines})
    }catch{if(thread)thread.terminate();thread=null}
   })();
-  return fullPromise
+  return routeWorker
  }
  function note(txt,warn=false){say('signal',txt);q('signal').classList.toggle('rrwarn',warn)}
  function busy(message){
@@ -4407,7 +4702,7 @@ const reach=(()=>{
   if(!open)return;
   const id=++ticket;choiceSeq++;reflect();stamp();busy('Tracing paths…');note('Checking connected streets and current rain…');
   try{
-   await prepare();if(id!==ticket||!open)return;
+   await prepareRoutes();if(id!==ticket||!open)return;
    const shared=entries[pendingPlace];
    const banner=q('banner');
    if(shared){
@@ -4782,6 +5077,7 @@ function search(field){
   if(people.length){q('first').value=people[0].name;q('second').value=people[1].name}
  }
  function enter(fromToday=false){
+  rally.close();
   if(replay)back();exitDerby('#reach');atlas.closeCity();pauseRide();stop();
   document.querySelector('.board').hidden=true;$('daily').hidden=true;$('journey').hidden=true;
   for(const n of ['routeTab','radarTab','cityTab','gameTab'])$(n).setAttribute('aria-pressed','false');
@@ -4896,7 +5192,851 @@ function search(field){
   try{await navigator.clipboard.writeText(url);say('note','Link copied. It includes the destination only.')}catch{say('note',url)}
  };
  q('save').onclick=exportReach;
- return {enter,close,sync,info:()=>({open,ready:!fetching&&!!cache,count:activeRows.length,all:entries.length,stamp:latestScan,id:pick,selected:selection?.row,from:cache?.input,rail,both})}
+ return {groupData:async()=>{await prepare();return {entries,lookup,railLines,inHours}},enter,close,sync,info:()=>({open,ready:!fetching&&!!cache,count:activeRows.length,all:entries.length,stamp:latestScan,id:pick,selected:selection?.row,from:cache?.input,rail,both})}
+})();
+
+function groupEngine(graph,points,rail,project,nearRain){
+ const solver=reachSolver(graph,points.slice(0,146),rail,project,nearRain);
+ let saved=[],stamp=-1;
+ function calculate(request,progress){
+  const {members,radar,clock}=request;
+  if(clock!==stamp){saved=[];stamp=clock}
+  const byOrigin=new Map(saved.map(t=>[t.key,t]));
+  saved=[];
+  const results=[];
+  for(let i=0;i<members.length;i++){
+   const {start,origin,via}=members[i];
+   const key=[origin.x,origin.y,start.i,via].join('/');
+   let row=byOrigin.get(key);
+   if(!row){
+    row=solver.solve({start,rail:via,origin,points,max:60,radar,compact:true});
+    row.key=key;byOrigin.set(key,row)
+   }
+   saved.push(row);results.push(row.metrics.slice());progress(i+1)
+  }
+  return results
+ }
+ function routes(index){return saved.map(t=>solver.itinerary(t,points[index][4]))}
+ return {calculate,routes}
+}
+function rallyRank(rows,points,members,settings){
+ const {plus,category,sort,openAt,hourCheck,radarOK,rainOnly,subset}=settings;
+ const answer=[],need=members.length;
+ for(let i=0;i<points.length;i++){
+  const venue=points[i];
+  if((category&&venue[3]!==category)||(subset&&!subset.has(i)))continue;
+  if(openAt!=null&&hourCheck(venue[6],openAt)!==true)continue;
+  let worst=0,least=61,total=0,openMeters=0,wet=0,extra=0,longest=0;
+  for(let p=0;p<need;p++){
+   const row=rows[p],j=i*5,t=row[j];
+   if(!Number.isFinite(t)){extra=Infinity;break}
+   if(t>worst){worst=t;longest=p}
+   least=Math.min(least,t);total+=t;openMeters+=row[j+2];
+   if(radarOK){wet+=row[j+3]}
+   extra=Math.max(extra,t-members[p].limit)
+  }
+  if(!Number.isFinite(extra)||extra>plus+.000001||rainOnly&&(!radarOK||wet>0))continue;
+  const difference=worst-least;
+  answer.push({i,worst,least,total,openMeters,wet:radarOK?wet:null,difference,longest,extra:Math.max(0,Math.ceil(extra-1e-6))})
+ }
+ const cmp=(a,b)=>{
+  if(sort==='sum'&&a.total!==b.total)return a.total-b.total;
+  if(sort==='share'&&a.difference!==b.difference)return a.difference-b.difference;
+  if(sort==='cover'&&a.openMeters!==b.openMeters)return a.openMeters-b.openMeters;
+  if(sort==='rain'&&radarOK&&a.wet!==b.wet)return a.wet-b.wet;
+  return a.worst-b.worst||a.total-b.total||a.i-b.i
+ };
+ return answer.sort(cmp)
+}
+// Each bit marks a traveller who needs up to five additional minutes.
+// Summing submasks counts a venue exactly once, even when several people
+// must change together. At most eight people means only 256 combinations.
+function rallyFlex(all,rows,members){
+ const n=members.length,size=1<<n,available=members.reduce((bits,m,i)=>bits|(m.limit<60?1<<i:0),0);
+ const totals=new Uint32Array(size);
+ for(const p of all){
+  if(p.extra>5)continue;
+  let required=0;
+  for(let j=0;j<n;j++)if(rows[j][p.i*5]>members[j].limit+1e-6)required|=1<<j;
+  totals[required]++
+ }
+ for(let flag=1;flag<size;flag*=2)for(let mask=flag;mask<size;mask++)if(mask&flag)totals[mask]+=totals[mask^flag];
+ const best=[];
+ for(let mask=0;mask<size;mask++){
+  if(mask&~available)continue;
+  const people=[];
+  for(let j=0;j<n;j++)if(mask&(1<<j))people.push(j);
+  const k=people.length;
+  if(!best[k]||best[k].count<totals[mask])best[k]={mask,people,count:totals[mask]}
+ }
+ return best
+}
+
+function groupBackend(){
+ let worker,direct,seq=0;
+ const pending=new Map();
+ function groupWorker(){
+  let env;
+  onmessage=e=>{
+   const {id,method,data}=e.data;
+   try{
+    let out,transfer=[];
+    if(method==='setup'){env=groupEngine(data.graph,data.venues,data.lines,project,nearRain);out=true}
+    else if(method==='search'){out=env.calculate(data,progress=>postMessage({id,progress}));transfer=out.map(a=>a.buffer)}
+    else out=env.routes(data);
+    postMessage({id,out},transfer)
+   }catch(error){postMessage({id,error:String(error)})}
+  }
+ }
+ function call(method,data,progress=()=>{}){
+  if(!worker){
+   if(method==='search')return Promise.resolve(direct.calculate(data,progress));
+   return Promise.resolve(direct.routes(data))
+  }
+  return new Promise((resolve,reject)=>{
+   const id=++seq;pending.set(id,{resolve,reject,progress});worker.postMessage({id,method,data})
+  })
+ }
+ async function init(net,venues,lines){
+  const {n,X,Y,head,next,adj,kind}=net,graph={n,X,Y,head,next,adj,kind};
+  try{
+   const script='const W=480,K=140/W,RAD=Math.PI/180,rootLon=103.972583,rootLat=1.34911;\n'+[project,nearRain,reachSolver,groupEngine].map(x=>x.toString()).join('\n')+'\n('+groupWorker.toString()+')();';
+   const url=URL.createObjectURL(new Blob([script],{type:'text/javascript'}));worker=new Worker(url);URL.revokeObjectURL(url);
+   worker.onmessage=e=>{
+    const {id,out,error,progress}=e.data,callback=pending.get(id);if(!callback)return;
+    if(progress){callback.progress(progress);return}
+    pending.delete(id);error?callback.reject(Error(error)):callback.resolve(out)
+   };
+   worker.onerror=()=>{for(const c of pending.values())c.reject(Error('Group calculation interrupted'));pending.clear();worker?.terminate();worker=null};
+   await call('setup',{graph,venues,lines})
+  }catch{
+   worker?.terminate();worker=null;direct=groupEngine(graph,venues,lines,project,nearRain)
+  }
+ }
+ return {init,call}
+}
+
+const rally=(()=>{
+ const q=id=>document.getElementById('rg-'+id),put=(id,s)=>q(id).textContent=s,root=document.getElementById('rally');
+ const palette=['#44defe','#ffb946','#fc719e','#97fca7','#be9eff','#ff9e73','#fbeb54','#b0eff0'];
+ const presets=['Jurong East','Woodlands','Tampines','Punggol','Bedok','Bishan','Buona Vista','HarbourFront'];
+ const letter=i=>String.fromCharCode(65+i),num=x=>Math.round(x).toLocaleString('en-SG'),mins=x=>Math.ceil(x)+' min';
+ const metres=m=>m>=1000?(m/1000).toFixed(1)+' km':num(m)+' m';
+ const timeString=t=>sgDay(t)+' · '+format(t)+' SGT';
+ const meeting=()=>guest?guestTime:Date.parse(q('when').value+':00+08:00');
+ const localTime=t=>dateSG(t)+'T'+format(t);
+ const getScan=()=>packet&&!replay&&Date.now()>=packet.end&&Date.now()-packet.end<=600000?packet:null;
+ const showName=n=>n.replace(/ MRT$/,'');
+ const short=(n,k)=>n.length>k?n.slice(0,k-1)+'…':n;
+ const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+ const dot=i=>{const e=make('span','rgdot',letter(i));e.style.backgroundColor=palette[i];return e};
+ let active=false,guest=false,ready=null,entries=[],names=[],rail=[],inHours,backend,loading=true;
+ let roster=[],results=[],ranked=[],chosen=null,paths=[],tripEpoch=0,inputEpoch=0,latest=null,selected=null,selectedMode='quick',pinned=false;
+ let showAll=false,radar=true,anim=0,position=1,renderKey='',timer=0,delayed=0,lastTick=0,limit=12;
+ let shortlist=[],votes=[],voteChoices=[],votePick=-1,guestData=null,guestPerson=null,guestJob=0,guestTime=0;
+ const loadingText=(text)=>{q('load').hidden=!text;put('load',text||'')};
+ function announce(text,ms=4200){
+  clearTimeout(timer);put('message',text);timer=setTimeout(()=>put('message',''),ms)
+ }
+ function nextTime(){
+  const now=Date.now()+5400000,day=dateSG(now);
+  const times=['12:30','19:00'].map(t=>Date.parse(day+'T'+t+':00+08:00'));
+  return times.find(t=>t>now)||times[0]+86400000
+ }
+ async function startEngine(){
+  if(!ready)ready=(async()=>{
+   const data=await reach.groupData();
+   entries=data.entries;names=data.lookup;rail=data.railLines;inHours=data.inHours;
+   backend=groupBackend();await backend.init(net,entries,rail)
+  })();
+  try{return await ready}catch(error){ready=null;throw error}
+ }
+ function newOrigin(name){
+  const p=names.find(x=>x.name.toLowerCase()===(name+' MRT').toLowerCase());
+  if(!p)throw Error('Could not load '+name+' station.');
+  return {origin:p,via:true,limit:40}
+ }
+ function editInitial(sample,oneChange=false){
+  const size=sample?8:3;
+  roster=(sample?presets:['City Hall','Orchard','Bugis']).slice(0,size).map(newOrigin);
+  q('limit').value=40;q('when').value=localTime(nextTime());q('filter').value='';q('rank').value='quick';q('query').value='';
+  q('open').checked=false;q('clear').checked=false;
+  selected=null;undo=null;flexNumber=1;pinned=false;shortlist=[];votes=[];paths=[];results=[];chosen=null;
+  if(oneChange){
+   q('limit').value=35;
+   roster.forEach((m,i)=>m.limit=i?35:40);
+   undo=roster.map(person=>({person,origin:person.origin,mode:person.via,before:35,after:person.limit}))
+  }
+  renderRoster();ballotUI();run()
+ }
+ function complete(holder,input,pick){
+  const list=make('div','rgsuggest');list.hidden=true;holder.append(list);
+  function populate(){
+   const term=input.value.trim().toLowerCase();list.replaceChildren();list.hidden=false;
+   const items=term?names.filter(p=>p.name.toLowerCase().includes(term)).sort((a,b)=>Number(!a.name.toLowerCase().startsWith(term))-Number(!b.name.toLowerCase().startsWith(term))||Number(!a.name.endsWith(' MRT'))-Number(!b.name.endsWith(' MRT'))||a.name.length-b.name.length):names.filter(x=>presets.includes(showName(x.name))&&x.name.endsWith(' MRT'));
+   if(!items.length)list.textContent='No match. Try the name of an MRT station.';
+   for(const item of items.slice(0,12)){
+    const btn=make('button','',item.name),sub=make('small','',closest(regions,gridAt(item))[0]);btn.append(sub);
+    btn.onclick=()=>{input.value=item.name;input.dataset.place=item.name;list.hidden=true;pick(item)};list.append(btn)
+   }
+  }
+  function revert(){list.hidden=true;input.value=input.dataset.place||''}
+  input.oninput=populate;input.onfocus=()=>input.select();
+  input.onkeydown=e=>{
+   if(e.key==='Enter'){e.preventDefault();if(!list.hidden)list.querySelector('button')?.click()}
+   if(e.key==='ArrowDown'){e.preventDefault();if(list.hidden)populate();list.querySelector('button')?.focus()}
+   if(e.key==='Escape'){revert();input.blur()}
+  };
+  holder.onfocusout=e=>{if(!holder.contains(e.relatedTarget))revert()}
+ }
+ function lockBudget(){
+  const same=roster.every(m=>m.limit===roster[0].limit);
+  put('cap',same?roster[0].limit+' min':'Individual limits');
+  if(same)q('limit').value=roster[0].limit
+ }
+ function renderRoster(){
+  const group=q('members');group.replaceChildren();
+  roster.forEach((m,i)=>{
+   const r=make('div','rgmember');
+   const name=make('input');name.value=name.dataset.place=m.origin.name;name.autocomplete='off';name.placeholder='Start '+letter(i);name.setAttribute('aria-label','Starting place '+letter(i));
+   const via=make('select');via.setAttribute('aria-label','Travel mode '+letter(i));
+   via.append(new Option('MRT','rail'),new Option('Walk','foot'));via.value=m.via?'rail':'foot';
+   const stops=make('select');stops.setAttribute('aria-label','Minute limit '+letter(i));
+   for(let j=5;j<=60;j+=5)stops.append(new Option(j+'m',j));stops.value=m.limit;
+   stops.onchange=()=>{m.limit=+stops.value;lockBudget();rank()};
+   via.onchange=()=>{m.via=via.value==='rail';pinned=false;run()};
+   const del=make('button','rgremove','×');del.title='Remove '+letter(i);del.setAttribute('aria-label',del.title);del.disabled=roster.length<=2;
+   del.onclick=()=>{roster.splice(i,1);votes.splice(i,1);pinned=false;renderRoster();ballotUI();run()};
+   r.append(dot(i),name,via,stops,del);complete(r,name,p=>{m.origin=p;pinned=false;run()});group.append(r)
+  });
+  q('add').disabled=roster.length>=8;lockBudget()
+ }
+ function visibleBusy(b){
+  loading=b;for(const k of ['short','confirm','event','play','download','timeline'])q(k).disabled=b||!chosen||!paths.length;
+  q('options').inert=b;q('flex').inert=b;
+  if(b){q('link').disabled=true;q('ballots').inert=true}else q('ballots').inert=false;
+ }
+ function status(){
+  const scan=getScan();
+  put('stamp',scan?'Radar · '+asDateTime(scan.end)+' SGT':updating?'Checking radar…':'No fresh radar');
+  q('rank').querySelector('[value=rain]').disabled=!scan;q('clear').disabled=!scan;
+  q('rain').disabled=!scan;
+  if(!scan){if(q('rank').value==='rain')q('rank').value='quick';q('clear').checked=false}
+  let note=scan?'Rain is a snapshot from '+asDateTime(scan.end)+' SGT, not a forecast for the meeting.':'Fresh radar unavailable. Rain scoring is off.';
+  if(roster.some(m=>m.via))note+=' MRT times use fixed estimates. Check train service before travelling.';
+  put('note',note)
+ }
+ async function run(){
+  const job=++inputEpoch;tripEpoch++;halt();status();visibleBusy(true);loadingText('Connecting '+roster.length+' starting points…');
+  try{
+   const scan=getScan(),members=roster.map((m,i)=>{
+    const start=net.snap(m.origin,'walk');
+    if(!start)throw Error('No footpath within 250 m of '+letter(i)+'. Try a nearby station.');
+    return {...m,start}
+   });
+   const stamp=scan?.end||0;
+   const output=await backend.call('search',{members,radar:scan?.frames[0]||null,clock:stamp},k=>{if(job===inputEpoch)loadingText('Checking paths · '+k+' of '+members.length)});
+   if(job!==inputEpoch||!active||guest)return;
+   latest=stamp;lastTick=Date.now();results=output;loading=false;loadingText('');limit=12;
+   if((getScan()?.end||0)!==stamp){run();return}
+   rank()
+  }catch(err){
+   if(job!==inputEpoch)return;
+   q('flex').hidden=true;put('title','Choose another starting point');put('lead',err.message);
+   results=[];paths=[];chosen=null;loading=false;empty(err.message);loadingText(err.message)
+  }
+ }
+ function options(plus=0){
+  const term=q('query').value.trim().toLowerCase();
+  const subset=term?new Set(entries.flatMap((p,i)=>p[0].toLowerCase().includes(term)?[i]:[])):null;
+  return {plus,category:q('filter').value,sort:q('rank').value,openAt:q('open').checked?meeting():null,hourCheck:inHours,radarOK:!!latest,rainOnly:q('clear').checked,subset}
+ }
+ function rank(){
+  if(loading||!active||!results.length||guest)return;
+  halt();status();
+  const all=rallyRank(results,entries,roster,options(60));
+  ranked=all.filter(r=>r.extra===0);showFlex(all);const pref=q('rank').value;
+  if(pref!==selectedMode){selectedMode=pref;pinned=false}
+  const buttons=q('deltas');buttons.replaceChildren();
+  const shared=roster.every(m=>m.limit===roster[0].limit);
+  const steps=shared&&roster[0].limit===5?[0,5,10]:shared&&roster[0].limit===60?[-10,-5,0]:[-5,0,5];
+  for(const add of steps){
+   const caps=roster.map(m=>Math.max(5,Math.min(60,m.limit+add)));
+   const count=all.filter(r=>results.every((table,i)=>table[r.i*5]<=caps[i]+1e-6)).length;
+   const label=shared?caps[0]+' min':add===0?'Your limits':(add>0?'+':'')+add+' min';
+   const b=make('button','',label);b.setAttribute('aria-pressed',!add);b.append(make('strong','',num(count)));
+   b.onclick=()=>{roster.forEach((m,i)=>m.limit=caps[i]);renderRoster();pinned=false;rank()};buttons.append(b)
+  }
+  put('title',roster.length+' starts. '+num(ranked.length)+' shared '+(ranked.length===1?'place.':'places.'));
+  put('match',num(ranked.length));
+  if(!ranked.length){
+   const bonus=all.length?Math.min(...all.map(r=>r.extra)):0;
+   const msg=bonus?'Add at least '+bonus+' min to the limits.':'Try another category, starting point or travel mode.';
+   put('lead',msg);empty('No match. '+msg);
+   if(bonus){
+    const el=make('button','', 'Relax limits by '+Math.ceil(bonus/5)*5+' min →');
+    el.onclick=()=>{roster.forEach(m=>m.limit=Math.min(60,m.limit+Math.ceil(bonus/5)*5));pinned=false;renderRoster();rank()};
+    q('options').append(el)
+   }
+   return
+  }
+  const selectedRow=(pinned&&ranked.find(r=>r.i===selected))||ranked[0];
+  if(selectedRow.i!==selected)pinned=false;
+  put('lead',shared?'Everyone can reach these places in '+roster[0].limit+' minutes or less.':'Every place fits all '+roster.length+' individual travel limits.');
+  if(undo&&undo.length===8&&undo[0].before===35&&undo[0].after===40&&undo.slice(1).every(s=>s.after===35)&&roster[0].origin.name==='Jurong East MRT')put('lead','Jurong East gets 40 minutes. The other seven keep 35. Undo the change to compare.');
+  choose(selectedRow)
+ }
+ function empty(message){
+  ++tripEpoch;selected=null;chosen=null;paths=[];ranked=[];loadingText(message);
+  put('place','No shared destination');put('meta','Edit the group or the time limits');put('destination','No spot selected');put('match','0');put('venue','');put('compare','');
+  q('travel').replaceChildren();q('options').replaceChildren();visibleBusy(false);ballotUI();invalidate();render();refreshSignals()
+ }
+ function areaLabel(p){return closest(regions,gridAt({x:p[1],y:p[2]}))[0]}
+ function hours(p){
+  const hit=inHours(p[6],meeting());
+  return p[6]==='24/7'?'Listed 24/7':hit===true?'Listed open then':hit===false?'Listed closed then':p[3]==='MRT'?'Check train service':'Hours unknown'
+ }
+ function list(){
+  const box=q('options'),pos=box.scrollTop;box.replaceChildren();
+  const shown=ranked.slice(0,limit);if(chosen&&!shown.includes(chosen))shown.unshift(chosen);
+  for(const r of shown){
+   const e=entries[r.i],b=make('button','rgchoice');b.setAttribute('aria-pressed',chosen===r);
+   b.append(make('strong','',e[0]),make('b','',mins(r.worst)),make('small','',areaLabel(e)+' · '+e[3]+' · '+hours(e)));
+   const message=r.wet===null?'Rain unavailable':r.wet<.5?'No overlap on open walks':metres(r.wet)+' in radar rain';
+   b.append(make('small','',num(r.total)+' group min · '+message));
+   b.onclick=()=>{pinned=true;choose(r);if(innerWidth<980)q('trips').scrollIntoView({block:'start',behavior:'smooth'})};box.append(b)
+  }
+  if(ranked.length>limit){const more=make('button','','Show another 20');more.onclick=()=>{limit+=20;list()};box.append(more)}
+  box.scrollTop=pos
+ }
+ async function choose(row){
+  if(!row||!active)return;
+  const id=++tripEpoch;selected=row.i;chosen=row;position=1;pause();
+  const v=entries[row.i];
+  list();put('destination',v[0]);put('place',v[0]);
+  put('meta','Longest trip '+mins(row.worst)+' · '+num(row.total)+' group minutes');
+  put('venue',v[3]+' · '+areaLabel(v)+' · '+hours(v));
+  q('play').disabled=q('download').disabled=q('timeline').disabled=true;
+  try{
+   const p=await backend.call('routes',row.i);if(id!==tripEpoch||!active||guest)return;
+   paths=p.map((path,i)=>results[i][row.i*5]===0?[[v[1],v[2],0,-1,-1]]:[[roster[i].origin.x,roster[i].origin.y,0,-1,-1],...path,[v[1],v[2],results[i][row.i*5],-1,-1]]);
+   loadingText('');visibleBusy(false);travelTable();ballotUI();invalidate();render();refreshSignals()
+  }catch{if(id===tripEpoch)empty('Trip data unavailable. Try another start.')}
+ }
+ function legText(path){
+  let legs=[];
+  for(let j=1;j<path.length;j++){
+   const p=path[j];if(p[3]<0||path[j-1][4]===p[4])continue;
+   let k=j;while(path[k+1]&&path[k+1][4]===p[4])k++;
+   if(k>j)legs.push(showName(entries[p[3]][0])+' → '+showName(entries[path[k][3]][0]))
+  }
+  return legs.join(' / ')
+ }
+ function travelTable(){
+  if(!chosen||!paths.length||paths.length!==roster.length)return;
+  const box=q('travel');box.replaceChildren();
+  const when=meeting(),long=chosen.worst;
+  roster.forEach((m,i)=>{
+   const row=make('div','rgtravel'),j=chosen.i*5,table=results[i],t=table[j];
+   const label=make('div');label.append(make('b','',showName(m.origin.name)),make('small','',metres(table[j+1])+' walk'+(table[j+4]?' · '+table[j+4]+' stops':'')));
+   const bar=make('i'),ink=make('i');ink.style.width=Math.max(2,100*t/Math.max(1,long))+'%';ink.style.background=palette[i];bar.append(ink);
+   const data=make('div');data.append(make('time','',Number.isFinite(when)?'Leave '+format(when-Math.ceil(t)*60000):'Choose time'),make('small','',metres(table[j+2])+' open'));
+   const info=legText(paths[i]);
+   row.append(dot(i),label,bar,make('span','rgt',mins(t)),data);
+   if(info){const foot=make('small','',info);foot.style.gridColumn='2/-1';row.append(foot)}
+   box.append(row)
+  });
+  const depart=when-Math.ceil(long)*60000,late=Number.isFinite(when)&&depart<Date.now();
+  put('compare',(late?'Some departure times have passed. Choose a later meeting. ':'')+'Longest trip from '+letter(chosen.longest)+' · '+num(chosen.difference)+' min between the shortest and longest.'+(latest?' Open walking under radar rain totals '+metres(chosen.wet)+'.':' Radar unavailable.'));
+  put('short',shortlist.includes(chosen.i)?'✓ Shortlisted':'+ Shortlist');
+  q('short').setAttribute('aria-pressed',shortlist.includes(chosen.i));
+  q('short').disabled=!shortlist.includes(chosen.i)&&shortlist.length>=3
+ }
+
+const cv=q('canvas'),ctx=cv.getContext('2d');
+let projection=null,terrainCache=null;
+function invalidate(){renderKey=''}
+function halt(){pause();position=1}
+function pause(){cancelAnimationFrame(anim);anim=0;put('play',position===1?'▶ Play trips':'▶ Resume')}
+function runFilm(){
+ if(anim){pause();return}
+ if(!paths.length||!chosen)return;
+ if(position>=1)position=0;
+ let prev=performance.now();put('play','Ⅱ Pause');
+ function tick(t){
+  position=Math.min(1,position+Math.max(0,Math.min(100,t-prev))/15500);
+  prev=t;render();
+  if(position<1)anim=requestAnimationFrame(tick);else pause()
+ }
+ anim=requestAnimationFrame(tick)
+}
+function drawBase(g,w,h,projectXY,scale){
+ const bg=g.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#091c40');bg.addColorStop(.68,'#103969');bg.addColorStop(1,'#076684');
+ g.fillStyle=bg;g.fillRect(0,0,w,h);
+ function polygon(rings,col,border){
+  g.fillStyle=col;g.strokeStyle=border;g.lineWidth=.8;
+  for(const ring of rings){g.beginPath();for(const [x,y] of ring)g.lineTo(...projectXY(x*10-55000,y*10-20000));g.closePath();g.fill();g.stroke()}
+ }
+ polygon(cartography[2],'#162950','#2a416a');
+ polygon(cartography[0],'#1b4f54','#265760');polygon(cartography[1],'#10466e','#26648c');
+ g.fillStyle='#8dc6ee28';for(let y=8;y<h;y+=19)for(let x=8;x<w;x+=19)g.fillRect(x,y,1.3,1.3);
+ g.globalAlpha=.68;g.lineWidth=scale>.09?1.6:1.05;
+ g.strokeStyle='#466491';g.lineJoin='round';
+ for(const line of rail){
+  g.beginPath();for(const station of line)g.lineTo(...projectXY(entries[station][1],entries[station][2]));g.stroke()
+ }
+ if(scale>.07&&typeof net!=='undefined'&&net){
+  g.globalAlpha=.55;g.strokeStyle='#3d5684';g.lineWidth=Math.min(5,scale*6);
+  const [x,y]=projectXY(0,0);
+  g.beginPath();net.each([-x/scale,(y-h)/scale,(w-x)/scale,y/scale],a=>{
+   for(let e=net.head[a];e!==-1;e=net.next[e])if(!(e&1)&&net.kind[e]&32){
+    g.moveTo(...projectXY(net.X[a],net.Y[a]));g.lineTo(...projectXY(net.X[net.adj[e]],net.Y[net.adj[e]]))
+   }
+  });g.stroke()
+ }
+ g.globalAlpha=1;
+ if(radar&&latest&&latest===getScan()?.end){
+  const [x,y]=projectXY(0,0),[u,v]=project(103.55,1.2),s=K*1000/1.11195*scale;
+  g.globalAlpha=.58;g.drawImage(layer(packet.frames[0]),x-(u+.5)*s,y-(v+.5)*s,W*s,W*s);g.globalAlpha=1
+ }
+}
+function geometry(w,h,output){
+ let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
+ const positions=paths.length?paths.flat():roster.map(m=>[m.origin.x,m.origin.y]);
+ for(const [x,y] of positions){x0=Math.min(x,x0);x1=Math.max(x,x1);y0=Math.min(y,y0);y1=Math.max(y,y1)}
+ if(!positions.length||showAll){x0=4700;x1=49300;y0=4800;y1=25200}
+ const pad=w<490?28:output?38:65,top=output?51:w<490?69:82,bottom=output?48:w<610?107:95;
+ const fit=Math.min((w-pad*2)/Math.max(620,x1-x0),(h-top-bottom)/Math.max(620,y1-y0));
+ const xx=w*.5-(x0+x1)*.5*fit,yy=(h+top-bottom)*.5+(y0+y1)*.5*fit;
+ return {xy:(x,y)=>[xx+x*fit,yy-y*fit],scale:fit}
+}
+function road(g,path,xy,style,lw,to=Infinity){
+ if(!path.length)return;
+ g.beginPath();g.lineJoin='round';g.lineCap='round';g.strokeStyle=style;g.lineWidth=lw;
+ g.moveTo(...xy(...path[0]));
+ let head=path[0];
+ for(let j=1;j<path.length;j++){
+  const p=path[j],a=path[j-1];
+  if(p[2]>to){
+   const f=Math.max(0,(to-a[2])/(p[2]-a[2]));
+   head=[a[0]+f*(p[0]-a[0]),a[1]+f*(p[1]-a[1])];g.lineTo(...xy(...head));break
+  }
+  g.lineTo(...xy(...p));head=p
+ }
+ g.stroke();return xy(...head)
+}
+function circle(g,x,y,r,clr){
+ g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fillStyle=clr;g.fill()
+}
+function labels(g,w,h,xy,output){
+ const little=w<540,positions=roster.map(m=>xy(m.origin.x,m.origin.y));
+ if(chosen)positions.push(xy(entries[chosen.i][1],entries[chosen.i][2]));
+ const used=chosen?[positions.at(-1)]:[];
+ for(let i=0;i<roster.length;i++){
+  const [x,y]=positions[i];
+  const free=(u,v)=>used.every(([a,b])=>Math.hypot(a-u,b-v)>26);
+  if(!free(x,y)){
+   seek:for(const r of [28,39,56,72])for(let j=0;j<16;j++){
+    const a=Math.atan2(y-h/2,x-w/2)+j*Math.PI/8,u=x+Math.cos(a)*r,v=y+Math.sin(a)*r;
+    if(u<15||u>w-15||v<47||v>h-(output?17:52)||!free(u,v))continue;
+    positions[i]=[u,v];g.beginPath();g.moveTo(x,y);g.lineTo(u,v);
+    g.strokeStyle=palette[i];g.lineWidth=1.5;g.stroke();break seek
+   }
+  }
+  used.push(positions[i])
+ }
+ const rects=positions.map(([x,y])=>[x,y,26,26]);
+ function tag(s,x,y,clr,main){
+  const sz=little?main?12:10:main?15:12;
+  g.font='bold '+sz+'px "Segoe UI", system-ui,sans-serif';g.textBaseline='middle';g.textAlign='center';
+  const tw=g.measureText(s).width+15,th=sz+12;
+  let a=x,b=y,ok=false;
+  const side=x>w*.5?-1:1;
+  for(const [dx,dy]of [[0,-29],[0,29],[side*(20+tw/2),0],[-side*(20+tw/2),0],[side*(tw/2),-30],[side*(tw/2),30],[0,-55],[0,55]]){
+   a=Math.max(5+tw/2,Math.min(w-5-tw/2,x+dx));b=y+dy;
+   if(b<(output?20:51)||b>h-(output?20:31)||(!output&&b>h-98&&a-tw/2<w*(little?.72:.36)))continue;
+   if(!rects.some(r=>Math.abs(a-r[0])<(tw+r[2])/2+3&&Math.abs(b-r[1])<(th+r[3])/2+2)){ok=true;break}
+  }
+  if(!ok&&!main)return;
+  if(!ok){b=Math.min(h-55,Math.max(65,y-30));a=Math.max(5+tw/2,Math.min(w-5-tw/2,x))}
+  rects.push([a,b,tw,th]);
+  g.beginPath();g.roundRect(a-tw/2,b-th/2,tw,th,8);g.fillStyle=main?'#daff76':'#07132de8';g.fill();
+  g.fillStyle=main?'#0b1b3b':clr;g.fillText(s,a,b);
+ }
+ if(chosen){
+  const [x,y]=positions.at(-1);tag(short(showName(entries[chosen.i][0]),little?15:23),x,y,'#daff76',true);
+ }
+ for(let i=0;i<roster.length;i++){
+  const [x,y]=positions[i],clr=palette[i];
+  tag(short(showName(roster[i].origin.name),little?12:17),x,y,clr,false);
+  circle(g,x,y,12.5,'#09152b');circle(g,x,y,10,clr);g.font='800 12px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#0d1d33';g.fillText(letter(i),x,y)
+ }
+ if(chosen){
+  const [x,y]=positions.at(-1);circle(g,x,y,17,'#e6ff923b');circle(g,x,y,12,'#041632');circle(g,x,y,9,'#d9ff71');circle(g,x,y,4,'#04203b')
+ }
+}
+function drawMap(g,w,h,dpr,progress,output=false){
+ const key=[w,h,dpr,showAll,radar,latest,chosen?.i].join(',');
+ const still=output||key!==renderKey;
+ const frame=still?geometry(w,h,output):projection,xy=frame.xy;
+ if(still){
+  const panel=document.createElement('canvas');panel.width=w*dpr;panel.height=h*dpr;
+  const c=panel.getContext('2d');c.scale(dpr,dpr);
+  drawBase(c,w,h,xy,frame.scale);
+  for(const r of ranked){
+   const [x,y]=xy(entries[r.i][1],entries[r.i][2]);
+   if(x<0||y<0||x>w||y>h)continue;
+   circle(c,x,y,ranked.length>600?1.2:2.5,r.wet?'#ff839c88':'#caff8377')
+  }
+  for(let i=0;i<paths.length;i++)road(c,paths[i],xy,'#04142cbe',w<500?6:9);
+  for(let i=0;i<paths.length;i++)road(c,paths[i],xy,palette[i]+'69',w<500?3.4:5);
+  if(!output){renderKey=key;projection=frame;terrainCache=panel}
+  g.drawImage(panel,0,0,w,h)
+ }else g.drawImage(terrainCache,0,0,w,h);
+ if(!chosen){labels(g,w,h,xy,output);return}
+ const t=chosen.worst*progress;
+ const heads=[];
+ for(let i=0;i<paths.length;i++){
+  const time=results[i][chosen.i*5],depart=chosen.worst-time;
+  if(t<depart)continue;
+  g.save();g.shadowColor=palette[i];g.shadowBlur=6;
+  const head=road(g,paths[i],xy,palette[i],w<500?3:4.2,t-depart);g.restore();
+  if(progress<1&&head)heads.push([i,...head])
+ }
+ labels(g,w,h,xy,output);
+ for(const [i,x,y] of heads){
+  circle(g,x,y,11,palette[i]+'59');circle(g,x,y,7,'white');circle(g,x,y,4.5,palette[i])
+ }
+}
+function render(){
+ if(!active||guest)return;
+ const w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(2,devicePixelRatio||1);if(!w||!h)return;
+ if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);drawMap(ctx,w,h,dpr,position);
+ q('timeline').value=Math.round(position*1000);
+ const t=meeting()-(1-position)*(chosen?.worst||0)*60000;
+ put('clock',Number.isFinite(t)?format(t):'—');
+ if(anim||position<1){
+  const count=chosen?results.filter(t=>t[chosen.i*5]>=chosen.worst*(1-position)).length:0;
+  put('meta',count+' of '+roster.length+' travelling · synced arrival')
+ }else if(chosen)put('meta','Longest trip '+mins(chosen.worst)+' · '+num(chosen.total)+' group minutes')
+}
+function exportGraphic(){
+ if(!chosen||!paths.length)return;
+ const out=document.createElement('canvas');out.width=1200;out.height=1500;const g=out.getContext('2d');g.scale(2,2);
+ g.fillStyle='#0c1c38';g.fillRect(0,0,600,750);
+ const text=(s,x,y,z,color='#fff',max=548,weight=700)=>{g.font=weight+' '+z+'px "Segoe UI",system-ui';g.fillStyle=color;g.textBaseline='alphabetic';g.textAlign='left';g.fillText(s,x,y,max)};
+ text('MONSOON ATLAS   /   RALLY',24,38,15,'#d8ff79');
+ const common=roster.every(m=>m.limit===roster[0].limit);
+ text('SG   /   '+(common?roster[0].limit+' MIN EACH':'INDIVIDUAL LIMITS'),412,38,14,'#bed4ed',163);
+ text(roster.length+' starts. '+num(ranked.length)+' shared '+(ranked.length===1?'place.':'places.'),24,96,41);
+ text(entries[chosen.i][0]+'   /   '+timeString(meeting()),25,132,19,'#d8ff79');
+ g.save();g.translate(17,154);g.beginPath();g.roundRect(0,0,566,364,20);g.clip();drawMap(g,566,364,2,1,true);g.restore();
+ roster.forEach((m,i)=>{
+  const x=i%2?311:25,y=549+Math.floor(i/2)*31;
+  text(letter(i)+'  '+showName(m.origin.name),x,y,15,palette[i],161);
+  text(common?mins(results[i][chosen.i*5]):Math.ceil(results[i][chosen.i*5])+'/'+m.limit+' min',x+181,y,15,'white',77)
+ });
+ text('Estimated travel · check service and hours'+(latest?' · radar '+dateSG(latest)+' '+format(latest)+' SGT':''),25,688,14,'#b5cfea',547,550);
+ text('© OpenStreetMap contributors · ODbL  /  LTA, NEA and NParks via data.gov.sg',25,720,12,'#b5cfea',550,540);
+ download(out,'Monsoon-Atlas-Rally.png')
+}
+function download(canvas,name){canvas.toBlob(blob=>{if(blob)saveBlob(blob,name)})}
+function saveBlob(blob,name){const a=make('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000)}
+
+let flexNumber=1,undo=null;
+function showFlex(all){
+ const best=rallyFlex(all,results,roster),base=best[0].count,top=best.at(-1).count;
+ const first=best.findIndex(b=>b.count>base);
+ if(undo&&!(undo.length===roster.length&&undo.every((s,i)=>s.person===roster[i]&&s.after===s.person.limit&&s.origin===s.person.origin&&s.mode===s.person.via)))undo=null;
+ q('undo').hidden=!undo;
+ q('flex').hidden=first<0&&!undo;
+ q('flexpanel').hidden=first<0;
+ q('applied').hidden=!undo;
+ if(undo)put('applied','Limits changed for '+undo.filter(s=>s.before!==s.after).map(s=>showName(s.person.origin.name)).join(', ')+'.');
+ q('undo').onclick=()=>{if(!undo)return;for(const s of undo)s.person.limit=s.before;undo=null;flexNumber=1;pinned=false;renderRoster();rank()};
+ if(first<0)return;
+ const box=q('steps');box.replaceChildren();box.style.setProperty('--cols',Math.min(4,best.length-1));
+ const active=Math.max(first,Math.min(best.length-1,flexNumber));
+ function select(k){
+  flexNumber=k;
+  for(const [j,el]of Array.from(box.children).entries())el.setAttribute('aria-pressed',j+1===k);
+  const next=best[k],gain=next.count-base;
+  const names=next.people.map(i=>letter(i)+' · '+showName(roster[i].origin.name));
+  put('gain',num(next.count)+' shared '+(next.count===1?'place':'places'));
+  put('offer','Add 5 min for '+names.join(', ')+'.'+(k===roster.length?'':' Keep the other limits.'));
+  put('apply',k===1?'Try this change':'Try these changes');q('apply').disabled=!gain;
+  q('apply').onclick=()=>{
+   undo=roster.map((person,i)=>({person,origin:person.origin,mode:person.via,before:person.limit,after:Math.min(60,person.limit+(next.mask&(1<<i)?5:0))}));
+   for(const s of undo)s.person.limit=s.after;
+   flexNumber=1;pinned=false;renderRoster();rank();q('title').scrollIntoView({block:'start'})
+  }
+ }
+ for(let j=1;j<best.length;j++){
+  const b=make('button'),n=best[j].count-base;
+  b.setAttribute('aria-label',j+(j===1?' person':' people')+' with 5 more minutes, '+n+' more places');
+  b.disabled=!n;
+  const fill=make('i');fill.style.height=(n?Math.max(7,100*n/(top-base)):1)+'%';
+  const chart=make('span');chart.append(fill);
+  b.append(make('b','','+'+num(n)),chart,make('small','',j+(j===1?' person':' people')));
+  b.onclick=()=>select(j);box.append(b)
+ }
+ select(active)
+}
+
+let focusKey='meet',motionStamp=0;
+const tracks=new Map();
+function refreshSignals(){
+ if(!active||guest||loading||!roster.length)return;
+ const scan=getScan(),stamp=scan?.end||0;
+ if(stamp!==motionStamp){tracks.clear();motionStamp=stamp}
+ const site=chosen&&entries[chosen.i],list=roster.map((m,i)=>({k:letter(i),p:m.origin,color:palette[i]}));
+ if(site)list.unshift({k:'meet',p:{name:site[0],x:site[1],y:site[2]},color:'#d8ff71'});
+ const box=q('signals'),locations=[];
+ for(const row of list){
+  const {p,k,color}=row,at=gridAt(p),id=p.x+','+p.y;
+  if(scan&&!tracks.has(id)){
+   if(tracks.size>80)tracks.clear();
+   tracks.set(id,predict(scan.frames,at))
+  }
+  const model=tracks.get(id);
+  const eta=!!model?.eta&&stamp+(model.eta+5)*60000>Date.now();
+  const shortTime=eta?format(stamp+Math.max(0,model.eta-5)*60000)+'–'+format(stamp+(model.eta+5)*60000):'';
+  const label=!scan?'Radar unavailable':model.wet?'Radar rain':eta?'Possible '+shortTime:model.pt?model.km.toFixed(1)+' km away':'No patch nearby';
+  locations.push({p,k,color,at,model,eta,label})
+ }
+ const seen=locations.filter(x=>x.model?.wet).length,early=locations.filter(x=>x.eta).length;
+ const selected=locations.find(x=>x.k===focusKey)||locations[0];
+ focusKey=selected.k;
+ put('checktitle',scan?'Radar rain at '+seen+' of '+locations.length+' pins'+(early?' · approaching '+early:''):'Local conditions');
+ put('checktime',scan?'NEA radar · '+asDateTime(stamp)+' SGT':'No recent radar');
+ const scroll=box.scrollLeft,focused=document.activeElement?.parentElement===box?document.activeElement.dataset.at:'';
+ box.replaceChildren();
+ for(const r of locations){
+  const b=make('button'),tag=make('i','',r.k==='meet'?'◎':r.k);
+  b.dataset.at=r.k;tag.style.background=r.color;b.setAttribute('aria-pressed',selected===r);
+  if(r.model?.wet||r.eta)b.className='rgalert';
+  b.append(tag,make('b','',showName(r.p.name)),make('small','',r.label));
+  b.onclick=()=>{focusKey=r.k;refreshSignals()};
+  box.append(b);if(focused===r.k)b.focus({preventScroll:true})
+ }
+ box.scrollLeft=scroll;
+ const {p,model,at}=selected;
+ const {temp,rain,fc}=meteo.samplePoint(at);
+ const [label,explanation]=livePinMessage(at,model,fc,rain);
+ put('focus',p.name+' · '+label);
+ const flow=model?.v&&!selected.eta?' Moving '+direction(model.v)+' at about '+Math.round(mag(model.v)*K*12)+' km/h.':'';
+ put('track',explanation+flow);
+ const local=[];
+ if(temp)local.push(temp.value.toFixed(1)+'°C at '+format(temp.t)+' · station '+temp.km.toFixed(1)+' km away');
+ if(fc)local.push(fc.name+' · '+fc.condition+' until '+format(fc.end));
+ put('conditions',local.join('   /   ')||'No recent temperature or area forecast.');
+ q('full').onclick=()=>{geoId++;mainToday();selectPin([p.name,103.55+p.x/100000,1.2+p.y/100000]);todayPaint()}
+}
+function checkNow(){
+ if(!active||guest||document.hidden)return;
+ if(!loading&&latest!==(getScan()?.end||0)){run();return}
+ refreshSignals();status()
+}
+document.addEventListener('visibilitychange',checkNow);
+window.addEventListener('offline',checkNow);
+setInterval(checkNow,20000);
+
+const web='https://yoloizaac.github.io/raincheck/';
+function shareStamp(){
+ if(!Number.isFinite(meeting()))return '';
+ return q('when').value.replace(/[-:T]/g,'')
+}
+function placeURL(i){
+ const p=entries[i];return 'https://www.openstreetmap.org/?mlat='+(1.2+p[2]/1e5).toFixed(5)+'&mlon='+(103.55+p[1]/1e5).toFixed(5)+'&zoom=18'
+}
+async function copyText(s){
+ try{await navigator.clipboard.writeText(s);announce('Copied. You choose who to send it to.')}
+ catch{const el=make('textarea');el.value=s;el.readOnly=true;el.setAttribute('aria-label','Copy this text');q('message').replaceChildren(el);el.select();clearTimeout(timer);timer=setTimeout(()=>put('message',''),30000)}
+}
+function isMatch(i){return ranked.find(r=>r.i===i)}
+function ballotUI(){
+ const box=q('ballots');box.replaceChildren();q('link').disabled=loading||shortlist.length<2||!shareStamp()||shortlist.some(id=>!isMatch(id));
+ if(!shortlist.length){put('tally','Choose a place above to start a shortlist.');return}
+ shortlist.forEach((id,n)=>{
+  const row=make('div','rgvotes'),openPlace=make('button','',''+(n+1)+'. '+entries[id][0]);
+  const r=isMatch(id);openPlace.onclick=()=>{if(r){pinned=true;choose(r);q('trips').scrollIntoView({block:'center'})}else announce('Outside the current filters or limits. Adjust them to see this place.')};
+  row.append(openPlace);
+  if(!r)row.append(make('small','','Outside filters'));
+  roster.forEach((member,i)=>{
+   const b=make('button','',letter(i));b.setAttribute('aria-pressed',votes[i]===id);
+   b.setAttribute('aria-label',letter(i)+' votes for '+entries[id][0]);
+   b.onclick=()=>{votes[i]=votes[i]===id?null:id;ballotUI()};row.append(b)
+  });
+  const count=votes.filter(t=>t===id).length;row.append(make('strong','',count+' vote'+(count===1?'':'s')));
+  const rm=make('button','','×');rm.setAttribute('aria-label','Remove '+entries[id][0]);
+  rm.onclick=()=>togglePin(id);row.append(rm);box.append(row)
+ });
+ const max=Math.max(...shortlist.map(i=>votes.filter(v=>v===i).length));
+ const top=shortlist.filter(i=>votes.filter(v=>v===i).length===max);
+ const cast=votes.filter(v=>shortlist.includes(v)).length;
+ put('tally',cast+' of '+roster.length+' voted'+(!max?'':top.length===1?' · Leading: '+entries[top[0]][0]:' · Tied vote'));
+}
+function togglePin(id){
+ if(shortlist.includes(id)){shortlist=shortlist.filter(i=>i!==id);votes=votes.map(v=>v===id?null:v)}
+ else if(shortlist.length<3)shortlist.push(id);
+ if(chosen&&!loading)travelTable();
+ ballotUI()
+}
+function pollLink(){return web+'#vote/'+shareStamp()+'/'+shortlist.join('-')}
+function planText(){
+ if(!chosen||!shareStamp())return '';
+ const id=chosen.i;
+ return ['Meet at '+entries[id][0],timeString(meeting()),placeURL(id),'Plan your trip: '+web+'#reach/'+id].join('\n')
+}
+function saveCalendar(){
+ if(!chosen||!shareStamp())return;
+ const stamp=t=>new Date(t).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+ const esc=s=>s.replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/([,;])/g,'\\$1');
+ function fold(s){
+  let line='',answer='';const encoder=new TextEncoder();
+  for(const ch of s){if(encoder.encode(line+ch).length>73){answer+=line+'\r\n ';line=''}line+=ch}
+  return answer+line
+ }
+ const p=entries[chosen.i],venue=esc(p[0]),t=meeting();
+ const raw=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Monsoon Atlas//Rally//EN','BEGIN:VEVENT','UID:rally-'+chosen.i+'-'+shareStamp()+'@yoloizaac.github.io','DTSTAMP:'+stamp(Date.now()),'DTSTART:'+stamp(t),'DTEND:'+stamp(t+3600000),'SUMMARY:Meet at '+venue,'LOCATION:'+venue,'URL:'+placeURL(chosen.i),'GEO:'+(1.2+p[2]/1e5).toFixed(5)+';'+(103.55+p[1]/1e5).toFixed(5),'END:VEVENT','END:VCALENDAR',''].map(fold).join('\r\n');
+ saveBlob(new Blob([raw],{type:'text/calendar;charset=utf-8'}),'Rally-'+shareStamp()+'.ics')
+}
+function parseVote(hash){
+ const m=hash.match(/^#vote\/(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)\/(\d{1,5}(?:-\d{1,5}){1,2})$/);
+ if(!m)return null;
+ const [_,year,month,day,hour,minute,items]=m;
+ const stamp=year+'-'+month+'-'+day+'T'+hour+':'+minute;
+ const t=Date.parse(stamp+':00+08:00');
+ if(!Number.isFinite(t)||stamp!==localTime(t)||new Set(items.split('-').map(Number)).size!==items.split('-').length)return null;
+ const ids=items.split('-').map(Number);
+ if(ids.some(i=>!entries[i]))return null;
+ return {ids,stamp,t}
+}
+function drawChoices(){
+ const box=q('picks');box.replaceChildren();
+ const t=meeting();q('reply').disabled=votePick===-1||!voteChoices.includes(votePick);
+ voteChoices.forEach((id,i)=>{
+  const v=entries[id],row=make('div','rgpill'),b=make('button','rg-venueBtn');
+  const info=guestData?.[id*5];
+  const when=Number.isFinite(info)?mins(info)+' · leave by '+format(t-Math.ceil(info)*60000):'Over 60 minutes or outside the network';
+  const a=make('a','','Map ↗');a.href=placeURL(id);a.target='_blank';a.rel='noopener';
+  b.append(make('b','',(i+1)+'. '+v[0]),make('small','',v[3]+' · '+areaLabel(v)+' · '+hours(v)));
+  if(guestData)b.append(make('span','',when));
+  b.setAttribute('aria-pressed',id===votePick);b.onclick=()=>{votePick=id;drawChoices()};
+  row.append(b,a);box.append(row)
+ })
+}
+async function compareGuest(){
+ if(!guestPerson||!guest)return;
+ const job=++guestJob,start=net.snap(guestPerson,'walk');guestData=null;drawChoices();
+ if(!start){put('gueststatus','No walking path within 250 m. Try a nearby station.');return}
+ put('gueststatus','Calculating private travel estimates…');
+ let result;
+ try{result=await backend.call('search',{members:[{start,origin:guestPerson,via:q('guestmode').value==='rail'}],clock:0,radar:null})}
+ catch{if(job===guestJob&&guest)put('gueststatus','Trip unavailable. Try another station.');return}
+ if(job!==guestJob||!guest)return;
+ guestData=result[0];put('gueststatus','Estimated times from '+guestPerson.name+'. Check opening hours and service.');drawChoices()
+}
+function guestScreen(data){
+ guest=true;q('host').hidden=true;q('guest').hidden=false;votePick=-1;guestData=null;guestPerson=null;
+ put('gueststatus','');q('guestorigin').replaceChildren();
+ if(!data){put('guesttime','This link is incomplete. Ask for a new link.');q('picks').replaceChildren();q('reply').disabled=true;voteChoices=[];return}
+ guestTime=data.t;voteChoices=data.ids;
+ put('guesttime',timeString(data.t)+(data.t<Date.now()?' · This time has passed.':' · Choose one place.'));
+ const s=make('input');s.placeholder='Search your area or station';s.setAttribute('aria-label','Private origin');s.autocomplete='off';
+ q('guestorigin').append(s);complete(q('guestorigin'),s,item=>{guestPerson=item;compareGuest()});drawChoices()
+}
+q('reply').onclick=()=>{
+ if(votePick>=0)copyText('My vote is '+(voteChoices.indexOf(votePick)+1)+'. '+entries[votePick][0]+' · '+timeString(meeting()))
+};
+q('guestmode').onchange=compareGuest;
+q('short').onclick=()=>{if(chosen)togglePin(chosen.i)};
+q('link').onclick=()=>{if(!q('link').disabled&&shortlist.length>=2&&shareStamp())copyText(pollLink())};
+q('event').onclick=saveCalendar;
+q('confirm').onclick=()=>{const s=planText();if(s)copyText(s);else announce('Select a meeting time and place.')};
+
+function setCaps(){
+ const n=+q('limit').value;
+ for(const m of roster)m.limit=n;renderRoster();rank()
+}
+function setReady(){q('new').disabled=q('example').disabled=false}
+q('new').onclick=()=>{newOriginReset(false)};
+q('example').onclick=()=>{newOriginReset(true)};
+function newOriginReset(demo){
+ if((shortlist.length||votes.some(v=>v!=null))&&!window.confirm('Replace this group and clear the local shortlist and votes?'))return;
+ ensureModeLink(demo?'#rally':'#group');editInitial(demo)
+}
+q('add').onclick=()=>{
+ if(roster.length>=8)return;
+ const next=presets.find(n=>!roster.some(m=>m.origin.name.toLowerCase()===(n+' MRT').toLowerCase()));
+ const p=newOrigin(next||'Bedok');p.limit=roster[0].limit;
+ roster.push(p);pinned=false;renderRoster();ballotUI();run();q('members').lastElementChild.querySelector('input').focus()
+};
+q('limit').oninput=setCaps;
+for(const key of ['filter','rank','open','clear'])q(key).onchange=()=>{limit=12;pinned=false;q('options').scrollTop=0;rank()};
+q('when').onchange=()=>{
+ if(!Number.isFinite(meeting())){q('when').value=localTime(nextTime());announce('Choose a valid date and time.')}
+ if(votes.some(v=>v!=null)){votes=[];announce('Meeting time changed. The old votes have been cleared.')}
+ rank();ballotUI()
+};
+q('query').oninput=()=>{clearTimeout(delayed);delayed=setTimeout(()=>{pinned=false;limit=12;rank()},140)};
+q('play').onclick=runFilm;q('download').onclick=exportGraphic;
+q('timeline').oninput=e=>{position=+e.target.value/1000;pause();render()};
+q('fit').onclick=()=>{showAll=!showAll;put('fit',showAll?'Fit trips':'Island');invalidate();render()};
+q('rain').onclick=()=>{radar=!radar;q('rain').setAttribute('aria-pressed',radar);invalidate();render()};
+new ResizeObserver(render).observe(cv);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+function close(){
+ if(!active)return;
+ active=false;guest=false;guestJob++;tripEpoch++;inputEpoch++;pause();
+ root.hidden=true;document.body.classList.remove('rallying');$('rgTab').setAttribute('aria-pressed','false');
+ if(/^#(rally|group|vote)/.test(location.hash))ensureModeLink('');
+}
+async function enter(how){
+ clearTimeout(timer);put('message','');
+ const hash=how||(location.hash||'#rally');
+ if(replay)back();
+ reach.close();exitDerby('#rally');atlas.closeCity();pauseRide();stop();
+ active=true;guest=hash.startsWith('#vote');++guestJob;++tripEpoch;
+ const job=++inputEpoch;
+ for(const id of ['routeTab','gameTab','reachTab','radarTab','cityTab'])$(id).setAttribute('aria-pressed','false');
+ $('rgTab').setAttribute('aria-pressed','true');
+ for(const el of [$('daily'),$('journey'),document.querySelector('.board')])el.hidden=true;
+ document.body.classList.add('rallying');root.hidden=false;q('host').hidden=guest;q('guest').hidden=!guest;
+ if(!guest)ensureModeLink(hash==='#group'?'#group':hash==='#rally/five'?'#rally/five':'#rally');
+ put('guesttime','Opening your invitation…');
+ q('new').disabled=q('example').disabled=true;
+ window.scrollTo(0,0);loadingText('Opening Singapore streets…');
+ if(!packet&&!updating&&!guest)refresh();
+ try{
+  await startEngine();if(job!==inputEpoch||!active)return;
+  setReady();
+  if(guest){guestScreen(parseVote(hash));return}
+  if(!roster.length)editInitial(hash!=='#group',hash==='#rally/five');
+  else if(how==='#group')newOriginReset(false);
+  else{renderRoster();ballotUI();run()}
+ }catch(err){console.error(err);loadingText('Map unavailable. Reload to retry.');put('guesttime','Map unavailable. Check your connection.')}
+}
+function sync(){
+ if(!active||guest||loading||!roster.length)return;
+ const stamp=getScan()?.end||0;
+ if(stamp!==latest){run();return}
+ if(Date.now()-lastTick>60000){status();lastTick=Date.now();travelTable()}
+}
+$('rgTab').onclick=()=>enter('#rally');
+$('rgHome').onclick=()=>enter('#rally');
+$('rgReach').onclick=()=>{
+ const pair=reach.info().from;
+ if(pair?.length&&roster.length===0){
+  roster=pair.map(p=>({origin:{...p},limit:+$('rr-mins').value,via:reach.info().rail}));
+  if(roster.length===1)roster.push(newOrigin('Dhoby Ghaut'));
+  roster.push(newOrigin('Orchard'));q('when').value=localTime(nextTime())
+ }
+ enter('#rally')
+};
+q('create').onclick=()=>{if(!roster.length||!shortlist.length||window.confirm('Replace the existing group and its votes?')){roster=[];shortlist=[];votes=[];enter('#group')}};
+return {enter,close,sync,info:()=>({active,guest,count:ranked.length,loading,people:roster.length,chosen,paths:paths.length,clock:latest,sample:roster.map(m=>[m.origin.name,m.via,m.limit]),shortlist,votes,position,link:shortlist.length>=2?pollLink():null,selected:chosen?.i,guests:voteChoices.length})}
 })();
 
 const streetReady=openStreets();
