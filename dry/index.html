@@ -60,7 +60,7 @@ details{margin-top:28px;border-top:1px solid var(--hair);padding-top:8px;font-si
  <div id="keys"><span><i style="background:var(--dry)"></i>Under cover</span><span><i style="background:var(--open)"></i>Open sky</span><span id="builtKey" hidden><i style="background:var(--lime)"></i>Added</span></div>
  <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zall">Island</button></div>
  <p id="credit">&copy; OpenStreetMap contributors &middot; LTA &middot; HDB &middot; NEA</p>
- <div id="load" role="status"><b>Loading 10,752 blocks</b><span id="loadText">2.3 MB</span></div>
+ <div id="load" role="status"><b>Loading 10,752 blocks</b><span id="loadText">2.7 MB</span></div>
 </section>
 <aside id="panel">
  <header><a id="logo" href="./" aria-label="Dry Run home">DRY RUN</a><span><a id="back" href="../brolly/">Umbrella check</a> &nbsp; <a id="back2" href="../">Monsoon Atlas</a></span></header>
@@ -68,7 +68,7 @@ details{margin-top:28px;border-top:1px solid var(--hair);padding-top:8px;font-si
  <nav aria-label="View"><button data-v="sg" aria-pressed="true">Singapore</button><button data-v="block" aria-pressed="false">Block</button><button data-v="build" aria-pressed="false">Add shelter</button></nav>
 
  <div id="sg" class="view">
-  <h1><span id="med">419</span> metres of open sky</h1>
+  <h1><span id="med">388</span> metres of open sky</h1>
   <p id="lede">Half of HDB homes face at least that much uncovered walking to the nearest station.</p>
   <h2>Homes by uncovered distance</h2>
   <div id="hist" role="group" aria-label="Homes by uncovered metres on the walk"></div><p id="histNote" class="small">Hover or tap a bar for the count.</p>
@@ -84,6 +84,7 @@ details{margin-top:28px;border-top:1px solid var(--hair);padding-top:8px;font-si
    <h1 id="bName"></h1><p id="bTo"></p>
    <div class="nums"><p><b id="bOpen"></b> in the open</p><p><b id="bLen"></b> walk</p></div>
    <div id="strip" role="img"></div><div id="ends"><span>Home</span><span>Train</span></div>
+   <p id="bGuess" class="small" hidden>This walk is a rough guess. The estate's own paths are not on the map, so the dashed part is assumed and counted as uncovered.</p>
    <p id="bRank"></p><p id="bRain" class="small"></p>
    <div class="seg" role="group" aria-label="Route"><button id="useDry" aria-pressed="true">More sheltered</button><button id="useFast" aria-pressed="false">Shortest</button></div>
    <button id="fix" class="main"></button><p id="fixText" class="small" aria-live="polite"></p>
@@ -103,7 +104,8 @@ details{margin-top:28px;border-top:1px solid var(--hair);padding-top:8px;font-si
 
  <details><summary>How this works and what it misses</summary>
   <p>Each home walks to the nearest train exit on a route that treats an open metre as three covered ones. Cover comes from LTA covered linkways and sheltered bridges (September 2026), building roofs and covered paths in OpenStreetMap.</p>
-  <p>The map misses cut-throughs under void decks. If every path within 10 m of an HDB block counted as covered, the middle home would have 331 m of open sky instead of 419 m. Trees, umbrellas and unmapped shelters are not counted.</p>
+  <p>The map misses cut-throughs under void decks. If every path within 10 m of an HDB block counted as covered, the middle home would have 302 m of open sky instead of 388 m. Trees, umbrellas and unmapped shelters are not counted.</p>
+  <p>Some estate paths are missing from the map. For 1,227 blocks this page assumes an uncovered path to a footpath up to 150 m away, where no mapped road, water or fence is in between. Those walks are marked as rough guesses. Without them, the middle home would have 419 m of open sky.</p>
   <p>Train exits come from LTA's July 2026 list, so stations opening on 26 December 2026 are not included. Homes are dwelling units in HDB's records. Rain is a radar echo above the ground on a grid of about 290 m, so it cannot confirm a wet pavement.</p>
   <p>Blocks you search and shelter you add stay in this page unless you copy a link or save a picture.</p>
   <p>Sources: <a href="https://datamall.lta.gov.sg/content/datamall/en/static-data.html">LTA DataMall</a>, <a href="https://data.gov.sg/datasets/d_17f5382f26140b1fdae0ba2ef6239d2f/view">HDB property information</a>, <a href="https://github.com/ayaka14732/singapore-hdb-map">block coordinates</a>, <a href="https://data.gov.sg/datasets/d_418e9ac3414fd927b7405631e0a7bc82/view">NEA radar</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL).</p>
@@ -166,7 +168,7 @@ let toastT;const toast=s=>{$('toast').textContent=s;$('toast').hidden=false;clea
 const fail=s=>{$('load').hidden=false;$('load').firstElementChild.textContent='The map could not load';$('loadText').textContent=s};
 let D;
 try{
- const r=await fetch('dry.bin');if(!r.ok)throw Error('HTTP '+r.status);
+ const r=await fetch('dry.bin?v=2');if(!r.ok)throw Error('HTTP '+r.status);
  D=DryCore.parse(new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()))
 }catch(e){fail('Check your connection and reload the page.');throw e}
 const M=D.M,NB=M.nh,S0=M.ns,X=D.X,Y=D.Y,totalHomes=D.units.reduce((a,b)=>a+b,0);
@@ -181,6 +183,7 @@ const slugs=new Map(M.blocks.map((_,i)=>[slugOf(i),i]));
 const exitName=k=>{const [s,c]=M.exits[k];return stn(M.stations[s])+', '+c};
 
 // State
+const guessed=new Set(M.guess); // assumed links through estates with unmapped paths
 let O=D.O.slice(),R0=DryCore.route(D,D.O,2),R=R0,Rf=null,fastKey='',built=new Set(),taps=[],budget=0,sel=-1,view='sg',mode='dry',wetN=null,fixNote='';
 const openOf=r=>r.open.subarray(S0,S0+NB),base=openOf(R0),planM=[0];for(const p of M.plan)planM.push(planM.at(-1)+p.m);
 function fast(){const k=[...built].join();if(!Rf||k!==fastKey){Rf=DryCore.route(D,O,0);fastKey=k}return Rf}
@@ -259,10 +262,10 @@ const homesAt=new Float64Array(M.stations.length);{const root=new Int32Array(D.n
 const sum=new Map();M.exits.forEach(([s],i)=>{const v=S0+NB+i,a=sum.get(s)||[0,0,0];a[0]+=X[v];a[1]+=Y[v];a[2]++;sum.set(s,a)});
 const stations=[...sum].map(([s,[x,y,n]])=>({name:stn(M.stations[s]).replace(/ (MRT|LRT)$/,''),x:x/n,y:y/n,homes:homesAt[s]})).sort((a,b)=>b.homes-a.homes);
 function edgePts(e,from){const a=[];for(let i=D.gs[e];i<D.gs[e+1];i++)a.push([D.G[i*2],D.G[i*2+1]]);if(D.A[e]!==from)a.reverse();return a}
-function routeOf(b){const r=current(),w=DryCore.walk(D,r,b);return {parts:w.steps.map(([e,v])=>({e,l:D.L[e]/10,o:O[e]/10,pts:edgePts(e,v),built:built.has(e)})),exit:w.exit,len:r.len[S0+b]/10,open:r.open[S0+b]/10}}
+function routeOf(b){const r=current(),w=DryCore.walk(D,r,b);return {parts:w.steps.map(([e,v])=>({e,l:D.L[e]/10,o:O[e]/10,pts:edgePts(e,v),built:built.has(e)})),exit:w.exit,len:r.len[S0+b]/10,open:r.open[S0+b]/10,guess:w.steps.some(([e])=>guessed.has(e))}}
 const tone=p=>p.built?'#d8ff71':p.o>p.l*.5?'#ff7d52':'#3fdcc4';
 function trace(c,pts,f){c.beginPath();pts.forEach((q,i)=>{const [a,b]=f(...q);i?c.lineTo(a,b):c.moveTo(a,b)})}
-function pathOn(c,parts,f,w){c.lineCap=c.lineJoin='round';for(const back of [true,false])for(const p of parts){trace(c,p.pts,f);c.lineWidth=back?w+5:w;c.strokeStyle=back?'#081530':tone(p);c.stroke()}}
+function pathOn(c,parts,f,w){c.lineCap=c.lineJoin='round';for(const back of [true,false])for(const p of parts){trace(c,p.pts,f);c.lineWidth=back?w+5:w;c.strokeStyle=back?'#081530':tone(p);c.setLineDash(!back&&guessed.has(p.e)?[w*.5,w*2]:[]);c.stroke()}c.setLineDash([])}
 const face='"Segoe UI",system-ui,sans-serif';
 function tag(c,s,x,y,lime,sz=12,edge=W){c.font='650 '+sz+'px '+face;const w=c.measureText(s).width+14,h=sz+10;x=Math.round(Math.max(6,Math.min(edge-w-6,x-w/2)));y=Math.round(y-h-10);c.fillStyle=lime?'#d8ff71':'#081530';c.beginPath();c.roundRect(x,y,w,h,6);c.fill();c.fillStyle=lime?'#0b1c3a':'#fff';c.textBaseline='middle';c.textAlign='left';c.fillText(s,x+7,y+h/2+.5);return [x,y,x+w,y+h]}
 let cursor=null;
@@ -342,7 +345,7 @@ const fixable=r=>r.parts.filter(p=>(D.F[p.e]&1)&&O[p.e]>0);
 function showBlock(){
  $('none').hidden=sel>=0;$('one').hidden=sel<0;if(sel<0)return;const r=routeOf(sel),was=base[sel]/10;
  $('bName').textContent='Blk '+bName(sel);$('bTo').textContent='To '+exitName(r.exit)+'. '+fmt(D.units[sel])+(D.units[sel]===1?' home':' homes')+' in this block.';
- $('bOpen').textContent=fmt(r.open)+' m';$('bLen').textContent=fmt(r.len)+' m';
+ $('bGuess').hidden=!r.guess;$('bOpen').textContent=fmt(r.open)+' m';$('bLen').textContent=fmt(r.len)+' m';
  $('strip').replaceChildren(...r.parts.map(p=>{const i=el('i');i.style.flex=p.l+' 0 0';i.style.background=p.o>0&&p.o<p.l?`linear-gradient(90deg,#3fdcc4 ${100-p.o/p.l*100}%,#ff7d52 0)`:tone(p);return i}));$('strip').setAttribute('aria-label',fmt(r.len-r.open)+' metres under cover and '+fmt(r.open)+' metres in the open, from home to the train');
  const k=Math.round(rankAt[sel]*100);$('bRank').textContent=mode==='fast'?'The more sheltered route has '+fmt(R.open[S0+sel]/10)+' m in the open and is '+fmt(R.len[S0+sel]/10)+' m long.':built.size&&was-r.open>=1?'Your added shelter cuts the open part from '+fmt(was)+' m to '+fmt(r.open)+' m.':(k<1?'Fewer than 1%':k+'%')+' of HDB homes have less open sky than this block.';
  const m=fixable(r).reduce((a,p)=>a+p.o,0);$('fix').hidden=mode!=='dry';$('fix').disabled=m<1;$('fix').textContent=m<1?'No open stretch left to roof':'Roof '+fmt(m)+' m of this walk';
@@ -369,10 +372,10 @@ function showBuild(){
 $('undo').onclick=()=>{taps.pop();rebuild();setHash()};$('reset').onclick=()=>{taps=[];setBudget(0)};
 
 // Links
-const VER='1';
+const VER='2';
 function setHash(){const q=[];if(sel>=0&&view==='block')q.push('blk='+slugOf(sel));if(budget)q.push('plan='+budget);if(taps.length)q.push('add='+VER+'.'+[...new Set(taps.flat())].map(e=>e.toString(36)).join('.'));if(view==='build')q.push('view=build');history.replaceState(null,'',location.pathname+location.search+(q.length?'#'+q.join('&'):''))}
 function readHash(){const q=new URLSearchParams(location.hash.slice(1)),b=slugs.get(q.get('blk')||''),a=(q.get('add')||'').split('.');budget=Math.min(M.plan.length,Math.max(0,parseInt(q.get('plan'))||0));$('metres').value=budget;taps=[];
- if(a[0]===VER){const e=a.slice(1,3000).map(s=>parseInt(s,36)).filter(e=>e>=0&&e<D.m&&D.F[e]&1);if(e.length)taps=[[...new Set(e)]]}
+ if(a[0]===VER){const e=a.slice(1,3000).map(s=>parseInt(s,36)).filter(e=>e>=0&&e<D.m&&D.F[e]&1);if(e.length)taps=[[...new Set(e)]]}else if(a[0])toast('This link was made with an older map. Its hand-added shelter is not shown.')
  if(b!=null)sel=b;rebuild();if(b!=null)pick(b);else if(q.get('blk')){setView('block');toast('That block is not in the list. Search for it above.')}else setView(q.get('view')==='build'||budget||taps.length?'build':'sg')}
 addEventListener('hashchange',readHash);
 async function copy(){setHash();try{await navigator.clipboard.writeText(location.href);toast('Link copied')}catch{prompt('Copy this link',location.href)}}
@@ -428,7 +431,7 @@ $('save').onclick=async()=>{
  const nm='Blk '+bName(sel)+' to '+exitName(r.exit);let s=40;F(500,s);while(x.measureText(nm).width>960&&s>22)F(500,--s);x.fillStyle='#c9d7ec';x.fillText(nm,64,306);F(500,30);x.fillText(fmt(r.len)+' m walk, '+(mode==='dry'?'more sheltered route':'shortest route')+(built.size?', with added shelter':''),64,354);
  let p=60;for(const a of r.parts){const w=a.l/r.len*960,d=(1-a.o/a.l)*w;x.fillStyle=a.built?'#d8ff71':'#3fdcc4';x.fillRect(p,1140,d+.6,54);x.fillStyle='#ff7d52';if(w-d>.1)x.fillRect(p+d,1140,w-d+.6,54);p+=w}
  F(500,26);x.fillStyle='#c9d7ec';x.fillText('Home',60,1230);x.textAlign='right';x.fillText('Train',1020,1230);x.textAlign='left';
- F(700,30);x.fillStyle='#d8ff71';x.fillText('Check your block: yoloizaac.github.io/raincheck/dry',60,1286);F(400,20);x.fillStyle='#a9bbd8';x.fillText('Estimated from mapped paths. © OpenStreetMap contributors, LTA, HDB',60,1322);
+ F(700,30);x.fillStyle='#d8ff71';x.fillText('Check your block: yoloizaac.github.io/raincheck/dry',60,1286);F(400,20);x.fillStyle='#a9bbd8';x.fillText((r.guess?'The dashed part is a guess because its path is not mapped. ©':'Estimated from mapped paths. ©')+' OpenStreetMap contributors, LTA, HDB',60,1322);
  const l=el('a');l.href=URL.createObjectURL(await new Promise(k=>c.toBlob(k)));l.download='Dry Run - Blk '+bName(sel)+'.png';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),9e3);toast('Picture saved')
 };
 

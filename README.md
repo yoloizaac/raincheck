@@ -32,7 +32,7 @@ Select **To the bus** to see the next five buses you can catch and when to leave
 
 - Select **Going home** to check the walk back. Choose the train exit or the bus stop where you get off.
 - Each block lists up to six stops within a 600 m walk. The timing leaves one spare minute at the stop.
-- Some estate paths are missing from the map. If no mapped road, water or fence is in the way, Brolly assumes you can cut through the estate and says the walk is a rough guess. Dry Run does not make this guess, so its train walks can be longer.
+- Some estate paths are missing from the map. If no mapped road, water or fence is in the way, Brolly assumes you can cut through the estate and says the walk is a rough guess. Dry Run does the same for walks to the train.
 - LTA bus times come through [ArriveLah](https://github.com/cheeaun/arrivelah). It receives the stop code, not your block.
 
 ## Dry Run
@@ -42,7 +42,8 @@ Select **To the bus** to see the next five buses you can catch and when to leave
 - Search for a block to see its walk, or replay the radar from 19 December 2026.
 - Select **Add shelter** and tap an open path to roof it. The page reroutes every home.
 - Routes count an open metre as three covered ones. Cover comes from LTA covered linkways and sheltered bridges, building roofs and OpenStreetMap tags.
-- The map misses shortcuts through void decks. The middle home has 419 m of open sky. That falls to 331 m if every path within 10 m of an HDB block counts as covered.
+- The map misses shortcuts through void decks. The middle home has 388 m of open sky. That falls to 302 m if every path within 10 m of an HDB block counts as covered.
+- For 1,227 blocks whose estate paths are not mapped, the walk starts with an assumed uncovered path and is marked as a rough guess. Without these, the middle home would have 419 m of open sky.
 - Train exits come from LTA's July 2026 list. Stations opening on 26 December 2026 are not included.
 
 ## Try the recorded walk
