@@ -30,8 +30,9 @@ Brolly opens on a 3D map of your neighbourhood. Tap your block, search for it, o
 
 Select **To the bus** to see the next five buses you can catch and when to leave for each. If rain is likely on the first walk and a later bus at least halves the chance, Brolly names the later bus. Tap bus numbers to hide the rest.
 
+- Select **Going home** to check the walk back. Choose the train exit or the bus stop where you get off.
 - Each block lists up to six stops within a 600 m walk. The timing leaves one spare minute at the stop.
-- Some paths to a stop are missing from the map. If no road, water or fence is in the way, Brolly estimates the walk and says it is a rough guess.
+- Some estate paths are missing from the map. If no mapped road, water or fence is in the way, Brolly assumes you can cut through the estate and says the walk is a rough guess. Dry Run does not make this guess, so its train walks can be longer.
 - LTA bus times come through [ArriveLah](https://github.com/cheeaun/arrivelah). It receives the stop code, not your block.
 
 ## Dry Run

@@ -23,7 +23,7 @@ h1{font-size:30px;line-height:1.05;letter-spacing:-.01em;font-weight:700;margin:
 #way{display:flex;gap:20px;margin:0 0 12px;border-bottom:1px solid var(--line)}#way button{min-height:44px;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-1px}#way button[aria-pressed=true]{color:var(--ink);border-color:var(--ink);font-weight:700}
 #times button{display:grid;grid-template-columns:62px 1fr auto;column-gap:10px;align-items:center;width:100%;min-height:54px;padding:6px 8px 6px 0;text-align:left;border-top:1px solid var(--line)}#times strong{grid-area:1/1/3;font-size:24px;line-height:1;padding-left:8px;border-left:4px solid transparent;align-self:stretch;display:flex;align-items:center}#times span{font-size:17px;grid-area:1/2}#times em{grid-area:1/3/3;font-style:normal;font-weight:700}#times small{grid-area:2/2;color:var(--soft);font-size:14px;line-height:1.2}
 #times button[aria-pressed=true]{background:#edf2ee}#times button[aria-pressed=true] strong{border-color:#3d7f10}#times [data-s=wet] em{color:var(--wet)}#times [data-s=dry] em{color:var(--dry)}#times [data-s=maybe] em{color:var(--maybe)}
-#busbox{border-top:1px solid var(--line);padding-top:10px}#busbox label{display:block;font-size:14px;color:var(--soft)}#stop{width:100%;height:46px;border:1px solid #87939c;border-radius:4px;padding:0 10px;background:#fff;text-overflow:ellipsis;margin-top:4px}
+#busbox{border-top:1px solid var(--line);padding-top:10px}#busbox label{display:block;font-size:14px;color:var(--soft)}#homebox{margin:0 0 12px}#homebox label{display:block;font-size:14px;color:var(--soft)}#stop,#from{width:100%;height:46px;border:1px solid #87939c;border-radius:4px;padding:0 10px;background:#fff;text-overflow:ellipsis;margin-top:4px}
 #nos{display:flex;gap:6px;overflow-x:auto;padding:8px 3px 4px;margin:0 -3px;scrollbar-width:thin}#nos button{flex:none;min-width:46px;min-height:44px;padding:0 9px;border:1px solid #87939c;border-radius:4px}#nos button[aria-pressed=true]{background:#3d7f10;border-color:#3d7f10;color:#fff}
 #leave label{display:flex;justify-content:space-between;font-weight:700}#wait{width:100%;height:40px;margin:0;accent-color:var(--ink)}#strip{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;height:8px}#strip i{background:var(--line)}#strip i[data-s=dry]{background:#2f9a6f}#strip i[data-s=maybe]{background:#d99a2b}#strip i[data-s=wet]{background:var(--wet)}
 .key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:10px 0 0;padding:0;list-style:none}.key li::before{content:"";display:inline-block;width:16px;height:5px;margin-right:6px;vertical-align:middle;background:var(--c)}
@@ -38,6 +38,7 @@ h1{font-size:30px;line-height:1.05;letter-spacing:-.01em;font-weight:700;margin:
 <section id="setup"><h1>Do I need an umbrella?</h1><p id="intro">Tap your HDB block on the map, search for it, or use your location.</p><button id="near">Use my location</button></section>
 <section id="answer" hidden><div id="way" role="group" aria-label="Where you are going"><button data-d="bus">To the bus</button><button data-d="out">To the train</button><button data-d="home">Going home</button></div>
  <h1 id="say" aria-live="polite">Checking the radar</h1><p id="why"></p>
+ <div id="homebox" hidden><label for="from">Walking home from</label><select id="from"></select></div>
  <div id="leave" hidden><label for="wait"><span id="waitText">Leave now</span><span>30 min</span></label><input id="wait" type="range" min="0" max="30" step="5" value="0"><div id="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
  <div id="times" role="group"></div>
  <ul class="key"><li style="--c:#05855c">Sheltered</li><li style="--c:#ff5c1a">Open</li><li style="--c:#1a5cff">Open, rain</li></ul><p id="age"></p>
@@ -47,7 +48,7 @@ h1{font-size:30px;line-height:1.05;letter-spacing:-.01em;font-weight:700;margin:
  <p>Brolly moves the latest NEA rain radar along its recent path, checks the uncovered parts of your walk and turns that into a chance of rain. The walk is the more sheltered route at 80 m a minute.</p>
  <p>The chances were fitted on seven December days and tested on six others, for walks up to 30 minutes ahead. When it said about 8%, radar showed rain 8% of the time. "No umbrella needed" means under 5%, and rain showed up on 1% to 3% of those walks.</p>
  <p>From 11 am to 7 pm it missed about 1 in 15 wet walks. Before 11 am and after 7 pm it rarely rained, and Brolly missed about 4 in 10.</p>
- <p>If the path to a stop is not on the map and no road, water or fence is in the way, the walk is a rough guess. Leave earlier the first time you try it.</p>
+ <p>Some estate paths are not on the map. If no mapped road, water or fence is in the way, Brolly assumes you can cut through the estate and calls the walk a rough guess. Leave earlier the first time you try it.</p>
  <p>To the bus, Brolly allows one spare minute at the stop. Bus times come from LTA through <a href="https://github.com/cheeaun/arrivelah">ArriveLah</a>, which receives the stop code but not your block.</p>
  <p>New storms can form overhead within minutes. Radar sees rain above the ground, so a drizzle may not reach you. Shortcuts under void decks are not on the map. For lightning, check <a href="https://www.weather.gov.sg/lightning/">NEA</a>.</p>
  <p>Bus positions are live and move between updates, which arrive about every 25 seconds. Streets, buildings and shelters come from map data. HDB heights use floor counts. Some other heights, the colours and most trees are illustrative. Bus models are drawn larger than life.</p>
@@ -260,12 +261,12 @@ const store={get(k){try{return JSON.parse(localStorage.getItem('brolly-'+k))}cat
 const sgt=t=>new Date(t+288e5).toISOString().slice(11,16),day=t=>new Date(t+288e5).toISOString().slice(0,10);
 let data=null,dataP=null,me=null,dir=DIRS.includes(store.get('dir'))?store.get('dir'):'out',wait=0,bus=null,arr=null,pick=null,busBad='',shown={wait:0,buses:[]},framed='',busId=0,radar=null,bad='',busy=false;
 const load=()=>dataP||(dataP=fetch('blocks.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>data=d).catch(e=>{dataP=null;throw e}));
-// b = [number, street, postal, x, y, exit, length, open metres, flat cells]
+// b = [number, street, postal, x, y, exit, length, open metres, flat cells, 1 if part of it is guessed]
 const slug=b=>(b[0]+'-'+data.streets[b[1]]).toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const cells=f=>{const seg=[];for(let i=0;i<f.length;i+=4)seg.push(f.slice(i,i+4).map((v,k)=>k===2?v/10:v));return seg};
-function pack(b){return {name:'Blk '+b[0]+' '+data.streets[b[1]],slug:slug(b),exit:data.exits[b[5]],len:b[6],open:b[7],seg:cells(b[8])}}
+function pack(b){return {name:'Blk '+b[0]+' '+data.streets[b[1]],slug:slug(b),exit:data.exits[b[5]],len:b[6],open:b[7],seg:cells(b[8]),guess:b[9]}}
 function choose(b){me=pack(b);wait=0;pick=null;store.set('me',me);$('hits').replaceChildren();$('q').value=me.name;$('q').blur();link();show();openBus()}
-function link(){history.replaceState(null,'',location.pathname+(me?'#blk='+me.slug+(dir==='out'?'':'&dir='+dir)+(dir==='bus'&&bus?.slug===me.slug&&bus.at?'&stop='+bus.at:''):''))}
+function link(){history.replaceState(null,'',location.pathname+(me?'#blk='+me.slug+(dir==='out'?'':'&dir='+dir)+(bus?.slug!==me.slug?'':dir==='bus'&&bus.at?'&stop='+bus.at:homeStop()?'&from='+homeStop():''):''))}
 
 // Setup
 const norm=s=>s.toLowerCase().replace(/['.]/g,'').replace(/[^a-z0-9]+/g,' ').trim();let turn=0;
@@ -308,17 +309,20 @@ async function refresh(){
 }
 
 // Around the block. A walk is [stop, length, open metres, flat cells, 1 if guessed, line], a stop is [name, road, next stop, services, x, y]
-async function openBus(want){
+// The stop you walk home from, or nothing for the train
+const homeStop=()=>dir==='home'&&bus?.slug===me?.slug&&bus.walks.some(w=>w[0]===bus.home)?bus.home:'';
+async function openBus(want,from){
  const slugNow=me.slug;busBad='';
- if(bus?.slug!==slugNow){bus=store.get('around');if(bus?.slug!==slugNow)bus=null}
- if(!bus){show();try{await load();const i=data.blocks.findIndex(b=>slug(b)===slugNow),r=await fetch('bus/'+(i>>7)+'.json');if(!r.ok)throw Error();const d=await r.json(),walks=d.walks[i&127];if(me?.slug!==slugNow)return;bus={slug:slugNow,walks,id:i,train:d.train[i&127],pos:d.at[i&127],stops:Object.fromEntries(walks.map(w=>[w[0],d.stops[w[0]]])),at:walks[0]?.[0],only:{}}}catch{busBad='Could not load the map of your walk.';show();return}}
- if(want&&bus.stops[want])bus.at=want;keep();if(bus.at)fillStops();show();arrivals()
+ if(bus?.slug!==slugNow){bus=store.get('around2');if(bus?.slug!==slugNow)bus=null}
+ if(!bus){show();try{await load();const i=data.blocks.findIndex(b=>slug(b)===slugNow),r=await fetch('bus/'+(i>>7)+'.json');if(!r.ok)throw Error();const d=await r.json(),walks=d.walks[i&127];if(me?.slug!==slugNow)return;me=pack(data.blocks[i]);store.set('me',me);bus={slug:slugNow,walks,id:i,train:d.train[i&127],pos:d.at[i&127],stops:Object.fromEntries(walks.map(w=>[w[0],d.stops[w[0]]])),at:walks[0]?.[0],only:{}}}catch{busBad='Could not load the map of your walk.';show();return}}
+ if(want&&bus.stops[want])bus.at=want;if(from!==undefined&&(!from||bus.stops[from]))bus.home=from;keep();$('from').replaceChildren(new Option(me.exit,''),...bus.walks.map(w=>new Option('Bus stop '+bus.stops[w[0]][0]+', '+bus.stops[w[0]][1],w[0])));$('from').value=homeStop();if(bus.at)fillStops();show();arrivals()
 }
-const keep=()=>{store.set('around',bus);link()},stopWalk=()=>{const w=bus.walks.find(w=>w[0]===bus.at);return {len:w[1],open:w[2],seg:cells(w[3]),guess:w[4],line:w[5]}};
+const keep=()=>{store.set('around2',bus);link()},stopWalk=(at=bus.at)=>{const w=bus.walks.find(w=>w[0]===at);return {len:w[1],open:w[2],seg:cells(w[3]),guess:w[4],line:w[5]}};
 function fillStops(){
  $('stop').replaceChildren(...bus.walks.map(w=>{const q=bus.stops[w[0]],o=new Option(q[0]+', '+mins(w[1])+' min walk, next stop '+q[2],w[0]);o.selected=w[0]===bus.at;return o}));
  const only=bus.only[bus.at]||[];$('nos').replaceChildren(...(bus.at?bus.stops[bus.at][3]:[]).map(n=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',only.includes(n));b.onclick=()=>{const v=bus.only[bus.at]||[];bus.only[bus.at]=v.includes(n)?v.filter(x=>x!==n):[...v,n];b.setAttribute('aria-pressed',!v.includes(n));pick=null;keep();show()};return b}))
 }
+$('from').onchange=e=>{bus.home=e.target.value;keep();show()};
 $('stop').onchange=e=>{bus.at=e.target.value;pick=arr=null;keep();fillStops();show();arrivals()};
 async function arrivals(){
  if(dir!=='bus'||!bus?.at||bus.slug!==me?.slug||document.hidden)return;const code=bus.at;
@@ -337,11 +341,11 @@ function draw(){
  const box=$('panel').getBoundingClientRect(),wide=innerWidth>=760;Scene.pad(wide?{l:box.right,b:0,t:0}:{l:0,b:innerHeight-box.top,t:70});
  const age=radar?(Date.now()-radar.t)/6e4:1e9;Scene.radar(age<=LATE?radar.g:null,radar?.d||[0,0]);
  if(!me||bus?.slug!==me.slug){Scene.lead(Math.min(age,LATE));Scene.sync({home:-1,way:1,spots:[],buses:[]});framed='';return}
- const walk=dir==='bus'&&bus.at?stopWalk():null,line=unpack(walk?walk.line:bus.train),end=line.at(-1),len=walk?walk.len:me.len,stop=walk&&bus.stops[bus.at];
+ const code=dir==='bus'?bus.at:homeStop(),walk=code?stopWalk(code):null,line=unpack(walk?walk.line:bus.train),end=line.at(-1),len=walk?walk.len:me.len,stop=walk&&bus.stops[code];
  Scene.lead(age+Math.max(0,shown.wait)+len/160);
  Scene.sync({home:bus.id,way:dir==='home'?-1:1,route:line,spots:[{key:'home',cls:'home',text:me.name.split(' ').slice(0,2).join(' '),x:bus.pos[0]-3e4,y:bus.pos[1]-38e3},{key:'end',cls:'end',text:stop?stop[0]:me.exit,x:end[0],y:end[1],z:5}],
-  buses:walk?shown.buses.filter(b=>b.lat).map(b=>({key:b.id,no:b.no,lat:b.lat,lng:b.lng,type:b.type,on:b.on,toward:[end[0],end[1]]})):[]});
- const on=walk&&shown.buses.find(b=>b.on&&b.lat),v=on&&Scene.svy(on.lat,on.lng),near=v&&Math.hypot(v[0]-end[0],v[1]-end[1])<1200,key=me.slug+(walk?bus.at:'train')+(shown.buses.length?'+':'');if(key!==framed){const first=!framed,again=framed+'+'===key;framed=key;if(again&&(Scene.touched||!near))return;setTimeout(()=>{const b=$('panel').getBoundingClientRect();Scene.pad(innerWidth>=760?{l:b.right,b:0,t:0}:{l:0,b:innerHeight-b.top,t:70});Scene.fit(near?[...line,v]:line,first&&!Scene.seen);Scene.seen=true},first?350:30)}
+  buses:walk&&dir==='bus'?shown.buses.filter(b=>b.lat).map(b=>({key:b.id,no:b.no,lat:b.lat,lng:b.lng,type:b.type,on:b.on,toward:[end[0],end[1]]})):[]});
+ const on=walk&&shown.buses.find(b=>b.on&&b.lat),v=on&&Scene.svy(on.lat,on.lng),near=v&&Math.hypot(v[0]-end[0],v[1]-end[1])<1200,key=me.slug+(code||'train')+(shown.buses.length?'+':'');if(key!==framed){const first=!framed,again=framed+'+'===key;framed=key;if(again&&(Scene.touched||!near))return;setTimeout(()=>{const b=$('panel').getBoundingClientRect();Scene.pad(innerWidth>=760?{l:b.right,b:0,t:0}:{l:0,b:innerHeight-b.top,t:70});Scene.fit(near?[...line,v]:line,first&&!Scene.seen);Scene.seen=true},first?350:30)}
 }
 
 // Answer
@@ -361,17 +365,17 @@ function render(){
  const none=(bad||'The latest scan is too old to trust.')+' Look outside, or bring one. Trying again every minute.',map=w=>' The map shows rain projected for '+at(w)+'.';
  const say=(s,why)=>{if(ok)document.body.dataset.s=s;else delete document.body.dataset.s;$('say').textContent=ok?title[s]:failed?'No answer right now':'Checking the radar';$('why').textContent=why+(!ok&&failed?' '+none:'');$('age').textContent=ok?'Radar from '+sgt(radar.t)+', '+Math.round(age)+' min ago.'+(bad?' '+bad:map(shown.wait)):''};
  const ready=dir==='bus'&&bus?.slug===me.slug;$('busbox').hidden=!ready||!bus.at;$('leave').hidden=dir==='bus'||!ok;$('times').setAttribute('aria-label',dir==='bus'?'Buses you can catch, with the time to leave':'When you leave');
- if(dir==='bus')return showBus(ready,now,age,ok,say,at);
- const trip=dir==='out'?me.name+' to '+me.exit:me.exit+' to '+me.name;
+ if(dir!=='home')$('homebox').hidden=true;if(dir==='bus')return showBus(ready,now,age,ok,say,at);
+ const code=homeStop(),W=code?stopWalk(code):me,trip=dir==='out'?me.name+' to '+me.exit:(code?'Bus stop '+bus.stops[code][0]:me.exit)+' to '+me.name,go=dir==='home'?'Start walking':'Leave';$('homebox').hidden=dir!=='home'||bus?.slug!==me.slug;
  if(!ok){options([]);say('',failed?'':trip);return}
- const ps=WAITS.map(w=>Nowcast.odds(radar.g,radar.o,radar.d,me,w,age,dir==='home',radar.gap)),s=ps.map(state),i=WAITS.indexOf(wait),later=drier(ps,i);
- say(s[i],(later>0?'Leave at '+at(WAITS[later])+' instead and the chance of rain is '+odd(ps[later])+'. ':'')+trip+'. '+mins(me.len)+' min walk, '+cover(me)+'. '+likely(ps[i]));
- options([]);$('wait').value=wait;$('wait').setAttribute('aria-valuetext',(i?'Leave at '+at(wait):'Leave now')+', '+word[s[i]]);$('waitText').textContent=(i?'Leave at '+at(wait):'Leave now')+': '+(s[i]==='dry'?'dry':pct(ps[i])+' rain');[...$('strip').children].forEach((c,k)=>c.dataset.s=s[k])
+ const ps=WAITS.map(w=>Nowcast.odds(radar.g,radar.o,radar.d,W,w,age,dir==='home',radar.gap)),s=ps.map(state),i=WAITS.indexOf(wait),later=drier(ps,i);
+ say(s[i],(later>0?go+' at '+at(WAITS[later])+' instead and the chance of rain is '+odd(ps[later])+'. ':'')+trip+'. '+mins(W.len)+' min walk, '+(W.guess?'a rough guess because part of the path is not mapped':cover(W))+'. '+likely(ps[i]));
+ options([]);$('wait').value=wait;$('wait').setAttribute('aria-valuetext',(i?go+' at '+at(wait):go+' now')+', '+word[s[i]]);$('waitText').textContent=(i?go+' at '+at(wait):go+' now')+': '+(s[i]==='dry'?'dry':pct(ps[i])+' rain');[...$('strip').children].forEach((c,k)=>c.dataset.s=s[k])
 }
 function showBus(ready,now,age,ok,say,at){
  const odds=w=>ok?Nowcast.odds(radar.g,radar.o,radar.d,walk,Math.max(0,w),age,false,radar.gap):null,risk=w=>ok?state(odds(w)):'';
  if(!ready||!bus.at){options([]);delete document.body.dataset.s;$('age').textContent='';$('say').textContent=busBad||ready?'No answer right now':'Finding your bus stops';$('why').textContent=busBad?busBad+' Check your connection.':ready?'No bus stop within a 600 m walk of '+me.name+'.':me.name;return}
- const walk=stopWalk(),name=bus.stops[bus.at][0],only=bus.only[bus.at]||[],fresh=arr?.code===bus.at&&now-arr.t<18e4,how=mins(walk.len)+' min walk to '+name+', '+(walk.guess?'a rough guess because the path is not mapped':cover(walk))+'.';
+ const walk=stopWalk(),name=bus.stops[bus.at][0],only=bus.only[bus.at]||[],fresh=arr?.code===bus.at&&now-arr.t<18e4,how=mins(walk.len)+' min walk to '+name+', '+(walk.guess?'a rough guess because part of the path is not mapped':cover(walk))+'.';
  // One spare minute at the stop. A bus stays listed until that minute is used up.
  const all=(fresh?arr.list:[]).filter(b=>!only.length||only.includes(b.no)).map(b=>({...b,go:(b.at-now)/6e4-walk.len/80-1})).filter(b=>b.go>=-1),can=all.filter(b=>b.go<=30).slice(0,5);
  if(!can.length){options([]);say(risk(0),(!fresh?busBad||'Checking bus times.':all.length?'Next bus you can catch: '+all[0].no+' at '+sgt(all[0].at)+'. Look again closer to then.':'No bus is listed that you can catch.')+' If you leave now: '+how);return}
@@ -386,7 +390,7 @@ $('share').onclick=async()=>{const url=location.href,b=$('share');try{if(navigat
 async function start(){
  const q=new URLSearchParams(location.hash.slice(1)),s=q.get('blk');if(DIRS.includes(q.get('dir')))dir=q.get('dir');me=store.get('me');if(me&&!Array.isArray(me.seg))me=null;
  if(s&&s!==me?.slug){me=null;show();note('Opening the shared block');try{await load();const b=data.blocks.find(b=>slug(b)===s);if(b){me=pack(b);if(!store.get('me'))store.set('me',me)}else note('That block is not in the list. Type yours above.')}catch{note('Could not load that block. Check your connection.')}}
- show();if(!me)load().catch(()=>{});else{$('q').value=me.name;openBus(q.get('stop'))}refresh()}
+ show();if(!me)load().catch(()=>{});else{$('q').value=me.name;openBus(q.get('stop'),q.get('from')??(q.get('dir')==='home'?'':undefined))}refresh()}
 addEventListener('hashchange',start);addEventListener('online',()=>{refresh();arrivals()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){show();refresh();arrivals()}});
 setInterval(()=>{if(!document.hidden){show();if(bad||!radar||Date.now()-radar.t>36e4)refresh()}},6e4);
 setInterval(()=>{if(dir==='bus'&&me&&!document.hidden&&bus){show();if(!arr||Date.now()-arr.t>25e3)arrivals()}},1e4);
