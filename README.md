@@ -8,21 +8,35 @@
 
 ## Brolly
 
-[Brolly](https://yoloizaac.github.io/raincheck/brolly/) answers one question: do I need an umbrella for the walk to the train? Pick an HDB block once. The page remembers it on that device.
+[Brolly](https://yoloizaac.github.io/raincheck/brolly/) answers one question: do I need an umbrella for the walk to the train or the bus? Pick an HDB block once. The page remembers it on that device.
 
-- It moves the latest NEA radar scan along its recent path and checks the uncovered parts of the walk.
-- It compares leaving now with leaving in 10, 15, 20 or 30 minutes.
-- It gives a chance of rain, fitted on seven December days and tested on six others. Radar showed rain on 1% to 3% of walks marked "No umbrella needed".
-- From 11 am to 7 pm it missed about 1 in 15 wet walks. Outside those hours it rarely rained, and it missed about 4 in 10.
+- It moves the latest NEA radar scan along its recent path and checks the uncovered parts of the walk. The strength of the rain and NEA's 2-hour forecast for your town decide how much of it should reach the ground.
+- It compares leaving now with leaving every five minutes up to half an hour from now.
+- If the walk out is dry, it checks your walk home later today against NEA's 24-hour forecast.
+- It warns about lightning within 8 km of the walk in the last 30 minutes.
 - It gives no answer when the radar scan is more than 15 minutes old.
+
+### How sure is it?
+
+The chances were checked at about 90 rain gauges on 32 days between August and December 2026. None of those days were used to build them. A gauge counts as wet from 0.2 mm in about ten minutes.
+
+| At the rain gauges | 11 am to 7 pm | Other hours |
+| --- | ---: | ---: |
+| Brolly said about 80%: it got wet | 87% | 75% |
+| Brolly said no umbrella: it got wet | 0.4% | 0.2% |
+| It rained: Brolly had said no umbrella, leaving right away | 10% | 17% |
+| It rained: Brolly had said no umbrella, leaving in 30 minutes | 18% | 27% |
+
+The chance for the walk home later was checked on 78 days, for people who leave at 7 to 9 am and walk home at 5 to 8 pm. Brolly said to bring an umbrella for about 1 walk in 3, and that covered 3 in 4 of the wet ones.
 
 ### The map
 
 Brolly opens on a 3D map of your neighbourhood. Tap your block, search for it, or select the location button.
 
-- Green parts of the walk are sheltered. Orange parts are open. Open parts turn blue where rain is projected.
+- Green parts of the walk are sheltered. Orange parts are open. Open parts turn blue where rain is likely.
 - Buses sit at their live positions and move between updates. Tap a row to see that bus and your walk together.
 - Pick a later departure and the rain moves to where the radar projection puts it.
+- If you allow location, Brolly shows the walk home when you open it away from your block.
 - Drag to move, pinch or scroll to zoom, twist or right-drag to turn.
 - Streets, buildings and shelters come from map data. HDB heights use floor counts. Some other heights, the colours and most trees are illustrative.
 
