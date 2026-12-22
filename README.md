@@ -8,7 +8,7 @@
 
 ## Brolly
 
-[Brolly](https://yoloizaac.github.io/raincheck/brolly/) answers one question: do I need an umbrella for the walk to the train or the bus? Pick an HDB block once. The page remembers it on that device.
+[Brolly](https://yoloizaac.github.io/raincheck/brolly/) answers one question: do I need an umbrella for the walk to the train or the bus? Pick your building once. It can be an HDB block, a condo, a house, a school, an office or a mall. The page remembers it on that device.
 
 - It moves the latest NEA radar scan along its recent path and checks the uncovered parts of the walk. The strength of the rain and NEA's 2-hour forecast for your town decide how much of it should reach the ground.
 - It compares leaving now with leaving every five minutes up to half an hour from now.
@@ -31,12 +31,12 @@ The chance for the walk home later was checked on 78 days, for people who leave 
 
 ### The map
 
-Brolly opens on a 3D map of your neighbourhood. Tap your block, search for it, or select the location button.
+Brolly opens on a 3D map of your neighbourhood. Tap your building or select the location button. You can also search by name, address or postal code.
 
 - Green parts of the walk are sheltered. Orange parts are open. Open parts turn blue where rain is likely.
 - Buses sit at their live positions and move between updates. Tap a row to see that bus and your walk together.
 - Pick a later departure and the rain moves to where the radar projection puts it.
-- If you allow location, Brolly shows the walk home when you open it away from your block.
+- If you allow location, Brolly shows the walk home when you open it away from your place.
 - Drag to move, pinch or scroll to zoom, twist or right-drag to turn.
 - Streets, buildings and shelters come from map data. HDB heights use floor counts. Some other heights, the colours and most trees are illustrative.
 
@@ -45,9 +45,19 @@ Brolly opens on a 3D map of your neighbourhood. Tap your block, search for it, o
 Select **To the bus** to see the next five buses you can catch and when to leave for each. If rain is likely on the first walk and a later bus at least halves the chance, Brolly names the later bus. Tap bus numbers to hide the rest.
 
 - Select **Going home** to check the walk back. Choose the train exit or the bus stop where you get off.
-- Each block lists up to six stops within a 600 m walk. The timing leaves one spare minute at the stop.
+- Each place lists up to six stops within a 600 m walk. The timing leaves one spare minute at the stop.
 - Some estate paths are missing from the map. If no mapped road, water or fence is in the way, Brolly assumes you can cut through the estate and says the walk is a rough guess. Dry Run does the same for walks to the train.
-- LTA bus times come through [ArriveLah](https://github.com/cheeaun/arrivelah). It receives the stop code, not your block.
+- LTA bus times come through [ArriveLah](https://github.com/cheeaun/arrivelah). It receives the stop code, not your place.
+
+### Buildings that are not HDB blocks
+
+The walks from HDB blocks were worked out in advance. For any other building, your device works out the walk with the same rule.
+
+- As a check, the device code was run from 1,076 HDB blocks. It chose the same train exit for 1,073 of them and the same bus stops for 1,042.
+- From a condo, school or office, the walk first follows the private paths to a gate on the map. A side gate that is missing from the map can make the real walk shorter.
+- Mapped corridors and links below ground count as sheltered. Some of them close at night.
+- A large campus such as NUS is too big for one walk. Brolly shows it on the map and asks you to tap your building.
+- The search knows about 13,700 named places and 61,000 addresses from OpenStreetMap. Some are missing, so you can tap any building instead.
 
 ## Dry Run
 

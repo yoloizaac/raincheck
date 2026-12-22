@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en-SG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Brolly: do I need an umbrella?</title><meta name="description" content="Pick your HDB block once. See if your walk to the train or bus stays dry, and if you need an umbrella for the way home.">
+<title>Brolly: do I need an umbrella?</title><meta name="description" content="Pick your building once. See if your walk to the train or bus stays dry, and if you need an umbrella for the way home.">
 <meta name="theme-color" content="#0b1c3a"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<meta property="og:title" content="Do I need an umbrella?"><meta property="og:description" content="Pick your HDB block once. See if your walk to the train or bus stays dry."><meta property="og:url" content="https://yoloizaac.github.io/raincheck/brolly/"><meta property="og:image" content="https://yoloizaac.github.io/raincheck/brolly/preview.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Do I need an umbrella?"><meta property="og:description" content="Pick your building once. See if your walk to the train or bus stays dry."><meta property="og:url" content="https://yoloizaac.github.io/raincheck/brolly/"><meta property="og:image" content="https://yoloizaac.github.io/raincheck/brolly/preview.png"><meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--ink:#14202b;--soft:#4c5a66;--paper:#fff;--line:#d5dbdf;--wet:#1a4fd6;--dry:#04724c;--maybe:#8a5200;--face:"DIN Alternate",Bahnschrift,"Roboto Condensed","Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
@@ -15,7 +15,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 #find{position:fixed;z-index:3;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;max-width:380px;background:var(--paper);border-radius:6px;box-shadow:0 2px 10px rgb(20 32 43/.22)}
 #find label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#q{width:100%;height:48px;border:0;border-radius:6px;background:none;padding:0 14px;font-size:18px;appearance:none}#q::placeholder{color:var(--soft)}
 #hits{list-style:none;margin:0;padding:0}#hits button{width:100%;min-height:46px;padding:0 14px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line)}#hits small{color:var(--soft);font-size:14px}
-#note{margin:0;padding:10px 14px;border-top:1px solid var(--line);font-size:14px;color:var(--soft);display:none}body.finding #note,body.new #note{display:block}
+#note{margin:0;padding:10px 14px;border-top:1px solid var(--line);font-size:14px;color:var(--soft);display:none}body.finding #note,body.new #note,body.tap #note{display:block}
 #tools{position:fixed;z-index:2;right:10px;top:max(70px,calc(env(safe-area-inset-top) + 60px));background:var(--paper);border-radius:6px;box-shadow:0 2px 10px rgb(20 32 43/.22);display:grid}#tools button{width:44px;height:44px;display:grid;place-items:center}#tools button+button{border-top:1px solid var(--line)}#tools svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #panel{position:fixed;z-index:2;left:0;right:0;bottom:0;max-height:50dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);border-radius:10px 10px 0 0;padding:14px 16px max(14px,env(safe-area-inset-bottom));box-shadow:0 -2px 14px rgb(20 32 43/.2)}
 h1{font-size:30px;line-height:1.05;letter-spacing:-.01em;font-weight:700;margin:0 0 6px;text-wrap:balance}body[data-s=wet] h1{color:var(--wet)}body[data-s=dry] h1{color:var(--dry)}body[data-s=maybe] h1{color:var(--maybe)}
@@ -30,15 +30,15 @@ h1{font-size:30px;line-height:1.05;letter-spacing:-.01em;font-weight:700;margin:
 .key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:10px 0 0;padding:0;list-style:none}.key li::before{content:"";display:inline-block;width:16px;height:5px;margin-right:6px;vertical-align:middle;background:var(--c)}
 #near{background:var(--ink);color:#fff;width:100%;min-height:48px;border-radius:6px;font-weight:700}#share,#install{min-height:44px;text-decoration:underline}#install{margin-left:22px}#fold{display:none}details{font-size:15px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline}details p{margin:0 0 10px}
 @media(max-width:599px),(max-width:759px) and (min-height:501px){#fold{display:block;width:100%;height:28px;margin:-14px 0 0;touch-action:none}#fold::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:#aeb8bf;margin:0 auto}body.fold #answer>:not(#fold):not(#way):not(#say):not(#bolt),body.fold #answer~details{display:none!important}body.fold #say{margin-bottom:2px}}
-@media(max-width:450px){body.new #tools{top:calc(env(safe-area-inset-top) + 130px)}}
+@media(max-width:450px){body.new #tools,body.tap #tools{top:calc(env(safe-area-inset-top) + 130px)}}
 @media(max-height:560px){#panel{max-height:48dvh}h1{font-size:25px}}
 @media(min-width:760px),(min-width:600px) and (max-height:500px){#find{left:16px;top:16px;width:380px}#panel{left:16px;right:auto;bottom:16px;width:380px;max-height:calc(100dvh - 96px);border-radius:10px;box-shadow:0 2px 14px rgb(20 32 43/.24)}#tools{top:16px;right:16px}}
 </style></head><body><main>
 <canvas id="map" tabindex="0" aria-label="3D map of the walk. Arrow keys move, plus and minus zoom, Q and E turn."></canvas><div id="tags" aria-hidden="true"></div>
-<div id="find" role="search"><label for="q">Your HDB block or postal code</label><input id="q" type="search" autocomplete="off" placeholder="Your block or postal code"><ul id="hits" aria-label="Matching blocks"></ul><p id="note" role="status">Your block is saved only on this device.</p></div>
+<div id="find" role="search"><label for="q">Your block, condo, street or postal code</label><input id="q" type="search" autocomplete="off" placeholder="Block, condo or postal code"><ul id="hits" aria-label="Matching places"></ul><p id="note" role="status">Your place is saved only on this device.</p></div>
 <div id="tools"><button id="locate" aria-label="Show where I am"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button id="in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="outz" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="north" aria-label="Turn north up"><svg viewBox="0 0 24 24"><path d="M12 3l6 17-6-4-6 4z"/></svg></button></div>
 <div id="panel">
-<section id="setup"><h1>Do I need an umbrella?</h1><p id="intro">Tap your HDB block on the map, search for it, or use your location.</p><button id="near">Use my location</button></section>
+<section id="setup"><h1>Do I need an umbrella?</h1><p id="intro">Tap your building on the map, search for it, or use your location.</p><button id="near">Use my location</button></section>
 <section id="answer" hidden><button id="fold" aria-expanded="true" aria-label="Show less"></button><div id="way" role="group" aria-label="Where you are going"><button data-d="bus">To the bus</button><button data-d="out">To the train</button><button data-d="home">Going home</button></div><p id="auto" role="status" hidden></p>
  <h1 id="say" aria-live="polite">Checking the radar</h1><p id="bolt" role="alert" hidden><svg viewBox="0 0 16 24" aria-hidden="true"><path d="M10 0 0 14h6l-2 10L16 9H9z"/></svg><span id="boltText"></span></p><p id="why"></p><p id="walk"></p>
  <div id="homebox" hidden><label for="from">Walking home from</label><select id="from"></select></div>
@@ -56,8 +56,9 @@ h1{font-size:30px;line-height:1.05;letter-spacing:-.01em;font-weight:700;margin:
  <p>For the walk home later, Brolly uses NEA's 24-hour forecast and the minutes you walk without cover. Those chances come from rain gauges and forecasts in 2023 and 2024. They were checked on 78 days between August and December 2026, for people who leave at 7 to 9 am and walk home at 5 to 8 pm. Brolly said to bring an umbrella for about 1 walk in 3, and that covered 3 in 4 of the wet ones.</p>
  <p>The lightning warning counts strikes within 8 km of your walk in the last 30 minutes. If you see no warning, that does not mean it is safe. Check <a href="https://www.weather.gov.sg/lightning/">NEA</a>.</p>
  <p>Some estate paths are not on the map. If no mapped road, water or fence is in the way, Brolly assumes you can cut through the estate and calls the walk a rough guess. Leave earlier the first time you try it. Shortcuts under void decks are not on the map either.</p>
- <p>To the bus, Brolly allows one spare minute at the stop. Bus times come from LTA through <a href="https://github.com/cheeaun/arrivelah">ArriveLah</a>, which receives the stop code but not your block.</p>
- <p>Your block and your choices are saved only on this device. Your location is used only on this device and is not saved. If you allow it, Brolly shows the walk home when you open it away from your block.</p>
+ <p>For HDB blocks, the walks were worked out in advance. For any other building, your device works out the walk with the same rule. From a condo, school or office, it first follows the private paths to a gate on the map. A side gate that is missing from the map can make your real walk shorter. Mapped corridors and links below ground count as sheltered. Some of them close at night. Names and addresses come from OpenStreetMap, so some are missing. You can tap any building instead.</p>
+ <p>To the bus, Brolly allows one spare minute at the stop. Bus times come from LTA through <a href="https://github.com/cheeaun/arrivelah">ArriveLah</a>, which receives the stop code but not your place.</p>
+ <p>Your place and your choices are saved only on this device. Your location is used only on this device. It is saved there only if you pick it as your place. The map loads in pieces of 1 km from GitHub, which hosts this page. If you allow it, Brolly shows the walk home when you open it away from your place. A link you share contains the place you picked.</p>
  <p>Bus positions are live and move between updates, which arrive about every 25 seconds. Streets, buildings and shelters come from map data. HDB heights use floor counts. Some other heights, the colours and most trees are illustrative. Bus models are drawn larger than life.</p>
  <p><a href="../dry/">See how much shelter every block has</a></p>
  <p>To open Brolly in one tap, choose Add to Home Screen in your browser menu.</p>
@@ -177,14 +178,14 @@ function busMesh(kind,on){const m=new Mesh(),c=on?0x55a51c:0x86a96f,w=0x26313a,p
  if(kind==='BD'){part(-9,-.4,3.2);part(.4,9,3.2);m.box(-.5,-1.1,.6,.5,1.1,3,0,0x3b4248)}else part(-6,6,kind==='DD'?4.4:3.2);m.box(n,-1,.8,n+.06,1,1,0,0xfff3c0);return m.up()}
 const fleet={};for(const k of ['SD','DD','BD'])fleet[k]=[busMesh(k,false),busMesh(k,true)];
 
-const tiles=new Map(),tries={},home={id:-1,mesh:null};let news=0; // news: goes up when the scenery changes, so shadows are drawn again
+const tiles=new Map(),tries={},home={id:-1,at:null,mesh:null};let news=0; // news: goes up when the scenery changes, so shadows are drawn again
 async function tile(k){
- const t={road:[],hdb:[],mesh:null,tree:null,n:0,at:performance.now()};tiles.set(k,t);let b,none=!self.DecompressionStream; // none: the sea has no file. Anything else that fails is asked for again.
- try{const r=await fetch('map/'+k+'.bin',{signal:AbortSignal.timeout(2e4)});none||=r.status===404;if(!r.ok)throw Error();b=new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}catch{t.missing=true;const n=tries[k]=(tries[k]||0)+1;if(!none)setTimeout(()=>{if(tiles.get(k)===t)tiles.delete(k)},Math.min(3e4,5e3*n));return}delete tries[k];
- const [tx,ty]=k.split('_').map(Number),bx=t.x=tx*T-OX,by=t.y=ty*T-OY,m=new Mesh(),tr=[];let p=0;const u=()=>{let r=0,s=0,c;do{c=b[p++];r|=(c&127)<<s;s+=7}while(c&128);return r>>>0},g=()=>{const r=u();return r&1?-(r+1)/2:r/2},ring=()=>{const n=u(),o=[];let x=0,y=0;for(let i=0;i<n;i++){x+=g();y+=g();o.push([bx+x/4,by+y/4])}return o};
+ const t={road:[],bld:[],mesh:null,tree:null,n:0,at:performance.now()};tiles.set(k,t);let b,none=!self.DecompressionStream; // none: the sea has no file. Anything else that fails is asked for again.
+ try{const r=await fetch('map2/'+k+'.bin?v=fa4943ce',{signal:AbortSignal.timeout(2e4)});none||=r.status===404;if(!r.ok)throw Error();b=new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}catch{t.missing=true;const n=tries[k]=(tries[k]||0)+1;if(!none)setTimeout(()=>{if(tiles.get(k)===t)tiles.delete(k)},Math.min(3e4,5e3*n));return}delete tries[k];
+ const [tx,ty]=k.split('_').map(Number),bx=t.x=tx*T-OX,by=t.y=ty*T-OY,m=new Mesh(),tr=[];let p=0;const u=()=>{let r=0,s=0,c;do{c=b[p++];r|=(c&127)<<s;s+=7}while(c&128);return r>>>0},g=()=>{const r=u();return r&1?-(r+1)/2:r/2},text=n=>new TextDecoder().decode(b.subarray(p,p+=n)),ring=()=>{const n=u(),o=[];let x=0,y=0;for(let i=0;i<n;i++){x+=g();y+=g();o.push([bx+x/4,by+y/4])}return o};
  for(let n=u();n--;)m.flat(ring(),0,3,0xd3d2c4);for(let n=u();n--;)m.flat(ring(),.14,5,0x6fa9b8);for(let n=u();n--;)m.flat(ring(),.07,3,0xa3bd84);
  for(let n=u();n--;){const r=ring();m.walls(r,2.9,3.3,0,0xe9f3ee);m.flat(r,3.3,4,0xf7fbf8)}
- for(let n=u();n--;){const id=u(),z=u()/10,r=ring(),q=hsh(r[0][0],r[0][1]);if(id){t.hdb.push([id-1,r,z]);const c=paint[q*paint.length|0];m.walls(r,0,z,1,0xf0ece2);m.walls(r,z,z+1.3,0,c);m.flat(r,z+.6,4,0xcfcac0)}else{m.walls(r,0,z,2,[0xe2ddd3,0xd8dadb,0xe6d9c8,0xd3dcd9][q*4|0]);m.flat(r,z,4,0xc7c5bf)}}
+ for(let n=u();n--;){const id=u(),z=u()/10,house=u(),name=text(u()),r=ring(),q=hsh(r[0][0],r[0][1]);if(house>1)continue;t.bld.push([id-1,r,z,name,Math.max(...r.flatMap(p=>[Math.abs(p[0]-r[0][0]),Math.abs(p[1]-r[0][1])]))]);if(id){const c=paint[q*paint.length|0];m.walls(r,0,z,1,0xf0ece2);m.walls(r,z,z+1.3,0,c);m.flat(r,z+.6,4,0xcfcac0)}else{m.walls(r,0,z,2,[0xe2ddd3,0xd8dadb,0xe6d9c8,0xd3dcd9][q*4|0]);m.flat(r,z,4,0xc7c5bf)}}
  const cls=[[.30,6,0x8d9398],[.26,6,0x979c9f],[.22,3,0xa2a6a7],[.18,3,0xb0b2b0],[.11,3,0xe7e0cf]];
  for(let n=u();n--;){const c=u(),w=u()/10,r=ring();
   if(c===6){m.ribbon(r,w,.33,0,0x9a938a);continue}
@@ -194,7 +195,7 @@ async function tile(k){
  if(u())for(const q of ring())tr.push(q[0],q[1],0,.8+hsh(q[0],q[1])*.6);
  t.mesh=m.up();news++;
  if(tr.length){t.tree=gl.createVertexArray();gl.bindVertexArray(t.tree);gl.bindBuffer(gl.ARRAY_BUFFER,tree.vb);attributes();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,tree.ib);t.ib=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,t.ib);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(tr),gl.STATIC_DRAW);gl.enableVertexAttribArray(4);gl.vertexAttribPointer(4,4,gl.FLOAT,false,16,0);gl.vertexAttribDivisor(4,1);gl.bindVertexArray(null);t.n=tr.length/4}
- if(home.id>=0&&!home.mesh)setHome()
+ if(home.at&&!home.mesh)setHome()
 }
 
 // State
@@ -204,7 +205,9 @@ const tex=(t,min)=>{for(const [a,b] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TE
 const rt=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,rt);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,480,480,0,gl.RED,gl.UNSIGNED_BYTE,new Uint8Array(230400));tex();
 const st=gl.createTexture(),fb=gl.createFramebuffer();gl.bindTexture(gl.TEXTURE_2D,st);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,2048,2048,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);tex();gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,st,0);gl.drawBuffers([gl.NONE]);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
 const lineVB=gl.createBuffer(),lineVA=gl.createVertexArray(),empty=gl.createVertexArray();gl.bindVertexArray(lineVA);gl.bindBuffer(gl.ARRAY_BUFFER,lineVB);gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(0,4,gl.FLOAT,false,24,0);gl.vertexAttribPointer(1,2,gl.FLOAT,false,24,16);gl.bindVertexArray(null);
-function setHome(){news++;home.mesh?.free();home.mesh=null;for(const t of tiles.values())for(const [id,r,z] of t.hdb)if(id===home.id){const m=new Mesh(),s=turn(r)>0?-.25:.25,q=[r.at(-1),...r,r[0]],g=r.map((_,i)=>off(q,i+1,s));m.walls(g,0,z+1.5,1,0xff8a55);m.flat(g,z+1.5,4,0xff5a1f);home.mesh=m.up();home.z=z;return}}
+// Colour the chosen building: an HDB block by its number, any other by the point it was chosen at. The tallest wins, so a tower stands out from its podium.
+function setHome(){news++;home.mesh?.free();home.mesh=null;let b=null,best=0;if(home.at)for(const t of tiles.values())for(const q of t.bld){const own=home.id>=0&&q[0]===home.id,k=(own?1e4:home.id>=0?0:1)*(within(...home.at,q[1])?2:own?1:0)*(1+q[2]);if(k>best){best=k;b=q}}if(!b)return;
+ const [,r,z]=b,m=new Mesh(),s=turn(r)>0?-.25:.25,q=[r.at(-1),...r,r[0]],g=r.map((_,i)=>off(q,i+1,s));m.walls(g,0,z+1.5,1,0xff8a55);m.flat(g,z+1.5,4,0xff5a1f);home.mesh=m.up();home.z=z}
 function setRoute(pts){route.wet=pts.filter(p=>p[2]===2).length;const v=[];let u=0;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],[ax,ay]=miter(pts,i-1),[bx,by]=miter(pts,i),l=Math.hypot(b[0]-a[0],b[1]-a[1]),o=b[2],A=[a[0],a[1],-ax,-ay,u,o],B=[a[0],a[1],ax,ay,u,o],C=[b[0],b[1],bx,by,u+l,o],D=[b[0],b[1],-bx,-by,u+l,o];v.push(...A,...B,...C,...A,...C,...D);u+=l}route.n=v.length/6;gl.bindBuffer(gl.ARRAY_BUFFER,lineVB);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW)}
 // Closest street within 30 m, pointing the way the bus is going
 function snap(x,y,hx,hy){let best=900,o=null;for(const t of tiles.values())for(const r of t.road)for(let i=1;i<r.length;i++){const a=r[i-1],dx=r[i][0]-a[0],dy=r[i][1]-a[1],l=dx*dx+dy*dy;if(!l)continue;const f=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/l)),px=a[0]+dx*f,py=a[1]+dy*f,d=(x-px)**2+(y-py)**2;if(d<best){best=d;const s=(dx*hx+dy*hy<0?-1:1)/Math.sqrt(l);o=[px,py,dx*s,dy*s]}}return o}
@@ -215,7 +218,8 @@ function ray(px,py){const q=matrices(),x=(px/W*2-1-q.sx)/q.a,y=(1-py/H*2-q.sv)/q
 function ground(px,py){const {e,d}=ray(px,py);if(d[2]>-.02)return null;const s=-e[2]/d[2];return [e[0]+d[0]*s,e[1]+d[1]*s]}
 const project=(m,x,y,z)=>{const w=m[3]*x+m[7]*y+m[11]*z+m[15];return [((m[0]*x+m[4]*y+m[8]*z+m[12])/w+1)*W/2,(1-(m[1]*x+m[5]*y+m[9]*z+m[13])/w)*H/2,w]};
 const within=(x,y,r)=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++)if((r[i][1]>y)!==(r[j][1]>y)&&x<(r[j][0]-r[i][0])*(y-r[i][1])/(r[j][1]-r[i][1])+r[i][0])c=!c;return c};
-function pick(px,py){const {e,d}=ray(px,py);if(d[2]>-.02)return;for(let z=140;z>=0;z-=2){const s=(z-e[2])/d[2];if(s<0)continue;const x=e[0]+d[0]*s,y=e[1]+d[1]*s;for(const t of tiles.values())for(const [id,r,h] of t.hdb)if(h>=z&&Math.abs(r[0][0]-x)<250&&Math.abs(r[0][1]-y)<250&&within(x,y,r)){picked(id);return}}}
+// The building under a tap, from the roof down. Its middle, or in a mall or terminal the spot that was tapped.
+function pick(px,py){const {e,d}=ray(px,py);if(d[2]>-.02)return;for(let z=140;z>=0;z-=2){const s=(z-e[2])/d[2];if(s<0)continue;const x=e[0]+d[0]*s,y=e[1]+d[1]*s;for(const t of tiles.values())for(const [id,r,h,name,e] of t.bld)if(h>=z&&Math.abs(r[0][0]-x)<=e&&Math.abs(r[0][1]-y)<=e&&within(x,y,r)){const c=[0,1].map(i=>r.reduce((s,q)=>s+q[i],0)/r.length),q=within(...c,r)&&Math.hypot(c[0]-x,c[1]-y)<100?c:[x,y];picked(id,[q[0]+OX,q[1]+OY],name);return}}}
 const lim=c=>{c.d=Math.max(110,Math.min(5200,c.d));c.pitch=Math.max(.32,Math.min(1.45,c.pitch));c.x=Math.max(-25000,Math.min(20000,c.x));c.y=Math.max(-16000,Math.min(12000,c.y));return c};
 
 // Touch, mouse and keys
@@ -245,7 +249,7 @@ function frame(ms){
  if(idle)pace=gap>pace*1.8+20?Math.min(1000,pace*1.6):Math.max(calm?240:30,pace*.97); // a device that cannot keep up gets fewer frames, not a frozen page
  const dt=Math.min(.4,gap/1000);prev=ms;if(gap>(idle?pace*1.5:45))slow+=gap>250?15:1;else slow=Math.max(0,slow-1);if(slow>40&&(rich||dpr>1)){if(dpr>1)dpr=1;else rich=false;slow=0;size()}
  if(glide){const k=calm?1:1-Math.exp(-dt*3.4);for(const a of ['x','y','d','pitch'])cam[a]+=(to[a]-cam[a])*k;let w=(to.yaw-cam.yaw)%6.28318;if(w>3.1416)w-=6.28318;if(w<-3.1416)w+=6.28318;cam.yaw+=w*k;if(Math.abs(to.x-cam.x)+Math.abs(to.y-cam.y)+Math.abs(to.d-cam.d)<.5&&Math.abs(w)<.002)glide=0}
- if(home.id<0&&!touched&&!glide&&!calm)cam.yaw=to.yaw+=dt*.02; // turn slowly until a block is chosen or the map is touched
+ if(!home.at&&!touched&&!glide&&!calm)cam.yaw=to.yaw+=dt*.02; // turn slowly until a block is chosen or the map is touched
  lead+=(leadTo-lead)*(calm?1:1-Math.exp(-dt*3));acc+=dt;if(acc>.4||!tiles.size){acc=0;stream();const n=new Date(Date.now()+288e5);hour=n.getUTCHours()+n.getUTCMinutes()/60}
  drive(Date.now(),dt);
  const q=matrices(),night=1-Math.max(0,Math.min(1,Math.min((hour-6.7)/.7,(19.4-hour)/.7))),a=(hour-13)/6*1.15,sun=unit(night>.6?[.35,-.45,.82]:[-Math.sin(a)*.85,-.42,Math.max(.42,Math.cos(a))]);gloom+=(Math.min(1,level(cam.x,cam.y)/12)-gloom)*Math.min(1,dt*2);
@@ -272,7 +276,7 @@ return {ok:true,svy,cell,cam,tiles,buses,level,home,route,get lead_(){return lea
  lead(m){leadTo=m;if(jump||!grid)lead=m;jump=false}, // the first scan shows at once, later changes glide
  
  me(p){you=p;spots=spots.filter(s=>s.key!=='you');if(p)spots.unshift({key:'you',cls:'you',text:'',x:p[0],y:p[1],z:1})},
- sync(o){if(o.home!==home.id){home.id=o.home;setHome()}route.way=o.way;const k=o.route?o.route.join():'';if(k!==route.k){route.k=k;if(k)setRoute(o.route);else route.n=route.wet=0}spots=o.spots;this.me(you);
+ sync(o){if(o.home!==home.id||String(o.at)!==String(home.at)){home.id=o.home;home.at=o.at;setHome()}route.way=o.way;const k=o.route?o.route.join():'';if(k!==route.k){route.k=k;if(k)setRoute(o.route);else route.n=route.wet=0}spots=o.spots;this.me(you);
   const seen=new Set();for(const b of o.buses){seen.add(b.key);const p=svy(b.lat,b.lng),old=buses.get(b.key);if(!old)buses.set(b.key,{...b,a:p,b:p,t0:Date.now(),span:25000,dx:1,dy:0});else{old.on=b.on;old.toward=b.toward;if(old.b[0]!==p[0]||old.b[1]!==p[1]){const n=Date.now(),f=Math.min(1,(n-old.t0)/old.span);old.a=[old.a[0]+(old.b[0]-old.a[0])*f,old.a[1]+(old.b[1]-old.a[1])*f];old.b=p;old.t0=n}}}for(const k of buses.keys())if(!seen.has(k))buses.delete(k)},
  focus(o,jump){Object.assign(to,o);lim(to);glide=1;if(jump||calm)Object.assign(cam,to)},
  fit(pts,jump){touched=false;const a=pts[0],b=pts.at(-1),keep={...cam},L=pad.l+50,Rr=W-(pad.l?70:66),top=pad.t+44,bot=H-pad.b-58;Object.assign(cam,{x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,yaw:Math.atan2(b[0]-a[0],b[1]-a[1]),pitch:.86,d:400});
@@ -290,9 +294,89 @@ const Later=(()=>{
  return {kind,features,odds}
 })();
 if(typeof module!=='undefined')module.exports=Later;
+</script><script>// The sheltered walk from any building or spot, worked out on the device from net/ (net.py) and map/ (tiles.py).
+// Same rule as stops.py and Dry Run: the cheapest of length + 2 x open metres, 80 m a minute. Metres in SVY21.
+const Walk=(()=>{
+'use strict';
+const T=1000,U=10,LAM=2,FAR=600,KEEP=6,SP=80,E0=43498.6,N0=36803.8,CM=140000/480;
+const many=(n,f)=>{const o=[];for(let i=0;i<n;i++)o.push(f(i));return o},far=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function reader(b){let p=0;const u=()=>{let r=0,k=1,c;do{c=b[p++];r+=(c&127)*k;k*=128}while(c&128);return r};return {u,g:()=>{const r=u();return r&1?-(r+1)/2:r/2},byte:()=>b[p++],text:n=>new TextDecoder().decode(b.subarray(p,p+=n)),rest:()=>b.subarray(p)}}
+// One tile of the walking network
+function net(b,k){
+ const [tx,ty]=k.split('_').map(Number),X=tx*T,Y=ty*T,{u,g,byte,rest}=reader(b),n=u(),x=new Float64Array(n),y=new Float64Array(n);
+ for(const [v,o] of [[x,X],[y,Y]])for(let i=0,a=0;i<n;i++)v[i]=o+(a+=g())/U;
+ const away=many(u(),()=>{const a=tx+g(),b=ty+g();return [a+'_'+b,u()]}),links=()=>{const m=u(),a=new Uint32Array(m),b=new Uint32Array(m),o=new Uint8Array(m);for(let i=0,s=0;i<m;i++)a[i]=s+=u();for(let i=0;i<m;i++)b[i]=a[i]+u();for(let i=0;i<m;i++)o[i]=byte();return {m,a,b,o}},pub=links(),own=links(),hall=links(),room=links(),to=k=>many(k,()=>[u(),u()/10,u()/10]);
+ const exits=many(u(),()=>{const id=u(),p=[X+g()/U,Y+g()/U];return {id,p,to:to(u())}}),walls=many(3,()=>many(u(),()=>{let a=0,b=0;return many(u(),()=>[X+(a+=g())/U,Y+(b+=g())/U])})),ends=many(u(),()=>to(2));
+ return {n,x,y,away,kinds:[[pub,0,1],[own,1,2],[hall,0,4],[room,1,4]],exits,walls,stops:JSON.parse(new TextDecoder().decode(rest())).map(([code,q],i)=>({code,info:q,p:[q[4],q[5]],to:ends[i]}))}}
+// Buildings and shelter roofs from one tile of the map
+const box=r=>({r,x0:Math.min(...r.map(q=>q[0])),x1:Math.max(...r.map(q=>q[0])),y0:Math.min(...r.map(q=>q[1])),y1:Math.max(...r.map(q=>q[1]))});
+function cover(b,k){const [tx,ty]=k.split('_').map(Number),{u,g,text}=reader(b),ring=()=>{let a=0,b=0;return many(u(),()=>[tx*T+(a+=g())/4,ty*T+(b+=g())/4])};for(let i=0;i<3;i++)for(let n=u();n--;)ring();return {roof:many(u(),()=>box(ring())),bld:many(u(),()=>{const id=u()-1,z=u()/10,house=u(),name=text(u());return {...box(ring()),id,z,house:house===1,name}})}}
+const inside=([x,y],r)=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++)if((r[i][1]>y)!==(r[j][1]>y)&&x<(r[j][0]-r[i][0])*(y-r[i][1])/(r[j][1]-r[i][1])+r[i][0])c=!c;return c};
+const edge=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l)):0;return [Math.hypot(a[0]+dx*t-p[0],a[1]+dy*t-p[1]),t]};
+const rim=(p,r)=>{let m=1e9;for(let i=0,j=r.length-1;i<r.length;j=i++)m=Math.min(m,edge(p,r[j],r[i])[0]);return m};
+// Radar cells of the open parts: [col,row,minute x 10,open metres]
+function cells(segs){const out=[];let at=0;for(const [a,b,l,o] of segs){const k=Math.max(1,Math.ceil(l/10)),m=o/k;if(m>0)for(let j=0;j<k;j++){const q=(j+.5)/k,t=(at+l*q)/SP,u=Math.floor((a[0]+(b[0]-a[0])*q-E0+70000)/CM),v=Math.floor((70000-(a[1]+(b[1]-a[1])*q-N0))/CM),z=out.at(-1);if(z&&z[0]===u&&z[1]===v&&t-z[4]<1.5){z[3]+=m;z[4]=t}else out.push([u,v,t,m,t])}at+=l}return out.filter(z=>Math.round(z[3])>0).flatMap(z=>[z[0],z[1],Math.round((z[2]+z[4])*5),Math.round(z[3])])}
+// Line for the map: half metres, straight runs with the same cover merged
+function flat(segs){const q=[[...segs[0][0],0],...segs.map(s=>[...s[1],+(s[3]>s[2]*.5)])].map(p=>[Math.round(p[0]*2),Math.round(p[1]*2),p[2]]),o=[q[0]];for(const c of q.slice(1)){const b=o.at(-1);if(c[0]===b[0]&&c[1]===b[1])continue;if(o.length>1&&b[2]===c[2]){const a=o.at(-2),n=Math.hypot(c[0]-a[0],c[1]-a[1]);if(n&&Math.abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))/n<1.2){o[o.length-1]=c;continue}}o.push(c)}return o.slice(1).reduce((f,b,i)=>f.concat(b[0]-o[i][0],b[1]-o[i][1],b[2]),o[0])}
+function heap(){const k=[],v=[];return {get n(){return k.length},push(a,b){let i=k.length;k.push(a);v.push(b);while(i){const j=i-1>>1;if(k[j]<=a)break;k[i]=k[j];v[i]=v[j];i=j}k[i]=a;v[i]=b},pop(){const r=[k[0],v[0]],a=k.pop(),b=v.pop(),n=k.length;if(n){let i=0;for(let j;(j=2*i+1)<n;i=j){if(j+1<n&&k[j+1]<k[j])j++;if(k[j]>=a)break;k[i]=k[j];v[i]=v[j]}k[i]=a;v[i]=b}return r}}}
+
+// Every walk from p over the loaded tiles. plain: only the rules stops.py knows, to compare with its walks.
+function find(tiles,covers,p,plain){
+ let N=0,M=0;for(const t of tiles.values()){t.base=N;N+=t.n;for(const [L] of t.kinds)M+=2*L.m}
+ const X=new Float64Array(N),Y=new Float64Array(N),head=new Int32Array(N).fill(-1),nx=new Int32Array(M),to=new Int32Array(M),ln=new Float64Array(M),op=new Float64Array(M),priv=new Uint8Array(M),bits=new Uint8Array(M),has=new Uint8Array(N);let m=0;
+ for(const t of tiles.values()){X.set(t.x,t.base);Y.set(t.y,t.base)}
+ const id=(t,i)=>{if(i<t.n)return t.base+i;const [k,j]=t.away[i-t.n],q=tiles.get(k);return q?q.base+j:-1};
+ for(const t of tiles.values())for(const [L,own,bit] of t.kinds){if(bit>1&&plain)continue; // 1 public, 2 private, 4 indoors
+  for(let i=0;i<L.m;i++){const a=id(t,L.a[i]),b=id(t,L.b[i]);if(a<0||b<0)continue;const l=Math.max(.01,Math.hypot(X[a]-X[b],Y[a]-Y[b])),o=l*L.o[i]/255;has[a]|=bit;has[b]|=bit;for(const [u,v] of [[a,b],[b,a]]){to[m]=v;ln[m]=l;op[m]=o;priv[m]=own;bits[m]=bit;nx[m]=head[u];head[u]=m++}}}
+ const at=i=>[X[i],Y[i]];
+ // Lines nobody walks across, close to p
+ const W=[];for(const t of tiles.values())t.walls.forEach((w,c)=>{if(c===2&&plain)return;for(const r of w)for(let i=1;i<r.length;i++){const a=r[i-1],b=r[i];if((a[0]!==b[0]||a[1]!==b[1])&&Math.min(a[0],b[0])<p[0]+210&&Math.max(a[0],b[0])>p[0]-210&&Math.min(a[1],b[1])<p[1]+210&&Math.max(a[1],b[1])>p[1]-210)W.push([a,b,c])}});
+ const x=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),clear=q=>!W.some(([a,b])=>x(p,q,a)*x(p,q,b)<=0&&x(a,b,p)*x(a,b,q)<=0);
+ // Open metres of a straight line from p: not in a building, not within 3 m of a shelter roof
+ const C=[];for(const c of covers.values())for(const [L,g] of [[c.roof,3],[c.bld,0]])for(const s of L)if(s.x0<p[0]+155&&s.x1>p[0]-155&&s.y0<p[1]+155&&s.y1>p[1]-155)C.push([s,g]);
+ const own=C.filter(([s,g])=>!g&&!plain&&inside(p,s.r)).map(c=>c[0]);
+ function ray(q){const l=far(p,q),n=Math.max(1,Math.ceil(l)),near=C.filter(([s,g])=>s.x0<Math.max(p[0],q[0])+g&&s.x1>Math.min(p[0],q[0])-g&&s.y0<Math.max(p[1],q[1])+g&&s.y1>Math.min(p[1],q[1])-g);let o=0,out=0,shut=false;
+  for(let k=0;k<n;k++){const f=(k+.5)/n,z=[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f],on=near.filter(([s,g])=>z[0]>s.x0-g&&z[0]<s.x1+g&&z[1]>s.y0-g&&z[1]<s.y1+g&&(inside(z,s.r)||g&&rim(z,s.r)<=g));if(!on.length)o++;if(!on.some(c=>own.includes(c[0])))out++;if(on.some(([s])=>s.house&&!own.includes(s)))shut=true}
+  return {l,open:l*o/n,out:l*out/n,shut:shut||W.some(([a,b,c])=>c&&x(p,q,a)*x(p,q,b)<0&&x(a,b,p)*x(a,b,q)<0)}} // out: metres beyond the building p is in. shut: through someone else's house, a fence, or the edge of a private estate
+ // Cheapest walk to every point. States 0 to N-1: still on private paths of the place it starts in. N to 2N-1: on public paths, for good.
+ function reach(seeds,guess=0){const D=new Float64Array(2*N).fill(Infinity),from=new Int32Array(2*N),by=new Int32Array(2*N),h=heap();seeds.forEach((s,i)=>{const c=s.len+LAM*s.open,z=s.i+(street?N:0);if(c<D[z]){D[z]=c;from[z]=-1-i;h.push(c,z)}});
+  while(h.n){const [d,s]=h.pop();if(d>D[s])continue;const out=s>=N;for(let e=head[out?s-N:s];e>=0;e=nx[e]){if(priv[e]&&out)continue;const z=to[e]+(priv[e]?0:N),c=d+ln[e]+LAM*op[e];if(c<D[z]){D[z]=c;from[z]=s;by[z]=e;h.push(c,z)}}}
+  return (t,g)=>{let b=null;for(const [i,l,o] of g.to){const j=id(t,i);if(j<0)continue;for(const z of [j,j+N]){const c=D[z]+l+LAM*o;if(c<(b?.cost??Infinity))b={cost:c,z,l,o}}}if(!b)return null;const segs=[];let z=b.z,q=g.p,l=b.l,o=b.o;for(;;){const a=at(z%N);segs.push([a,q,l,o]);if(from[z]<0){segs.push(...[...seeds[-1-from[z]].segs].reverse());break}q=a;l=ln[by[z]];o=op[by[z]];z=from[z]}segs.reverse();return {guess,cost:b.cost,len:segs.reduce((s,q)=>s+q[2],0),open:segs.reduce((s,q)=>s+q[3],0),segs}}}
+ const seed=(i,l,o,...via)=>({i,len:l,open:o,segs:via.length?via:[[p,at(i),l,o]]}),near=[];for(let i=0;i<N;i++)if(has[i]&&(!plain||has[i]&1)){const d=Math.hypot(X[i]-p[0],Y[i]-p[1]);if(d<=150)near.push([d,i])}near.sort((a,b)=>a[0]-b[0]);
+ let first=[],rough=0,street=false;
+ if(plain)first=near.filter(q=>q[0]<=40).map(([d,i])=>seed(i,d,ray(at(i)).open));
+ else{ // Points and links up to 40 m from the building, or from p in the open
+  const R=40+Math.max(0,...own.flatMap(s=>s.r.map(q=>far(q,p)))),ways=[],mine=q=>own.some(s=>inside(q,s.r)); // corridors and links below ground count only inside the building, or where they come out
+  for(const [d,i] of near)if(d<=R&&(has[i]&3||mine(at(i))))ways.push([ray(at(i)),q=>[seed(i,q.l,q.open)],has[i]&1]);
+  for(let a=0;a<N;a++)if(has[a])for(let e=head[a];e>=0;e=nx[e]){const b=to[e];if(b<a||Math.min(X[a],X[b])>p[0]+R||Math.max(X[a],X[b])<p[0]-R||Math.min(Y[a],Y[b])>p[1]+R||Math.max(Y[a],Y[b])<p[1]-R)continue;const [d,t]=edge(p,at(a),at(b));if(d>R||t<=0||t>=1)continue;const f=[X[a]+(X[b]-X[a])*t,Y[a]+(Y[b]-Y[a])*t];if(bits[e]===4&&!mine(f))continue;const l=ln[e],o=op[e];
+   ways.push([ray(f),q=>[seed(a,q.l+t*l,q.open+t*o,[p,f,q.l,q.open],[f,at(a),t*l,t*o]),seed(b,q.l+(1-t)*l,q.open+(1-t)*o,[p,f,q.l,q.open],[f,at(b),(1-t)*l,(1-t)*o])],!priv[e]])}
+  let use=ways.filter(w=>w[0].out<=40);const free=use.filter(w=>!w[0].shut);if(free.length)use=free;else rough=1;
+  street=!own.length&&use.some(w=>w[2]);if(street)use=use.filter(w=>w[2]); // someone on a public path does not walk through a private estate
+  first=use.flatMap(w=>w[1](w[0]))}
+ if(!first.length){rough=plain?0:1;let b=[1e9,-1];for(let i=0;i<N;i++)if(has[i]&1){const d=Math.hypot(X[i]-p[0],Y[i]-p[1]);if(d<b[0])b=[d,i]}if(b[1]>=0)first=[seed(b[1],b[0],ray(at(b[1])).open)]}
+ const walk=reach(first,rough);
+ // Estates whose own paths are not mapped: an uncovered link to a path 40 to 150 m away, 1.3 times the straight line, where nothing is in the way
+ const guessed=(q,d)=>1.3*(own.length?ray(q).out:d),cnt={},link=[];for(const [d,i] of near){if(d<=40||!(has[i]&3))continue;const s=Math.floor((Math.atan2(Y[i]-p[1],X[i]-p[0])+Math.PI)/(Math.PI/4));if((cnt[s]||0)>=3)continue;cnt[s]=(cnt[s]||0)+1;if(clear(at(i)))link.push(seed(i,1.3*d,guessed(at(i),d)))}
+ const guess=reach(link,1),shorter=(a,b)=>b.len<a.len*.8&&a.len-b.len>=60,got=[];
+ for(const t of tiles.values())for(const g of t.stops){if(far(g.p,p)>FAR)continue;let a=walk(t,g),b=guess(t,g),r=a;if(b&&(!a||shorter(a,b)&&!(b.cost>a.cost&&a.len<=FAR)))r=b;if(r&&r.len>FAR)r=null;
+  const d=1.3*far(g.p,p);if(d<=260&&d>5&&(!r||r.len>d*1.55)&&clear(g.p)){const o=guessed(g.p,d/1.3),c=d+LAM*o;if(!r||r.cost>=c)r={cost:c,len:d,open:o,segs:[[p,g.p,d,o]],guess:1}}if(r)got.push({...r,g})}
+ let train=null,alt=null;for(const t of tiles.values())for(const g of t.exits){const a=walk(t,g),b=guess(t,g);if(a&&a.cost<(train?.cost??Infinity))train={...a,g};if(b&&b.cost<(alt?.cost??Infinity))alt={...b,g};if(own.length&&far(g.p,p)<400){const q=ray(g.p),c=q.l+LAM*q.open;if(q.out<=20&&!q.shut&&c<(train?.cost??Infinity))train={cost:c,len:q.l,open:q.open,segs:[[p,g.p,q.l,q.open]],g}}} // an exit in or beside the building
+ if(alt&&(!train||shorter(train,alt)&&alt.cost<train.cost))train=alt;
+ const tidy=w=>({len:Math.round(w.len),open:Math.round(w.open),cells:cells(w.segs),guess:w.guess||0,line:flat(w.segs)}),keep=[],seen=new Set();
+ got.sort((a,b)=>a.cost-b.cost);for(const w of got){const fresh=w.g.info[3].flatMap((s,i)=>w.g.info[6][i]==='2'?[s+'/0',s+'/1']:[s+'/'+w.g.info[6][i]]).filter(s=>!seen.has(s));if(keep.length<KEEP&&(keep.length<2||fresh.length)){keep.push({code:w.g.code,info:w.g.info.slice(0,6),...tidy(w)});fresh.forEach(s=>seen.add(s))}}
+ return {stops:keep,train:train&&{exit:train.g.id,cost:train.cost,...tidy(train)}}}
+// The building at p, or what is closest
+function where(covers,p){let b=null,n=null;for(const c of covers.values())for(const s of c.bld){if(s.x0>p[0]+80||s.x1<p[0]-80||s.y0>p[1]+80||s.y1<p[1]-80)continue;const d=inside(p,s.r)?0:rim(p,s.r),k=d*1e6+(s.x1-s.x0)*(s.y1-s.y0);if(d<=15&&k<(b?.k??Infinity))b={k,d,s};if(s.name&&d<=80&&d<(n?.d??Infinity))n={d,s}}return {id:b?b.s.id:-1,name:b?.s.name||(n?'Near '+n.s.name:'')}}
+const got=new Map(),unzip=async r=>new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+function tile(dir,k,f){const u=(dir==='map'?'map2':dir)+'/'+k+'.bin?v=fa4943ce';if(!got.has(u)){const t=fetch(u,{signal:AbortSignal.timeout(2e4)}).then(async r=>{if(r.status===404)return null;if(!r.ok)throw Error();return f(await unzip(r),k)});t.catch(()=>got.delete(u));got.set(u,t)}return got.get(u)} // 404: the sea has no file
+async function around(dir,p,R,f){const o=new Map(),ks=[];for(let x=Math.floor((p[0]-R)/T);x<=Math.floor((p[0]+R)/T);x++)for(let y=Math.floor((p[1]-R)/T);y<=Math.floor((p[1]+R)/T);y++)if(Math.hypot(Math.max(x*T-p[0],0,p[0]-x*T-T),Math.max(y*T-p[1],0,p[1]-y*T-T))<=R)ks.push(x+'_'+y);(await Promise.all(ks.map(k=>tile(dir,k,f)))).forEach((t,i)=>t&&o.set(ks[i],t));return o}
+// A better walk is never longer than the cost of the best one found, so the search can stop there. Past 3.3 km there is no train walk.
+async function from(p,near=(R,dir)=>around(dir,p,R,dir==='net'?net:cover)){const covers=await near(160,'map');let r;for(const R of [800,1500,2400,3300]){r=find(await near(R,'net'),covers,p);if(r.train&&r.train.cost<=R)break}got.clear();if(r.train&&r.train.len>3300)r.train=null;return r}
+return {net,cover,find,from,where:async p=>where(await around('map',p,80,cover),p),name:where}
+})();
 </script><script>(()=>{
 'use strict';
-const $=i=>document.getElementById(i),WAITS=[0,5,10,15,20,25,30],LOW=.04,HIGH=.5,LOW_HOME=.05,LATE=15,DIRS=['out','bus','home'],VER='77ebf4d4'; // LOW: no umbrella up to here. LOW_HOME: the same for the walk home later. VER changes with the walk data
+const $=i=>document.getElementById(i),WAITS=[0,5,10,15,20,25,30],LOW=.04,HIGH=.5,LOW_HOME=.05,LATE=15,DIRS=['out','bus','home'],VER='42b9e361'; // LOW: no umbrella up to here. LOW_HOME: the same for the walk home later. VER changes with the walk data
 const store={get(k){try{return JSON.parse(localStorage.getItem('brolly-'+k))}catch{return null}},set(k,v){try{localStorage.setItem('brolly-'+k,JSON.stringify(v))}catch{}}};
 const sgt=t=>new Date(t+288e5).toISOString().slice(11,16),day=t=>new Date(t+288e5).toISOString().slice(0,10);
 let data=null,dataP=null,me=null,dir=DIRS.includes(store.get('dir'))?store.get('dir'):'out',wait=0,bus=null,arr=null,pick=null,busBad='',shown={wait:0,buses:[]},framed='',busId=0,radar=null,bad='',busy=0;
@@ -301,38 +385,63 @@ const load=()=>dataP||(dataP=fetch('blocks.json?v='+VER).then(r=>{if(!r.ok)throw
 const slug=b=>(b[0]+'-'+data.streets[b[1]]).toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const cells=f=>{const seg=[];for(let i=0;i<f.length;i+=4)seg.push(f.slice(i,i+4).map((v,k)=>k===2?v/10:v));return seg};
 function pack(b){return {name:'Blk '+b[0]+' '+data.streets[b[1]],slug:slug(b),exit:data.exits[b[5]],len:b[6],open:b[7],seg:cells(b[8]),guess:b[9]}}
-// The last few blocks opened here, for a parent's or a friend's place
-const recent=()=>store.get('recent')||[],remember=()=>{if(me)store.set('recent',[me.slug,...recent().filter(s=>s!==me.slug)].slice(0,5))};
-function choose(b){remember();me=pack(b);remember();off();wait=0;pick=null;store.set('me',me);$('hits').replaceChildren();$('q').value=me.name;$('q').blur();link();show();openBus()}
+// Any other place goes by "@east,north" in SVY21 metres. walk.js finds its walks on the device. No exit means no station within reach.
+const spot=s=>{const m=/^@(\d{4,5}),(\d{5})$/.exec(s||'');return m&&[+m[1],+m[2]]},place=(p,name)=>({name:name||'This spot',slug:'@'+p.map(Math.round),exit:'',len:0,open:0,seg:[]});
+const brief=()=>{const n=me.name.startsWith('Blk ')?me.name.split(' ').slice(0,2).join(' '):me.name.split(',')[0];return n.length>28?n.slice(0,27).trim()+'\u2026':n};
+// The last few places opened here, for a parent's or a friend's home
+const recent=()=>store.get('recent')||[],remember=()=>{if(!me)return;const n={...store.get('names'),[me.slug]:me.name},p=spot(me.slug),same=s=>{const q=spot(s);return s===me.slug||p&&q&&n[s]===me.name&&Math.hypot(p[0]-q[0],p[1]-q[1])<100},r=[me.slug,...recent().filter(s=>!same(s))].slice(0,5);store.set('recent',r);store.set('names',Object.fromEntries(r.filter(s=>n[s]).map(s=>[s,n[s]])))};
+let fresh=false;
+function choose(m){turn++;remember();me=m;fresh=true;remember();off();wait=0;pick=null;store.set('me',me);$('hits').replaceChildren();$('q').value=me.name;$('q').blur();link();show();openBus()}
 function link(){history.replaceState(null,'',location.pathname+(me?'#blk='+me.slug+'&dir='+dir+(bus?.slug!==me.slug?'':dir==='bus'&&bus.at?'&stop='+bus.at:homeStop()?'&from='+homeStop():''):''))}
 
 // Setup
-const norm=s=>s.toLowerCase().replace(/['.]/g,'').replace(/[^a-z0-9]+/g,' ').trim();let turn=0;
-const put=(i,s)=>{const e=$(i);if(e.textContent!==s)e.textContent=s},note=s=>put('note',s);
+const norm=s=>(/[^\x00-\x7f]/.test(s)?s.normalize('NFD').replace(/[\u0300-\u036f\u2019]/g,''):s).toLowerCase().replace(/['.]/g,'').replace(/[^a-z0-9]+/g,' ').trim();let turn=0;
+const put=(i,s)=>{const e=$(i);if(e.textContent!==s)e.textContent=s},note=s=>put('note',s),tell=s=>{note(s);document.body.classList.add('tap')}; // tell: the note stays in view until the next choice
+// Street names are shortened in some lists and written out in others. Either way of typing finds both.
+const ALSO={};for(const q of 'rd road,st street,st saint,ave avenue,dr drive,cres crescent,cl close,pl place,ter terrace,jln jalan,bt bukit,lor lorong,upp upper,nth north,sth south,ctrl central,kg kampong,tg tanjong,pk park,gdns gardens,hts heights,mt mount,cwealth commonwealth'.split(',')){const [a,b]=q.split(' ');(ALSO[a]??=[]).push(b);(ALSO[b]??=[]).push(a)}
+const both=s=>s.split(' ').flatMap(w=>ALSO[w]?[w,...ALSO[w]]:w),words=s=>both(norm(s));
+// NUS, CGH and MBS are how people say it, and the map often lacks them
+const initials=s=>{const w=s.split(' ').filter(w=>!/^(of|the|and)$/.test(w));return w.length>2?w.map(w=>w[0]).join(''):''};
+// Homes, schools, offices and other places from tiles.py, loaded when someone searches. A name can be followed by other names for the same place.
+let places=null,placesP=null;const more=()=>placesP||(placesP=fetch('places.json?v='+VER).then(r=>{if(!r.ok)throw Error();return r.json()}).then(async d=>{const N=d.names,names=[];for(let i=0;i<N.length;i+=4){if(i%6e3===0)await new Promise(f=>setTimeout(f));const all=N[i].split('\t'),n=all.map(norm),s=N[i+3];names.push({t:all[0],p:[N[i+1],N[i+2]],s:s===-2?'tap your building':d.streets[s]||'',wide:s===-2,n:n[0],k:n[0].split(' ').length,w:both(n.join(' ')),a:[...n,initials(n[0])]})}places={names,homes:d.homes.map(([s,nos,xy,post])=>({s:d.streets[s],w:words(d.streets[s]),nos:nos.split(','),xy,post:post.split(',')})),sites:d.sites.map(([t,nos,xy])=>{const [name]=t.split('\t');return {s:name,w:[...new Set([...words(t),...words(nos).filter(w=>!/\d/.test(w)),initials(norm(name))])],nos:nos.split(','),xy}})}}).catch(()=>{placesP=null}));
+const order=new Intl.Collator('en',{numeric:true}).compare,score=(t,no,ws,post)=>{let s=0;for(const [w,digit,code] of t){if(no===w)s+=5;else if(code&&post.startsWith(w))s+=9;else if(ws.includes(w))s+=3;else if(digit&&no.startsWith(w)||ws.some(q=>q.startsWith(w)))s+=2;else return 0}return s};
 async function search(){
  const id=++turn,t=norm($('q').value).replace(/^(blk|block) /,'').split(' ').filter(Boolean);if(!t.length){$('hits').replaceChildren();return}
- try{await load()}catch{note('Could not load the block list. Check your connection and type again.');return}if(id!==turn)return;
- const out=[];for(const b of data.blocks){const n=norm(b[0]),ws=norm(data.streets[b[1]]+' '+data.alt[b[1]]).split(' ');let s=0;for(const w of t){if(n===w)s+=5;else if(/^\d{5,6}$/.test(w)&&b[2].startsWith(w))s+=9;else if(ws.includes(w))s+=3;else if(/^\d/.test(w)&&n.startsWith(w)||ws.some(q=>q.startsWith(w)))s+=2;else{s=0;break}}if(s)out.push([s,b])}
- out.sort((a,b)=>b[0]-a[0]||a[1][0].localeCompare(b[1][0],undefined,{numeric:true}));list(out.slice(0,6).map(o=>o[1]));note(out.length?'Your block is saved only on this device.':'No HDB block matches. Try the postal code.')
+ const done=!!places;more().then(()=>{if(id!==turn)return;if(!places){if(!$('hits').children.length)note('Could not load the list of places. Check your connection and type again.')}else if(!done)search()});try{await load()}catch{note('Could not load the list of places. Check your connection and type again.');return}if(id!==turn)return;
+ const W=data.words??=data.streets.map((s,i)=>words(s+' '+data.alt[i])),out=[],T=t.map(w=>[w,/^\d/.test(w),/^\d{5,6}$/.test(w)]),add=(s,kind,by,make)=>{if(s)out.push([s,kind,by,make])},low=s=>s.toLowerCase();
+ for(const b of data.blocks)add(score(T,low(b[0]),W[b[1]],b[2]),1,b[0],()=>({text:b[0]+' '+data.streets[b[1]],small:/^\d{6}$/.test(b[2])?b[2]:'',go:()=>choose(pack(b))}));
+ if(places){
+  const whole=t.join(' '),fits=(q,ws)=>ws.every(w=>q.w.some(v=>v.startsWith(w))),row=(q,i,name,small='')=>()=>({text:name,small,go:()=>choose(place([q.xy[2*i],q.xy[2*i+1]],name))}),post=/^\d{5,6}$/.test(whole);
+  for(const q of places.names)add(q.a.includes(whole)?8:score(T,'',q.w,''),0,(q.n.startsWith(whole)?'0':'1')+String(q.k).padStart(2,'0')+q.t,()=>({text:q.t,small:q.s,go:()=>q.wide?look(q):choose(place(q.p,q.t))}));
+  const said=t.filter(w=>!/^\d/.test(w)),named=t.filter(w=>!/\d/.test(w)); // a street or a name must be there too, or every number 12 would match
+  if(post)for(const h of places.homes)h.post.forEach((p,i)=>add(p.startsWith(whole)&&9,2,h.nos[i],row(h,i,h.nos[i]+' '+h.s,p)));
+  else if(said.some(w=>w[1]))for(const h of places.homes)if(fits(h,said))h.nos.forEach((n,i)=>add(score(T,low(n),h.w,''),2,n,row(h,i,n+' '+h.s,h.post[i])));
+  if(named.some(w=>w[1]))for(const h of places.sites)if(fits(h,named))h.nos.forEach((n,i)=>add(score(T,low(n).split(' ').at(-1),h.w,''),3,h.s+n,row(h,i,h.s+', '+n)));
+ }
+ out.sort((a,b)=>b[0]-a[0]||a[1]-b[1]||order(a[2],b[2]));list(out.slice(0,6).map(o=>o[3]()));note(out.length?'Your place is saved only on this device.':places?'Nothing matches. Try the street name, or tap your building on the map.':'Looking for more places.')
 }
-function list(bs,far){$('hits').replaceChildren(...bs.map((b,i)=>{const l=document.createElement('li'),k=document.createElement('button'),s=document.createElement('small');k.textContent=b[0]+' '+data.streets[b[1]];s.textContent=far?far[i]+' m away':/^\d{6}$/.test(b[2])?b[2]:'';k.append(s);k.onclick=()=>choose(b);l.append(k);return l}))}
-$('q').oninput=search;$('q').onfocus=()=>{$('q').select();document.body.classList.add('finding');load().then(()=>{if(document.activeElement!==$('q')||$('q').value!==(me?.name||''))return;const b=recent().filter(s=>s!==me?.slug).map(s=>data.blocks.find(b=>slug(b)===s)).filter(Boolean);list(b);if(b.length)note('Blocks you opened before. Saved only on this device.')}).catch(()=>{})};$('q').onblur=()=>setTimeout(()=>{if(document.activeElement?.closest('#find'))return;document.body.classList.remove('finding');if(me){$('q').value=me.name;$('hits').replaceChildren()}},150);$('find').addEventListener('keydown',e=>{if(e.key==='Escape')document.activeElement.blur()});$('q').onkeydown=e=>{if(e.key==='Enter')$('hits').querySelector('button')?.click()};
-let watch=0,place=null;
+// A campus or a large estate is too big for one walk: show it, and let them tap their building
+function look(q){turn++;$('hits').replaceChildren();$('q').value=me?.name||'';$('q').blur();Scene.focus({x:q.p[0]-3e4,y:q.p[1]-38e3,d:1100});off();tell('Tap your building in '+q.t+' on the map.')}
+function list(a){$('hits').replaceChildren(...a.map(q=>{const l=document.createElement('li'),k=document.createElement('button'),s=document.createElement('small');k.textContent=q.text;s.textContent=q.small;k.append(s);k.onclick=q.go;l.append(k);return l}))}
+const visited=s=>{const p=spot(s),b=!p&&data.blocks.find(b=>slug(b)===s),n=p&&store.get('names')?.[s];return p?n&&{text:n,small:'',go:()=>choose(place(p,n))}:b&&{text:b[0]+' '+data.streets[b[1]],small:/^\d{6}$/.test(b[2])?b[2]:'',go:()=>choose(pack(b))}};
+$('q').oninput=search;$('q').onfocus=()=>{$('q').select();document.body.classList.remove('tap');document.body.classList.add('finding');more();load().then(()=>{if(document.activeElement!==$('q')||$('q').value!==(me?.name||''))return;const b=recent().filter(s=>s!==me?.slug).map(visited).filter(Boolean);list(b);if(b.length)note('Places you opened before. Saved only on this device.')}).catch(()=>{})};$('q').onblur=()=>setTimeout(()=>{if(document.activeElement?.closest('#find'))return;document.body.classList.remove('finding');if(me){$('q').value=me.name;$('hits').replaceChildren()}},150);$('find').addEventListener('keydown',e=>{if(e.key==='Escape')document.activeElement.blur()});$('q').onkeydown=e=>{if(e.key==='Enter')$('hits').querySelector('button')?.click()};
+let watch=0,here=null;
 // Opened away from the block, with location already allowed: show the walk home, and say why. A shared link or a tap on a tab wins, until the page has been left for 20 minutes.
-let auto=false;const seen=()=>store.set('seen',Date.now()),stale=()=>Date.now()-(store.get('seen')||0)>12e5,off=()=>{auto=false;put('auto','');$('auto').hidden=true};
+let auto=false;const seen=()=>store.set('seen',Date.now()),stale=()=>Date.now()-(store.get('seen')||0)>12e5,off=()=>{auto=false;put('auto','');$('auto').hidden=true;document.body.classList.remove('tap')};
 function whereabouts(){
- if(!auto||!place||!me||bus?.slug!==me.slug)return;auto=false;const q=Scene.svy(...place),m=Math.hypot(q[0]+3e4-bus.pos[0],q[1]+38e3-bus.pos[1]),e=unpack(bus.train).at(-1),x=Math.hypot(q[0]-e[0],q[1]-e[1]),L=Math.hypot(e[0]+3e4-bus.pos[0],e[1]+38e3-bus.pos[1]),was=dir;
+ if(!auto||!here||!me||bus?.slug!==me.slug)return;auto=false;if(!me.exit&&!bus.at)return;const q=Scene.svy(...here),mine=spot(me.slug)?brief():'your block',m=Math.hypot(q[0]+3e4-bus.pos[0],q[1]+38e3-bus.pos[1]),e=unpack(bus.train).at(-1),x=Math.hypot(q[0]-e[0],q[1]-e[1]),L=Math.hypot(e[0]+3e4-bus.pos[0],e[1]+38e3-bus.pos[1]),was=dir;if(m>6e4)return; // abroad
  // Between the block and the station it could be either way, so nothing changes there
  if(m>600||m>250&&x<m){if(x<150||x>L||m>L)dir='home'}else if(m<150&&dir==='home')dir=store.get('out')||'out';if(dir===was)return;
- put('auto',dir==='home'?'You are '+(m<950?Math.round(m/50)*50+' m':(m/1000).toFixed(1)+' km')+' from your block, so this is the walk home.':'You are at your block, so this is the walk out.');$('auto').hidden=false;framed='';wait=0;pick=null;link();show();if(dir==='bus')arrivals()}
-function located(p,first){place=[p.coords.latitude,p.coords.longitude];const q=Scene.svy(...place);Scene.me(q);if(p.coords.accuracy<150)whereabouts();if(!first)return;
- load().then(()=>{const [la,lo]=place,a=data.blocks.map(b=>[Math.hypot((b[3]/1e5+103.5-lo)*111290,(b[4]/1e5+1.2-la)*110574),b]).sort((a,b)=>a[0]-b[0]).slice(0,5).filter(a=>a[0]<1500);
-  if(!me&&a.length&&a[0][0]<60)return choose(a[0][1]);Scene.focus({x:q[0],y:q[1],d:650});if(me)return;
-  list(a.map(q=>q[1]),a.map(q=>Math.round(q[0])));note(a.length?'Tap your block here or on the map.':'No HDB block within 1.5 km of you.')}).catch(()=>note('Could not load the block list. Check your connection.'))}
-function locate(quiet){if(!navigator.geolocation)return note('This browser cannot share a location. Type your block instead.');let first=!quiet;if(!quiet)note('Finding you');if(watch)navigator.geolocation.clearWatch(watch);
- watch=navigator.geolocation.watchPosition(p=>{located(p,first);first=false},()=>{if(!quiet){note('Location is off. Type your block or tap it on the map.');if(me)$('age').textContent='Location is off in this browser.'}},{enableHighAccuracy:true,timeout:12000,maximumAge:15000})}
+ put('auto',dir==='home'?'You are '+(m<950?Math.round(m/50)*50+' m':(m/1000).toFixed(1)+' km')+' from '+mine+', so this is the walk home.':'You are at '+mine+', so this is the walk out.');$('auto').hidden=false;framed='';wait=0;pick=null;link();show();if(dir==='bus')arrivals()}
+function located(p,first){here=[p.coords.latitude,p.coords.longitude];const q=Scene.svy(...here);Scene.me(q);if(p.coords.accuracy<150)whereabouts();if(!first)return;
+ const at=[q[0]+3e4,q[1]+38e3];if(at[0]<1e3||at[0]>6e4||at[1]<1e4||at[1]>5.4e4)return tell('You are outside Singapore. Type a place instead, or tap one on the map.');Promise.all([load(),Walk.where(at).catch(()=>({id:-1,name:''}))]).then(([,w])=>{const [la,lo]=here,a=data.blocks.map(b=>[Math.hypot((b[3]/1e5+103.5-lo)*111290,(b[4]/1e5+1.2-la)*110574),b]).sort((a,b)=>a[0]-b[0]).slice(0,5).filter(a=>a[0]<1500),other=w.id<0&&w.name&&!w.name.startsWith('Near '),block=data.blocks[w.id];
+  if(!me&&(block||a[0]?.[0]<60&&!other))return choose(pack(block||a[0][1]));Scene.focus({x:q[0],y:q[1],d:650});if(me&&(block?slug(block)===me.slug:Math.hypot(at[0]-bus?.pos[0],at[1]-bus?.pos[1])<25))return;
+  const start=block?{text:block[0]+' '+data.streets[block[1]],go:()=>choose(pack(block))}:{text:w.name||'Where I am now',go:()=>choose(place(at,w.name))};list([{...start,small:'you are here'},...me?[]:a.map(q=>({text:q[1][0]+' '+data.streets[q[1][1]],small:Math.round(q[0])+' m away',go:()=>choose(pack(q[1]))}))]);note('Tap your building here or on the map.')}).catch(()=>note('Could not load the list of places. Check your connection.'))}
+function locate(quiet){if(!navigator.geolocation)return note('This browser cannot share a location. Type your place instead.');let first=!quiet;if(!quiet)note('Finding you');if(watch)navigator.geolocation.clearWatch(watch);
+ watch=navigator.geolocation.watchPosition(p=>{located(p,first);first=false},()=>{if(!quiet){note('Location is off. Type your place or tap it on the map.');if(me)$('age').textContent='Location is off in this browser.'}},{enableHighAccuracy:true,timeout:12000,maximumAge:15000})}
 $('near').onclick=$('locate').onclick=()=>locate();navigator.permissions?.query({name:'geolocation'}).then(p=>{if(p.state==='granted')locate(true)}).catch(()=>{});
-Scene.onpick(id=>load().then(()=>data.blocks[id]&&choose(data.blocks[id])).catch(()=>{}));
+let taps=0;Scene.onpick((id,p,name)=>{const n=++taps;id<0?(name?Promise.resolve(name):Walk.where(p).then(w=>w.name)).catch(()=>'').then(t=>{if(n===taps)choose(place(p,t))}):load().then(()=>{if(n===taps&&data.blocks[id])choose(pack(data.blocks[id]))}).catch(()=>{})});
+$('map').addEventListener('pointerdown',()=>{if(me)$('hits').replaceChildren()});
 $('in').onclick=()=>Scene.zoom(.6);$('outz').onclick=()=>Scene.zoom(1.6);$('north').onclick=()=>Scene.north();
 
 // Radar
@@ -342,6 +451,7 @@ async function get(u,again=true){const r=await fetch(u,{credentials:'omit',refer
 async function grid(rec){
  const u=new URL(rec.image.url);if(u.protocol!=='https:'||!u.hostname.endsWith('.amazonaws.com'))throw Error('host');const im=await createImageBitmap(await (await get(u)).blob(),{colorSpaceConversion:'none'});if(im.width!==480||im.height!==480)throw Error('grid');
  const c=document.createElement('canvas');c.width=c.height=480;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const p=x.getImageData(0,0,480,480).data,g=new Uint8Array(230400);let odd=0;for(let i=0;i<g.length;i++)if(p[i*4+3]){const l=level.get(p[i*4]<<16|p[i*4+1]<<8|p[i*4+2]);if(l)g[i]=l;else odd++}if(odd>16)throw Error('colours');return g}
+let soon=0;
 async function refresh(){
  if(Date.now()-busy<3e4||document.hidden)return;const id=busy=Date.now(),near=nearby();let fail=''; // a scan cut off by the phone going to sleep must not block the next one
  try{
@@ -350,7 +460,7 @@ async function refresh(){
   const by=new Map(rec.filter(r=>r.image&&Date.parse(r.timestamp)<=now).map(r=>[Date.parse(r.timestamp),r])),t=Math.max(...by.keys());if(!by.size)throw Error('empty');
   if(!radar||t>radar.t){const gap=[10,15,5].find(m=>by.has(t-m*6e4));const [g,o]=await Promise.all([grid(by.get(t)),gap?grid(by.get(t-gap*6e4)):null]);if(!o)throw Error('history');await Promise.race([near,new Promise(f=>setTimeout(f,3e3))]);radar={t,g,o,gap,d:Nowcast.drift(g,o).map(v=>v*10/gap)}}
  }catch{fail=navigator.onLine===false?'You are offline.':'The radar feed did not answer.'}
- if(busy!==id)return;busy=0;bad=fail;show()
+ if(busy!==id)return;busy=0;bad=fail;clearTimeout(soon);if(fail)soon=setTimeout(refresh,15e3);show()
 }
 
 // NEA's 2-hour forecast by town. It helps tell which rain on the radar will reach the ground.
@@ -405,8 +515,11 @@ let asked=[];const picks=()=>store.get('picks')||{},again=()=>{if(me&&busBad&&bu
 async function openBus(want,from){
  const slugNow=me.slug;let old=null;busBad='';asked=[want,from];
  if(bus?.slug!==slugNow){bus=store.get('around2');if(bus?.slug!==slugNow)bus=null;else if(bus.v!==VER){old=bus;bus=null}old=old||picks()[slugNow]} // saved from older data, or another block: keep the choices, fetch the walks again
- if(!bus){show();try{await load();const i=data.blocks.findIndex(b=>slug(b)===slugNow),r=await fetch('bus/'+(i>>7)+'.json?v='+VER);if(!r.ok)throw Error();const d=await r.json(),walks=d.walks[i&127];if(me?.slug!==slugNow)return;me=pack(data.blocks[i]);if(store.get('me')?.slug===slugNow)store.set('me',me);bus={v:VER,slug:slugNow,walks,id:i,train:d.train[i&127],pos:d.at[i&127],stops:Object.fromEntries(walks.map(w=>[w[0],d.stops[w[0]]])),at:(walks.find(w=>w[0]===old?.at)||walks[0])?.[0],home:old?.home,only:old?.only||{}}}catch{if(me?.slug===slugNow){busBad='Could not load the map of your walk.';show()}return}}
- if(want&&bus.stops[want])bus.at=want;if(from!==undefined&&(!from||bus.stops[from]))bus.home=from;keep();$('from').replaceChildren(new Option(me.exit,''),...bus.walks.map(w=>new Option('Bus stop '+bus.stops[w[0]][0]+', '+bus.stops[w[0]][1],w[0])));$('from').value=homeStop();if(bus.at)fillStops();show();arrivals();whereabouts()
+ if(!bus){show();try{await load();const p=spot(slugNow);let m,w;
+   if(p){const r=await Walk.from(p),t=r.train;m={...me,...t?{exit:data.exits[t.exit],len:t.len,open:t.open,seg:cells(t.cells),guess:t.guess}:{exit:'',len:0,open:0,seg:[]}};w={id:-1,walks:r.stops.map(s=>[s.code,s.len,s.open,s.cells,s.guess,s.line]),train:t?t.line:[p[0]*2,p[1]*2,0],pos:p,stops:Object.fromEntries(r.stops.map(s=>[s.code,s.info]))}}
+   else{const i=data.blocks.findIndex(b=>slug(b)===slugNow),r=await fetch('bus/'+(i>>7)+'.json?v='+VER);if(!r.ok)throw Error();const d=await r.json(),walks=d.walks[i&127];m=pack(data.blocks[i]);w={id:i,walks,train:d.train[i&127],pos:d.at[i&127],stops:Object.fromEntries(walks.map(w=>[w[0],d.stops[w[0]]]))}}
+   if(me?.slug!==slugNow)return;me=m;if(store.get('me')?.slug===slugNow)store.set('me',me);bus={v:VER,slug:slugNow,...w,at:(w.walks.find(q=>q[0]===old?.at)||w.walks[0])?.[0],home:old?.home,only:old?.only||{}}}catch{if(me?.slug===slugNow){busBad='Could not load the map of your walk.';show()}return}}
+ if(want&&bus.stops[want])bus.at=want;if(from!==undefined&&(!from||bus.stops[from]))bus.home=from;if(!me.exit&&!bus.stops[bus.home])bus.home=bus.at;if(fresh&&(dir==='out'&&!me.exit&&bus.at||dir==='bus'&&!bus.at&&me.exit))dir=dir==='bus'?'out':'bus';fresh=false;keep();$('from').replaceChildren(...me.exit?[new Option(me.exit,'')]:[],...bus.walks.map(w=>new Option('Bus stop '+bus.stops[w[0]][0]+', '+bus.stops[w[0]][1],w[0])));$('from').value=homeStop();if(bus.at)fillStops();show();arrivals();whereabouts()
 }
 const keep=()=>{const k=store.get('me')?.slug,p=picks();if(k===bus.slug)store.set('around2',bus);p[bus.slug]={at:bus.at,home:bus.home,only:bus.only};store.set('picks',Object.fromEntries(Object.entries(p).filter(([s])=>s===k||s===bus.slug||recent().includes(s))));link()},stopWalk=(at=bus.at)=>{const w=bus.walks.find(w=>w[0]===at);return {len:w[1],open:w[2],seg:cells(w[3]),guess:w[4],line:w[5]}};
 function fillStops(){
@@ -441,10 +554,10 @@ function draw(){
  const z=strike();$('bolt').hidden=!z;if(z)put('boltText','Lightning '+(z.m<1000?'less than 1 km':'as close as '+Math.floor(z.m/1000)+' km')+' from this walk, last strike '+sgt(z.t)+'. Stay indoors until 30 minutes after the last thunder.');
  const was=low;pads();if(shot&&!Scene.touched&&Math.abs(low-was)>12)Scene.fit(shot);
  const age=radar?(Date.now()-radar.t)/6e4:1e9;Scene.radar(age<=LATE?radar.g:null,radar?.d||[0,0]);
- if(!me||bus?.slug!==me.slug){Scene.lead(age>LATE?0:age);Scene.sync({home:-1,way:1,spots:[],buses:[]});framed='';shot=null;return}
+ if(!me||bus?.slug!==me.slug){Scene.lead(age>LATE?0:age);Scene.sync({home:-1,at:null,way:1,spots:[],buses:[]});framed='';shot=null;return}
  const code=dir==='bus'?bus.at:homeStop(),walk=code?stopWalk(code):null,line=unpack(walk?walk.line:bus.train),end=line.at(-1),len=walk?walk.len:me.len,stop=walk&&bus.stops[code];
  Scene.lead(age>LATE?0:age+Math.max(0,shown.wait)+len/160);
- Scene.sync({home:bus.id,way:dir==='home'?-1:1,route:paint(line,walk||me),spots:[{key:'home',cls:'home',text:me.name.split(' ').slice(0,2).join(' '),x:bus.pos[0]-3e4,y:bus.pos[1]-38e3},{key:'end',cls:stop?'end stop':'end',text:stop?stop[0]:me.exit,x:end[0],y:end[1],z:5}],
+ Scene.sync({home:bus.id,at:[bus.pos[0]-3e4,bus.pos[1]-38e3],way:dir==='home'?-1:1,route:paint(line,walk||me),spots:[{key:'home',cls:'home',text:brief(),x:bus.pos[0]-3e4,y:bus.pos[1]-38e3},...stop||me.exit?[{key:'end',cls:stop?'end stop':'end',text:stop?stop[0]:me.exit,x:end[0],y:end[1],z:5}]:[]],
   buses:walk&&dir==='bus'?shown.buses.filter(b=>b.lat).map(b=>({key:b.id,no:b.no,lat:b.lat,lng:b.lng,type:b.type,on:b.on,toward:[end[0],end[1]]})):[]});
  const on=walk&&shown.buses.find(b=>b.on&&b.lat),v=on&&Scene.svy(on.lat,on.lng),near=v&&Math.hypot(v[0]-end[0],v[1]-end[1])<1200,key=me.slug+(code||'train')+(shown.buses.length?'+':'');if(key!==framed){const first=!framed,again=framed+'+'===key;framed=key;if(again&&(Scene.touched||!near))return;setTimeout(()=>{fit(near?[...line,v]:line,first&&!Scene.seen);Scene.seen=true},first?350:30)}
 }
@@ -465,12 +578,15 @@ function render(){
  $('setup').hidden=!!me;$('answer').hidden=!me;document.body.classList.toggle('new',!me);if(!me){delete document.body.dataset.s;return}
  for(const b of document.querySelectorAll('#way button'))b.setAttribute('aria-pressed',b.dataset.d===dir);
  const now=Date.now(),age=radar?(now-radar.t)/6e4:1e9,loading=bus?.slug!==me.slug&&!busBad,ok=age<=LATE&&!loading,failed=!loading&&(bad||radar),at=w=>sgt(now+w*6e4);
- const none=(bad||'The latest scan is too old to trust.')+' Look outside, or bring one. Trying again every minute.',map=w=>' The map shows rain projected for '+at(w)+'.';
- const say=(s,why,walk='')=>{if(ok)document.body.dataset.s=s==='later'?'maybe':s;else delete document.body.dataset.s;put('say',ok?title[s]:failed?'No answer right now':'Checking the radar');put('why',why+(!ok&&failed?(why?' ':'')+none:''));put('walk',walk);put('age',ok?'Radar from '+sgt(radar.t)+', '+Math.round(age)+' min ago.'+(bad?' '+bad:map(shown.wait))+(T?" NEA's 2-hour forecast for "+T.name+': '+T.text.replace(/ *\(.*\)/,'').toLowerCase()+'.':bus?.slug!==me.slug?'':" NEA's 2-hour forecast did not load, so this counts all rain on the radar, even rain that may not land.")+(boltBad?' Lightning data did not load.':''):'')};
+ const none=(bad||'The latest scan is too old to trust.')+' Look outside, or bring one. Trying again every 15 seconds.',map=w=>' The map shows rain projected for '+at(w)+'.';
+ const say=(s,why,walk='')=>{if(ok)document.body.dataset.s=s==='later'?'maybe':s;else delete document.body.dataset.s;put('say',ok?title[s]:failed?'No answer right now':loading&&spot(me.slug)?'Finding your walk':'Checking the radar');put('why',why+(!ok&&failed?(why?' ':'')+none:''));put('walk',walk);put('age',ok?'Radar from '+sgt(radar.t)+', '+Math.round(age)+' min ago.'+(bad?' '+bad:map(shown.wait))+(T?" NEA's 2-hour forecast for "+T.name+': '+T.text.replace(/ *\(.*\)/,'').toLowerCase()+'.':bus?.slug!==me.slug?'':" NEA's 2-hour forecast did not load, so this counts all rain on the radar, even rain that may not land.")+(boltBad?' Lightning data did not load.':''):'')};
  const ready=dir==='bus'&&bus?.slug===me.slug;$('busbox').hidden=!ready||!bus.at;$('leave').hidden=dir==='bus'||!ok;const L=comeback(ready&&bus.at?stopWalk():me),T=town();showLater(L);$('times').setAttribute('aria-label',dir==='bus'?'Buses you can catch, with the time to leave':'When you leave');
  if(dir!=='home')$('homebox').hidden=true;if(dir==='bus')return showBus(ready,now,age,ok,say,at,L,T);
- const code=homeStop(),W=code?stopWalk(code):me,blk=me.name.split(' ').slice(0,2).join(' '),trip=dir==='out'?blk+' to '+me.exit:(code?'Bus stop '+bus.stops[code][0]:me.exit)+' to '+blk,walk=trip+': '+mins(W.len)+' min walk, '+cover(W);$('homebox').hidden=dir!=='home'||bus?.slug!==me.slug;if(!$('homebox').hidden)$('from').value=code;
- options([]);if(!ok){say('','',walk);return}
+ const code=homeStop(),W=code?stopWalk(code):me,blk=brief(),trip=dir==='out'?blk+' to '+me.exit:(code?'Bus stop '+bus.stops[code][0]:me.exit)+' to '+blk,walk=trip+': '+mins(W.len)+' min walk, '+cover(W);$('homebox').hidden=dir!=='home'||bus?.slug!==me.slug;if(!$('homebox').hidden)$('from').value=code;
+ options([]);if(loading&&spot(me.slug)){say('',me.name+'.');return}
+ // Nowhere to walk to, or the walk itself did not load. Without a walk there is no answer.
+ if(!code&&!me.exit&&!loading){$('leave').hidden=$('later').hidden=$('homebox').hidden=true;delete document.body.dataset.s;put('age','');put('walk','');const lost=bus?.slug!==me.slug;put('say',lost?'No answer right now':dir==='home'?'No stop or station close by':'No station close by');put('why',lost?busBad+' Check your connection.':'No MRT or LRT station within a 3 km walk of '+me.name+(bus.at?'. Try the bus.':', and no bus stop within 600 m.'));return}
+ if(!ok){say('','',walk);return}
  const ps=WAITS.map(w=>Nowcast.odds(radar.g,radar.o,radar.d,W,w,age,dir==='home',radar.gap,T?.in)),s=ps.map(state),i=WAITS.indexOf(wait),later=drier(ps,i);
  say(whole(s[i],L),likely(ps[i])+home(s[i],L)+(later>0?' '+(dir==='home'?'Start at ':'Leave at ')+at(WAITS[later])+' and it drops to '+odd(ps[later])+'.':''),walk);
  put('leaveLabel',dir==='home'?'Chance of rain if you start walking at':'Chance of rain if you leave at');const box=$('slots');if(!box.children.length)box.append(...WAITS.map(w=>{const b=document.createElement('button');b.append(document.createElement('span'),document.createElement('b'));b.onclick=()=>{wait=w;show()};return b}));
@@ -478,7 +594,7 @@ function render(){
 }
 function showBus(ready,now,age,ok,say,at,L,T){
  const odds=w=>ok?Nowcast.odds(radar.g,radar.o,radar.d,walk,Math.max(0,w),age,false,radar.gap,T?.in):null,risk=w=>ok?state(odds(w)):'';
- if(!ready||!bus.at){options([]);delete document.body.dataset.s;put('age','');put('walk','');put('say',busBad||ready?'No answer right now':'Finding your bus stops');put('why',busBad?busBad+' Check your connection.':ready?'No bus stop within a 600 m walk of '+me.name+'.':me.name);return}
+ if(!ready||!bus.at){options([]);delete document.body.dataset.s;put('age','');put('walk','');put('say',busBad?'No answer right now':ready?'No bus stop close by':spot(me.slug)?'Finding your walk':'Finding your bus stops');put('why',busBad?busBad+' Check your connection.':ready?'No bus stop within a 600 m walk of '+me.name+'.':me.name);return}
  const walk=stopWalk(),name=bus.stops[bus.at][0],only=bus.only[bus.at]||[],fresh=arr?.code===bus.at&&now-arr.t<18e4,how=mins(walk.len)+' min walk to bus stop '+name+', '+cover(walk);
  // One spare minute at the stop. A bus stays listed until that minute is used up.
  const all=(fresh?arr.list:[]).filter(b=>!only.length||only.includes(b.no)).map(b=>({...b,go:(b.at-now)/6e4-walk.len/80-1})).filter(b=>b.go>=-1),can=all.filter(b=>b.go<=30).slice(0,5);
@@ -491,16 +607,17 @@ function showBus(ready,now,age,ok,say,at,L,T){
 }
 document.querySelectorAll('#way button').forEach(b=>b.onclick=()=>{off();dir=b.dataset.d;store.set('dir',dir);if(dir!=='home')store.set('out',dir);framed='';link();show();openBus()});
 $('share').onclick=async()=>{const url=location.href,b=$('share');try{if(navigator.share)await navigator.share({title:'Brolly',text:'Do I need an umbrella?',url});else{await navigator.clipboard.writeText(url);b.textContent='Link copied';setTimeout(()=>b.textContent='Share',2000)}}catch(e){if(e.name!=='AbortError')prompt('Copy this link',url)}};
-async function start(){
- const q=new URLSearchParams(location.hash.slice(1)),s=q.get('blk');if(DIRS.includes(q.get('dir')))dir=q.get('dir');me=store.get('me');if(me&&!Array.isArray(me.seg))me=null;auto=!s&&!q.get('dir')||s===me?.slug&&stale();seen();
- if(s&&s!==me?.slug){me=null;show();note('Opening the shared block');try{await load();const b=data.blocks.find(b=>slug(b)===s);if(b){me=pack(b);if(!store.get('me'))store.set('me',me)}else note('That block is not in the list. Type yours above.')}catch{note('Could not load that block. Check your connection.')}}
- show();if(!me)load().catch(()=>{});else{$('q').value=me.name;openBus(q.get('stop'),q.get('from')??(q.get('dir')==='home'?'':undefined))}refresh();lightning();forecast()}
+const feeds=()=>{refresh();lightning();forecast()};
+async function start(){ // a pick made while a shared link loads wins
+ const q=new URLSearchParams(location.hash.slice(1)),s=q.get('blk');if(DIRS.includes(q.get('dir')))dir=q.get('dir');me=store.get('me');if(me&&!Array.isArray(me.seg))me=null;off();auto=!s&&!q.get('dir')||s===me?.slug&&stale();fresh=!q.get('dir');seen();
+ if(s&&s!==me?.slug){const now=location.hash;me=null;show();note('Opening the shared place');try{await load();const p=spot(s),b=data.blocks.find(b=>slug(b)===s),w=p&&await Walk.where(p).catch(()=>null);if(location.hash!==now)return feeds();if(p||b){me=p?place(p,w?.name):pack(b);if(!store.get('me'))store.set('me',me)}else note('That place is not in the list. Type yours above.')}catch{note('Could not load that place. Check your connection.')}}
+ show();if(!me)load().catch(()=>{});else{$('q').value=me.name;openBus(q.get('stop'),q.get('from')??(q.get('dir')==='home'?'':undefined))}feeds()}
 // Phones: fold the panel down to the headline to see more of the map. Tap the handle or swipe it.
 let from=null,swiped=false;const fold=v=>{document.body.classList.toggle('fold',v);$('fold').setAttribute('aria-expanded',!v);$('fold').setAttribute('aria-label',v?'Show more':'Show less');$('panel').scrollTop=0;draw()};
 $('fold').onpointerdown=e=>{from=e.clientY;$('fold').setPointerCapture(e.pointerId)};$('fold').onpointerup=e=>{const d=from===null?0:e.clientY-from;from=null;if(Math.abs(d)>=12){fold(d>0);swiped=true;setTimeout(()=>swiped=false,100)}};$('fold').onclick=()=>{if(!swiped)fold(!document.body.classList.contains('fold'))}; // click also comes from keys and screen readers
 let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('install').hidden=false});addEventListener('appinstalled',()=>$('install').hidden=true);$('install').onclick=()=>{ask?.prompt();$('install').hidden=true};
 // Back after a while: wait for a new position, and say "Checking the radar" until the new scan is in
-let turned=0;addEventListener('resize',()=>{clearTimeout(turned);turned=setTimeout(draw,200)});addEventListener('hashchange',start);addEventListener('online',()=>{refresh();again();arrivals()});document.addEventListener('visibilitychange',()=>{if(document.hidden){seen();return}if(stale()){auto=true;wait=0;pick=null;place=null;if(watch)locate(true)}if(radar&&Date.now()-radar.t>LATE*6e4){radar=null;bad=''}seen();show();refresh();lightning();forecast();again();arrivals()});
+let turned=0;addEventListener('resize',()=>{clearTimeout(turned);turned=setTimeout(draw,200)});addEventListener('hashchange',start);addEventListener('online',()=>{refresh();again();arrivals()});document.addEventListener('visibilitychange',()=>{if(document.hidden){seen();return}if(stale()){auto=true;wait=0;pick=null;here=null;if(watch)locate(true)}if(radar&&Date.now()-radar.t>LATE*6e4){radar=null;bad=''}seen();show();refresh();lightning();forecast();again();arrivals()});
 setInterval(()=>{if(!document.hidden){seen();lightning();forecast();again();show();if(bad||!radar||Date.now()-radar.t>36e4)refresh()}},6e4);
 setInterval(()=>{if(dir==='bus'&&me&&!document.hidden&&bus){show();if(!arr||Date.now()-arr.t>25e3)arrivals()}},1e4);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
