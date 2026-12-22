@@ -256,7 +256,7 @@ return {ok:true,svy,cam,tiles,buses,level,home,route,get lead_(){return lead},ge
 })();
 </script><script>(()=>{
 'use strict';
-const $=i=>document.getElementById(i),WAITS=[0,5,10,15,20,25,30],LOW=.05,HIGH=.5,LATE=15,DIRS=['out','bus','home'],VER='b575b1d3'; // VER changes with the walk data
+const $=i=>document.getElementById(i),WAITS=[0,5,10,15,20,25,30],LOW=.05,HIGH=.5,LATE=15,DIRS=['out','bus','home'],VER='77ebf4d4'; // VER changes with the walk data
 const store={get(k){try{return JSON.parse(localStorage.getItem('brolly-'+k))}catch{return null}},set(k,v){try{localStorage.setItem('brolly-'+k,JSON.stringify(v))}catch{}}};
 const sgt=t=>new Date(t+288e5).toISOString().slice(11,16),day=t=>new Date(t+288e5).toISOString().slice(0,10);
 let data=null,dataP=null,me=null,dir=DIRS.includes(store.get('dir'))?store.get('dir'):'out',wait=0,bus=null,arr=null,pick=null,busBad='',shown={wait:0,buses:[]},framed='',busId=0,radar=null,bad='',busy=false;
