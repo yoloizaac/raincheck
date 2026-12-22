@@ -1,8 +1,8 @@
 # Monsoon Atlas
 
-**Would you walk three minutes longer for more shelter?** Monsoon Atlas brings Singapore rain radar, mapped footpaths and covered walkways together so you can compare routes before leaving.
+**Monsoon Atlas is a rain and walking map for Singapore.** Compare shelter along two routes, replay a radar scan or find a meeting place everyone can reach. The repository and public URL use the name `raincheck`.
 
-[Open the map](https://yoloizaac.github.io/raincheck/) · [View the route comparison](docs/showcase/journey.png) · [Project notes](https://yoloizaac.com/projects/raincheck/)
+[Open the map](https://yoloizaac.github.io/raincheck/) · [Try Rally with eight friends](https://yoloizaac.github.io/raincheck/rally/) · [View the route comparison](docs/showcase/journey.png) · [Project notes](https://yoloizaac.com/projects/raincheck/)
 
 [![Two Punggol walks compared in the 19 December radar replay. The longer walk adds 2.7 minutes and cuts the uncovered distance by 423 metres.](docs/showcase/cover.png)](docs/showcase/journey.png)
 
@@ -18,6 +18,16 @@
 | More cover | 988 m | 663 m | 325 m | 12.3 min |
 
 Subtract mapped cover from route distance to get the uncovered distance. In this example, another 217 metres of walking saves 423 metres in the open. The example uses the **19 December 2026, 12:40 SGT** replay. The map excludes the short gaps between each pin and the nearest path.
+
+## Where can eight friends meet?
+
+[![Eight estimated journeys to Serangoon. One person gets five more minutes, opening up 13 places for the group.](rally/preview.png)](https://yoloizaac.github.io/raincheck/rally/)
+
+[Open the Rally example](https://yoloizaac.github.io/raincheck/rally/). Seven people have 35 minutes each. The person in Jurong East has 40. The planner finds 13 places within those limits.
+
+Select **Undo changes** to give everyone 35 minutes. No destination works for all eight. The example uses fixed MRT and walking estimates. Check service conditions separately.
+
+You can shortlist up to three places and share a voting link. Friends send their choices back to you. Record the replies on your own device. Shared links omit starting points, but saved map images show them.
 
 ## Find somewhere two people can reach
 
@@ -44,5 +54,9 @@ Open [localhost:8000](http://localhost:8000/). The application lives in [index.h
 - Walking estimates use connected pedestrian paths and a pace of 80 metres per minute. Missing paths and unmapped shelter can change the comparison.
 - The journey projection compares four radar scans five minutes apart. It assumes recent local motion continues for up to ten minutes. A grey segment means the estimate is unknown.
 - Radar measures echoes above the ground. The grid is roughly 290 metres across per pixel. It cannot tell whether a particular pavement will stay dry. Check [official radar](https://www.weather.gov.sg/weather-rain-area-50km/) and [lightning information](https://www.weather.gov.sg/lightning/) before heading out.
+
+## Code and data
+
+This repository has no code licence. The map data comes from separate providers with their own terms.
 
 Weather data comes from [NEA via data.gov.sg](https://data.gov.sg/datasets/d_418e9ac3414fd927b7405631e0a7bc82/view). Street and place data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), via [BBBike Singapore](https://download.bbbike.org/osm/bbbike/Singapore/). See the map for individual layers, source dates and attribution.
