@@ -6,6 +6,16 @@
 
 [![Two Punggol walks compared in the 19 December radar replay. The longer walk adds 2.7 minutes and cuts the uncovered distance by 423 metres.](docs/showcase/cover.png)](docs/showcase/journey.png)
 
+## Dry Run
+
+[Dry Run](https://yoloizaac.github.io/raincheck/dry/) measures the walk from 10,752 residential HDB blocks to the nearest MRT or LRT exit and shows which parts have no cover.
+
+- Search for a block to see its walk, or replay the radar from 19 December 2026.
+- Select **Add shelter** and tap an open path to roof it. The page reroutes every home.
+- Routes count an open metre as three covered ones. Cover comes from LTA covered linkways and sheltered bridges, building roofs and OpenStreetMap tags.
+- The map misses shortcuts through void decks. The middle home has 419 m of open sky. That falls to 331 m if every path within 10 m of an HDB block counts as covered.
+- Train exits come from LTA's July 2026 list. Stations opening on 26 December 2026 are not included.
+
 ## Try the recorded walk
 
 1. Select **19 Dec replay** and open **Journey**. Use **Reset Punggol demo** if you changed the endpoints.
