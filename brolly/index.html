@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-SG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brolly: do I need an umbrella?</title><meta name="description" content="Pick your HDB block once. Get one answer for the walk to the train, from live rain radar.">
+<meta name="theme-color" content="#0b1c3a"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:title" content="Do I need an umbrella?"><meta property="og:description" content="Pick your HDB block once. Get one answer for the walk to the train."><meta property="og:url" content="https://yoloizaac.github.io/raincheck/brolly/"><meta property="og:image" content="https://yoloizaac.github.io/raincheck/brolly/preview.png"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--navy:#0b1c3a;--bg:#e6edf6;--fg:#0b1c3a}*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}body{background:var(--bg);color:var(--fg);font:17px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif;transition:background-color 250ms ease-out}
+body[data-s=dry]{--bg:#d8ff71}body[data-s=maybe]{--bg:#ffd166}body[data-s=wet]{--bg:#144df1;--fg:#fff}
+main{max-width:520px;min-height:100dvh;margin:auto;padding:max(18px,env(safe-area-inset-top)) 22px 28px;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;font-size:15px}header b{font-size:20px;font-weight:900;font-style:italic}
+a{color:inherit}button,input{font:inherit;color:inherit}button{min-height:48px;border:0;border-radius:12px;padding:0 16px;font-weight:650;cursor:pointer;background:color-mix(in srgb,var(--fg) 12%,transparent)}
+button:active{transform:scale(.97)}:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+h1{font-size:clamp(46px,15.5vw,82px);line-height:.98;letter-spacing:-.04em;font-weight:850;margin:auto 0 16px;padding-top:34px;text-wrap:balance}
+#why{font-size:20px;margin:0 0 26px;text-wrap:pretty}
+#times{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}#times button{padding:9px 2px;display:grid;gap:1px;font-size:14px;line-height:1.25;text-align:center;font-weight:500}#times b{font-size:16px}#times button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+#way{display:grid;grid-template-columns:1fr 1fr;gap:6px}#way button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.row{display:flex;gap:6px;margin-top:6px}.row button{flex:1}#age{font-size:14px;margin:16px 0 0}
+label{font-weight:650;display:block;margin-bottom:6px}input{width:100%;height:56px;border:2px solid var(--navy);border-radius:12px;padding:0 15px;background:#fff;color:var(--navy);font-size:19px}input::placeholder{color:#5a6b87}
+#hits{list-style:none;margin:8px 0;padding:0;display:grid;gap:5px}#hits button{width:100%;text-align:left;background:#fff;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:10px}#hits small{color:#47597a;font-weight:400}
+#near{background:var(--navy);color:#fff;width:100%;margin-top:6px}.fine{font-size:14px}details{font-size:15px;margin-top:20px}summary{cursor:pointer;font-weight:650;padding:10px 0}details p{margin:0 0 10px}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
+</style></head><body><main>
+<header><b>Brolly</b><a href="../dry/">Shelter map</a></header>
+<section id="setup"><h1>Do I need an umbrella?</h1><p id="intro">Pick your HDB block once. After that, open this page for the answer.</p>
+ <label for="q">Your block or postal code</label><input id="q" type="search" autocomplete="off" placeholder="342C Yishun Ring Rd"><ul id="hits" aria-label="Matching blocks"></ul><button id="near">Use my location</button>
+ <p class="fine" id="note" role="status">Your block is saved only on this device.</p></section>
+<section id="answer" hidden style="display:contents"><h1 id="say" aria-live="polite">Checking the radar</h1><p id="why"></p>
+ <div id="times" role="group" aria-label="When you leave"></div>
+ <div id="way" role="group" aria-label="Direction"><button data-d="out">To the train</button><button data-d="home">Going home</button></div>
+ <div class="row"><button id="change">Change block</button><button id="share">Share</button></div><p id="age"></p></section>
+<details><summary>How sure is this?</summary>
+ <p>Brolly moves the latest NEA rain radar along its recent path and checks the uncovered parts of your walk. The walk is the more sheltered route at 80 m a minute.</p>
+ <p>I tested it on six December days it had not seen, 11 am to 7 pm. When it said no umbrella, radar later showed rain on the walk about 3% of the time. When it said take one, rain showed up about 80% of the time.</p>
+ <p>New storms can form overhead within minutes. Radar sees rain above the ground, so a drizzle may not reach you. Shortcuts under void decks are not on the map. For lightning, check <a href="https://www.weather.gov.sg/lightning/">NEA</a>.</p>
+ <p>To open Brolly in one tap, choose Add to Home Screen in your browser menu.</p>
+ <p>Data: <a href="https://data.gov.sg/datasets/d_418e9ac3414fd927b7405631e0a7bc82/view">NEA</a>, LTA, HDB, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p></details>
+</main><script>// Move the latest radar scan along its recent drift, then ask how much rain surrounds each open part of a walk.
+const Nowcast=(()=>{
+ const W=480,X0=130,X1=390,Y0=110,Y1=370; // area scored for drift, about 75 km square
+ function drift(now,old){ // cells moved between two scans 10 minutes apart
+  let n=0;for(let y=Y0;y<Y1;y+=2)for(let x=X0;x<X1;x+=2)if(now[y*W+x])n++;
+  if(n<60)return [0,0,0];
+  let best=-1,bx=0,by=0;
+  const score=(dx,dy)=>{let hit=0,all=0;for(let y=Y0;y<Y1;y+=2)for(let x=X0;x<X1;x+=2){const a=now[y*W+x],b=old[(y-dy)*W+x-dx];if(a||b){all+=Math.max(a,b);hit+=Math.min(a,b)}}return all?hit/all-.0015*Math.hypot(dx,dy):0};
+  const tryAt=(dx,dy)=>{const s=score(dx,dy);if(s>best){best=s;bx=dx;by=dy}};
+  for(let dy=-16;dy<=16;dy+=2)for(let dx=-16;dx<=16;dx+=2)tryAt(dx,dy);
+  const cx=bx,cy=by;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(dx||dy)tryAt(cx+dx,cy+dy);
+  return [bx/10,by/10,best]
+ }
+ function chance(g,d,c,r,lead,base=1,grow=.12){ // share of wet cells around the spot this rain would come from
+  const x=Math.round(c-d[0]*lead),y=Math.round(r-d[1]*lead),R=base+lead*grow,k=Math.ceil(R);let n=0,w=0;
+  for(let j=-k;j<=k;j++)for(let i=-k;i<=k;i++)if(i*i+j*j<=R*R+.5){const u=x+i,v=y+j;if(u<0||v<0||u>=W||v>=W)continue;n++;if(g[v*W+u])w++}
+  return n?w/n:0
+ }
+ function risk(g,d,walk,wait,age,back,o={}){ // highest chance over the open parts, for leaving in `wait` minutes
+  const T=walk.len/80;let p=0;for(const [c,r,t,m] of walk.seg)if(m>=5)p=Math.max(p,chance(g,o.still?[0,0]:d,c,r,age+wait+(back?T-t:t),o.base,o.grow));return p
+ }
+ return {drift,chance,risk}
+})();
+if(typeof module!=='undefined')module.exports=Nowcast;
+</script><script>(()=>{
+'use strict';
+const $=i=>document.getElementById(i),WAITS=[0,10,15,20,30],LOW=.05,HIGH=.35,OPT={base:2,grow:.3},LATE=15;
+const store={get(k){try{return JSON.parse(localStorage.getItem('brolly-'+k))}catch{return null}},set(k,v){try{localStorage.setItem('brolly-'+k,JSON.stringify(v))}catch{}}};
+const sgt=t=>new Date(t+288e5).toISOString().slice(11,16),day=t=>new Date(t+288e5).toISOString().slice(0,10);
+let data=null,dataP=null,me=null,dir=store.get('dir')==='home'?'home':'out',wait=0,radar=null,bad='',busy=false;
+const load=()=>dataP||(dataP=fetch('blocks.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>data=d).catch(e=>{dataP=null;throw e}));
+// b = [number, street, postal, x, y, exit, length, open metres, flat cells]
+const slug=b=>(b[0]+'-'+data.streets[b[1]]).toLowerCase().replace(/[^a-z0-9]+/g,'-');
+function pack(b){const seg=[];for(let i=0;i<b[8].length;i+=4)seg.push(b[8].slice(i,i+4).map((v,k)=>k===2?v/10:v));return {name:'Blk '+b[0]+' '+data.streets[b[1]],slug:slug(b),exit:data.exits[b[5]],len:b[6],open:b[7],seg}}
+function choose(b){me=pack(b);wait=0;store.set('me',me);link();show()}
+function link(){history.replaceState(null,'',location.pathname+(me?'#blk='+me.slug+(dir==='home'?'&dir=home':''):''))}
+
+// Setup
+const norm=s=>s.toLowerCase().replace(/['.]/g,'').replace(/[^a-z0-9]+/g,' ').trim();let turn=0;
+const note=s=>$('note').textContent=s;
+async function search(){
+ const id=++turn,t=norm($('q').value).replace(/^(blk|block) /,'').split(' ').filter(Boolean);if(!t.length){$('hits').replaceChildren();return}
+ try{await load()}catch{note('Could not load the block list. Check your connection and type again.');return}if(id!==turn)return;
+ const out=[];for(const b of data.blocks){const n=norm(b[0]),ws=norm(data.streets[b[1]]+' '+data.alt[b[1]]).split(' ');let s=0;for(const w of t){if(n===w)s+=5;else if(/^\d{5,6}$/.test(w)&&b[2].startsWith(w))s+=9;else if(ws.includes(w))s+=3;else if(/^\d/.test(w)&&n.startsWith(w)||ws.some(q=>q.startsWith(w)))s+=2;else{s=0;break}}if(s)out.push([s,b])}
+ out.sort((a,b)=>b[0]-a[0]||a[1][0].localeCompare(b[1][0],undefined,{numeric:true}));list(out.slice(0,6).map(o=>o[1]));note(out.length?'Your block is saved only on this device.':'No HDB block matches. Try the postal code.')
+}
+function list(bs,far){$('hits').replaceChildren(...bs.map((b,i)=>{const l=document.createElement('li'),k=document.createElement('button'),s=document.createElement('small');k.textContent=b[0]+' '+data.streets[b[1]];s.textContent=far?far[i]+' m away':/^\d{6}$/.test(b[2])?b[2]:'';k.append(s);k.onclick=()=>choose(b);l.append(k);return l}))}
+$('q').oninput=search;$('q').onkeydown=e=>{if(e.key==='Enter')$('hits').querySelector('button')?.click()};
+$('near').onclick=()=>{if(!navigator.geolocation)return note('This browser cannot share a location. Type your block instead.');note('Finding blocks near you');
+ navigator.geolocation.getCurrentPosition(async p=>{try{await load()}catch{return note('Could not load the block list. Check your connection.')}
+  const x=p.coords.longitude,y=p.coords.latitude,a=data.blocks.map(b=>[Math.hypot((b[3]/1e5+103.5-x)*111290,(b[4]/1e5+1.2-y)*110574),b]).sort((a,b)=>a[0]-b[0]).slice(0,5).filter(a=>a[0]<1500);
+  list(a.map(q=>q[1]),a.map(q=>Math.round(q[0])));note(a.length?'Tap your block. Your location stays on this device.':'No HDB block within 1.5 km of you.')},()=>note('Location is off. Type your block instead.'),{timeout:12000,maximumAge:60000})};
+
+// Radar
+const level=new Map('00FFFF 00EFEF 00D1D5 00BABF 00979A 00837D 008045 008938 00A235 00B729 00CA11 00DA0D 00F507 00FF00 43FF41 48FF46 FFFF3B FFFF00 FFF000 FFDC00 FFC600 FFB200 FFA500 FF8A00 FF7200 FF4900 FF1F00 E50000 C10000 B6006A D200A5 D400AA FF00FF'.split(' ').map((s,i)=>[parseInt(s,16),i+1]));
+async function get(u){const r=await fetch(u,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(13000)});if(!r.ok)throw Error('HTTP '+r.status);return r}
+async function grid(rec){
+ const u=new URL(rec.image.url);if(u.protocol!=='https:'||!u.hostname.endsWith('.amazonaws.com'))throw Error('host');const im=await createImageBitmap(await (await get(u)).blob(),{colorSpaceConversion:'none'});if(im.width!==480||im.height!==480)throw Error('grid');
+ const c=document.createElement('canvas');c.width=c.height=480;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const p=x.getImageData(0,0,480,480).data,g=new Uint8Array(230400);let odd=0;for(let i=0;i<g.length;i++)if(p[i*4+3]){const l=level.get(p[i*4]<<16|p[i*4+1]<<8|p[i*4+2]);if(l)g[i]=l;else odd++}if(odd>16)throw Error('colours');return g}
+async function refresh(){
+ if(busy||document.hidden)return;busy=true;
+ try{
+  const now=Date.now(),api='https://api-open.data.gov.sg/v2/real-time/api/weather-radar-images/70km?date=',pull=async d=>{const j=await (await get(api+d)).json();if(j.code!==0||!j.data)throw Error('data');const c=j.data.projection.center;if(Math.abs(c.longitude-103.972583)>1e-4||Math.abs(c.latitude-1.34911)>1e-4)throw Error('projection');return j.data.records};
+  const prev=day(now-36e5),cross=prev!==day(now);let rec=await pull(day(now)).catch(e=>{if(cross)return [];throw e});if(cross)rec=rec.concat(await pull(prev).catch(()=>[]));
+  const by=new Map(rec.filter(r=>r.image&&Date.parse(r.timestamp)<=now).map(r=>[Date.parse(r.timestamp),r])),t=Math.max(...by.keys());if(!by.size)throw Error('empty');
+  if(!radar||radar.t!==t){const gap=[10,15,5].find(m=>by.has(t-m*6e4));const [g,o]=await Promise.all([grid(by.get(t)),gap?grid(by.get(t-gap*6e4)):null]);if(!o)throw Error('history');radar={t,g,d:Nowcast.drift(g,o).map(v=>v*10/gap)}}
+  bad=''
+ }catch{bad=navigator.onLine===false?'You are offline.':'The radar feed did not answer.'}
+ busy=false;show()
+}
+
+// Answer
+const state=p=>p<=LOW?'dry':p<=HIGH?'maybe':'wet',word={dry:'Dry',maybe:'Maybe',wet:'Rain'},title={dry:'No umbrella needed',maybe:'Bring one, just in case',wet:'Take an umbrella'};
+function show(){
+ $('setup').hidden=!!me;$('answer').hidden=!me;if(!me){delete document.body.dataset.s;return}
+ for(const b of document.querySelectorAll('#way button'))b.setAttribute('aria-pressed',b.dataset.d===dir);
+ const now=Date.now(),age=radar?(now-radar.t)/6e4:1e9,mins=m=>Math.max(1,Math.round(m/80)),trip=dir==='out'?me.name+' to '+me.exit:me.exit+' to '+me.name;
+ if(age>LATE){delete document.body.dataset.s;$('times').replaceChildren();const failed=bad||radar;$('say').textContent=failed?'No answer right now':'Checking the radar';$('why').textContent=failed?(bad||'The latest scan is too old to trust.')+' Look outside, or bring one. Trying again every minute.':trip;$('age').textContent='';return}
+ const s=WAITS.map(w=>state(Nowcast.risk(radar.g,radar.d,me,w,age,dir==='home',OPT))),i=WAITS.indexOf(wait),at=w=>sgt(now+w*6e4);
+ document.body.dataset.s=s[i];$('say').textContent=title[s[i]];
+ const later=s.findIndex((v,k)=>k>i&&v==='dry'),part=me.open<5?'The whole walk is under cover.':mins(me.len)+' min walk, about '+mins(me.open)+' min of it uncovered.';
+ $('why').textContent=(s[i]!=='dry'&&later>0?'Leave at '+at(WAITS[later])+' instead and it looks dry. ':'')+trip+'. '+part;
+ if($('times').children.length!==WAITS.length)$('times').replaceChildren(...WAITS.map((w,k)=>{const b=document.createElement('button');b.append(document.createElement('span'),document.createElement('b'));b.onclick=()=>{wait=w;show()};return b}));
+ [...$('times').children].forEach((b,k)=>{b.children[0].textContent=k?at(WAITS[k]):'Now';b.children[1].textContent=word[s[k]];b.setAttribute('aria-pressed',k===i)});
+ $('age').textContent='Radar from '+sgt(radar.t)+', '+Math.round(age)+' min ago.'+(bad?' '+bad:'')
+}
+document.querySelectorAll('#way button').forEach(b=>b.onclick=()=>{dir=b.dataset.d;store.set('dir',dir);link();show()});
+$('change').onclick=()=>{me=null;$('q').value='';$('hits').replaceChildren();note('Your block is saved only on this device.');link();show();$('q').focus();load().catch(()=>{})};
+$('share').onclick=async()=>{const url=location.href,b=$('share');try{if(navigator.share)await navigator.share({title:'Brolly',text:'Do I need an umbrella?',url});else{await navigator.clipboard.writeText(url);b.textContent='Link copied';setTimeout(()=>b.textContent='Share',2000)}}catch(e){if(e.name!=='AbortError')prompt('Copy this link',url)}};
+async function start(){
+ const q=new URLSearchParams(location.hash.slice(1)),s=q.get('blk');if(q.get('dir'))dir=q.get('dir')==='home'?'home':'out';me=store.get('me');if(me&&!Array.isArray(me.seg))me=null;
+ if(s&&s!==me?.slug){me=null;show();note('Opening the shared block');try{await load();const b=data.blocks.find(b=>slug(b)===s);if(b){me=pack(b);if(!store.get('me'))store.set('me',me)}else note('That block is not in the list. Type yours above.')}catch{note('Could not load that block. Check your connection.')}}
+ show();if(!me)load().catch(()=>{});refresh()}
+addEventListener('hashchange',start);addEventListener('online',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden){show();refresh()}});
+setInterval(()=>{if(!document.hidden){show();if(bad||!radar||Date.now()-radar.t>36e4)refresh()}},6e4);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+window.brolly={get state(){return {me,radar,dir,wait,bad}},set radar(r){radar=r;show()},show};
+start();
+})();
+</script></body></html>

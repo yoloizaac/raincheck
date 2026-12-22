@@ -6,6 +6,15 @@
 
 [![Two Punggol walks compared in the 19 December radar replay. The longer walk adds 2.7 minutes and cuts the uncovered distance by 423 metres.](docs/showcase/cover.png)](docs/showcase/journey.png)
 
+## Brolly
+
+[Brolly](https://yoloizaac.github.io/raincheck/brolly/) answers one question: do I need an umbrella for the walk to the train? Pick an HDB block once. The page remembers it on that device.
+
+- It moves the latest NEA radar scan along its recent path and checks the uncovered parts of the walk.
+- It compares leaving now with leaving in 10, 15, 20 or 30 minutes.
+- On six December days kept out of tuning, radar showed rain on about 3% of walks marked "No umbrella needed".
+- It gives no answer when the radar scan is more than 15 minutes old.
+
 ## Dry Run
 
 [Dry Run](https://yoloizaac.github.io/raincheck/dry/) measures the walk from 10,752 residential HDB blocks to the nearest MRT or LRT exit and shows which parts have no cover.
