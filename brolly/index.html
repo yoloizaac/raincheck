@@ -256,11 +256,11 @@ return {ok:true,svy,cam,tiles,buses,level,home,route,get lead_(){return lead},ge
 })();
 </script><script>(()=>{
 'use strict';
-const $=i=>document.getElementById(i),WAITS=[0,5,10,15,20,25,30],LOW=.05,HIGH=.5,LATE=15,DIRS=['out','bus','home'];
+const $=i=>document.getElementById(i),WAITS=[0,5,10,15,20,25,30],LOW=.05,HIGH=.5,LATE=15,DIRS=['out','bus','home'],VER='b575b1d3'; // VER changes with the walk data
 const store={get(k){try{return JSON.parse(localStorage.getItem('brolly-'+k))}catch{return null}},set(k,v){try{localStorage.setItem('brolly-'+k,JSON.stringify(v))}catch{}}};
 const sgt=t=>new Date(t+288e5).toISOString().slice(11,16),day=t=>new Date(t+288e5).toISOString().slice(0,10);
 let data=null,dataP=null,me=null,dir=DIRS.includes(store.get('dir'))?store.get('dir'):'out',wait=0,bus=null,arr=null,pick=null,busBad='',shown={wait:0,buses:[]},framed='',busId=0,radar=null,bad='',busy=false;
-const load=()=>dataP||(dataP=fetch('blocks.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>data=d).catch(e=>{dataP=null;throw e}));
+const load=()=>dataP||(dataP=fetch('blocks.json?v='+VER).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>data=d).catch(e=>{dataP=null;throw e}));
 // b = [number, street, postal, x, y, exit, length, open metres, flat cells, 1 if part of it is guessed]
 const slug=b=>(b[0]+'-'+data.streets[b[1]]).toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const cells=f=>{const seg=[];for(let i=0;i<f.length;i+=4)seg.push(f.slice(i,i+4).map((v,k)=>k===2?v/10:v));return seg};
@@ -312,9 +312,9 @@ async function refresh(){
 // The stop you walk home from, or nothing for the train
 const homeStop=()=>dir==='home'&&bus?.slug===me?.slug&&bus.walks.some(w=>w[0]===bus.home)?bus.home:'';
 async function openBus(want,from){
- const slugNow=me.slug;busBad='';
- if(bus?.slug!==slugNow){bus=store.get('around2');if(bus?.slug!==slugNow)bus=null}
- if(!bus){show();try{await load();const i=data.blocks.findIndex(b=>slug(b)===slugNow),r=await fetch('bus/'+(i>>7)+'.json');if(!r.ok)throw Error();const d=await r.json(),walks=d.walks[i&127];if(me?.slug!==slugNow)return;me=pack(data.blocks[i]);store.set('me',me);bus={slug:slugNow,walks,id:i,train:d.train[i&127],pos:d.at[i&127],stops:Object.fromEntries(walks.map(w=>[w[0],d.stops[w[0]]])),at:walks[0]?.[0],only:{}}}catch{busBad='Could not load the map of your walk.';show();return}}
+ const slugNow=me.slug;let old=null;busBad='';
+ if(bus?.slug!==slugNow){bus=store.get('around2');if(bus?.slug!==slugNow)bus=null;else if(bus.v!==VER){old=bus;bus=null}} // saved from older data: keep the choices, fetch the walks again
+ if(!bus){show();try{await load();const i=data.blocks.findIndex(b=>slug(b)===slugNow),r=await fetch('bus/'+(i>>7)+'.json?v='+VER);if(!r.ok)throw Error();const d=await r.json(),walks=d.walks[i&127];if(me?.slug!==slugNow)return;me=pack(data.blocks[i]);store.set('me',me);bus={v:VER,slug:slugNow,walks,id:i,train:d.train[i&127],pos:d.at[i&127],stops:Object.fromEntries(walks.map(w=>[w[0],d.stops[w[0]]])),at:(walks.find(w=>w[0]===old?.at)||walks[0])?.[0],home:old?.home,only:old?.only||{}}}catch{busBad='Could not load the map of your walk.';show();return}}
  if(want&&bus.stops[want])bus.at=want;if(from!==undefined&&(!from||bus.stops[from]))bus.home=from;keep();$('from').replaceChildren(new Option(me.exit,''),...bus.walks.map(w=>new Option('Bus stop '+bus.stops[w[0]][0]+', '+bus.stops[w[0]][1],w[0])));$('from').value=homeStop();if(bus.at)fillStops();show();arrivals()
 }
 const keep=()=>{store.set('around2',bus);link()},stopWalk=(at=bus.at)=>{const w=bus.walks.find(w=>w[0]===at);return {len:w[1],open:w[2],seg:cells(w[3]),guess:w[4],line:w[5]}};
