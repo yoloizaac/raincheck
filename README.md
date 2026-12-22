@@ -15,6 +15,26 @@
 - On six December days kept out of tuning, radar showed rain on about 3% of walks marked "No umbrella needed".
 - It gives no answer when the radar scan is more than 15 minutes old.
 
+### The map
+
+Brolly opens on a 3D map of your neighbourhood. Tap your block, search for it, or select the location button.
+
+- Green parts of the walk are sheltered. Orange parts are open. Open parts turn blue where rain is projected.
+- Buses sit at their live positions and move between updates. Tap a row to see that bus and your walk together.
+- Pick a later departure and the rain moves to where the radar projection puts it.
+- Drag to move, pinch or scroll to zoom, twist or right-drag to turn.
+- Streets, buildings and shelters come from map data. HDB heights use floor counts. Some other heights, the colours and most trees are illustrative.
+
+### Pick a bus
+
+Select **To the bus** to see the next five buses you can catch and when to leave for each. If the first bus means a wet walk and a later one looks dry, Brolly names the later bus. Tap bus numbers to hide the rest.
+
+- Each block lists up to six stops within a 600 m walk. The timing leaves one spare minute at the stop.
+- On the same six days between 11 am and 7 pm, radar showed rain on 1% to 3% of walks to the nearest stop marked "No umbrella needed". That covers buses up to 30 minutes ahead.
+- It rarely rained before 11 am and after 7 pm on those days. Brolly missed about half of the wet walks in those hours.
+- Some paths to a stop are missing from the map. If no road, water or fence is in the way, Brolly estimates the walk and says it is a rough guess.
+- LTA bus times come through [ArriveLah](https://github.com/cheeaun/arrivelah). It receives the stop code, not your block.
+
 ## Dry Run
 
 [Dry Run](https://yoloizaac.github.io/raincheck/dry/) measures the walk from 10,752 residential HDB blocks to the nearest MRT or LRT exit and shows which parts have no cover.
