@@ -44,10 +44,9 @@ h1{font-size:30px;line-height:1.05;letter-spacing:-.01em;font-weight:700;margin:
  <div id="busbox" hidden><label for="stop">Your stop. Tap bus numbers to see only those.</label><select id="stop"></select><div id="nos" role="group" aria-label="Show only these buses"></div></div>
  <button id="share">Share this view</button></section>
 <details><summary>How sure is this?</summary>
- <p>Brolly moves the latest NEA rain radar along its recent path and checks the uncovered parts of your walk. The walk is the more sheltered route at 80 m a minute.</p>
- <p>I tested it on six December days it had not seen, 11 am to 7 pm. When it said no umbrella, radar later showed rain on the walk about 3% of the time. When it said take one, rain showed up about 80% of the time.</p>
- <p>Walks to the nearest bus stop, tested the same way for buses up to 30 minutes ahead: rain on 1% to 3% of the "no umbrella" walks. "Take an umbrella" was right about 80% of the time for buses leaving now and 58% for buses 30 minutes ahead.</p>
- <p>Before 11 am and after 7 pm it rarely rained on those days. Rain fell on about 1% to 2% of "no umbrella" walks, but Brolly missed about half of the wet ones.</p>
+ <p>Brolly moves the latest NEA rain radar along its recent path, checks the uncovered parts of your walk and turns that into a chance of rain. The walk is the more sheltered route at 80 m a minute.</p>
+ <p>The chances were fitted on seven December days and tested on six others, for walks up to 30 minutes ahead. When it said about 8%, radar showed rain 8% of the time. "No umbrella needed" means under 5%, and rain showed up on 1% to 3% of those walks.</p>
+ <p>From 11 am to 7 pm it missed about 1 in 15 wet walks. Before 11 am and after 7 pm it rarely rained, and Brolly missed about 4 in 10.</p>
  <p>If the path to a stop is not on the map and no road, water or fence is in the way, the walk is a rough guess. Leave earlier the first time you try it.</p>
  <p>To the bus, Brolly allows one spare minute at the stop. Bus times come from LTA through <a href="https://github.com/cheeaun/arrivelah">ArriveLah</a>, which receives the stop code but not your block.</p>
  <p>New storms can form overhead within minutes. Radar sees rain above the ground, so a drizzle may not reach you. Shortcuts under void decks are not on the map. For lightning, check <a href="https://www.weather.gov.sg/lightning/">NEA</a>.</p>
@@ -76,7 +75,18 @@ const Nowcast=(()=>{
  function risk(g,d,walk,wait,age,back,o={}){ // highest chance over the open parts, for leaving in `wait` minutes
   const T=walk.len/80;let p=0;for(const [c,r,t,m] of walk.seg)if(m>=5)p=Math.max(p,chance(g,o.still?[0,0]:d,c,r,age+wait+(back?T-t:t),o.base,o.grow));return p
  }
- return {drift,chance,risk}
+ // What the rain model looks at: wet share close to, around and far around the spot, unmoved rain, and rain 10 minutes earlier
+ function features(g,old,d,walk,wait,age,back,gap=10){
+  const T=walk.len/80,f=[0,0,0,0,0,0];let lead=0,n=0;
+  for(const [c,r,t,m] of walk.seg)if(m>=5){const l=age+wait+(back?T-t:t);lead=Math.max(lead,l);n++;[chance(g,d,c,r,l,1,.1),chance(g,d,c,r,l,2,.3),chance(g,d,c,r,l,6,.5),chance(g,[0,0],c,r,l,3,0),chance(g,[0,0],c,r,l,10,0),chance(old,d,c,r,l+gap,2,.3)].forEach((v,i)=>{if(v>f[i])f[i]=v})}
+  return [...f,lead,Math.min(12,n)]
+ }
+ const MODEL={"w": [-6.1136, 0.3272, 1.546, 11.0324, 0.6833, -0.6681, -3.0984, 1.1792, -3.5547, 1.5501, -0.0274, -1.4266, -2.9605, 0.0983, 0.6879], "low": 0.05, "high": 0.5}; // fit.py, December 2026
+ function odds(...a){ // chance that radar shows rain on the open part of the walk
+  const f=features(...a),n=f.pop(),l=f.pop()/60,s=f.map(Math.sqrt);if(!n)return 0;
+  const x=[1,...s,f[1],f[2],l,s[0]*l,s[1]*l,s[2]*l,+(f[2]>0),Math.log1p(n)];return 1/(1+Math.exp(-x.reduce((t,v,i)=>t+v*MODEL.w[i],0)))
+ }
+ return {drift,chance,risk,features,odds}
 })();
 if(typeof module!=='undefined')module.exports=Nowcast;
 </script><script>// Live neighbourhood in 3D. Metres east and north of SVY21 (30000, 38000), height up. No library.
@@ -245,7 +255,7 @@ return {ok:true,svy,cam,tiles,buses,level,home,route,get lead_(){return lead},ge
 })();
 </script><script>(()=>{
 'use strict';
-const $=i=>document.getElementById(i),WAITS=[0,5,10,15,20,25,30],LOW=.05,HIGH=.35,OPT={base:2,grow:.3},LATE=15,DIRS=['out','bus','home'];
+const $=i=>document.getElementById(i),WAITS=[0,5,10,15,20,25,30],LOW=.05,HIGH=.5,LATE=15,DIRS=['out','bus','home'];
 const store={get(k){try{return JSON.parse(localStorage.getItem('brolly-'+k))}catch{return null}},set(k,v){try{localStorage.setItem('brolly-'+k,JSON.stringify(v))}catch{}}};
 const sgt=t=>new Date(t+288e5).toISOString().slice(11,16),day=t=>new Date(t+288e5).toISOString().slice(0,10);
 let data=null,dataP=null,me=null,dir=DIRS.includes(store.get('dir'))?store.get('dir'):'out',wait=0,bus=null,arr=null,pick=null,busBad='',shown={wait:0,buses:[]},framed='',busId=0,radar=null,bad='',busy=false;
@@ -291,7 +301,7 @@ async function refresh(){
   const now=Date.now(),api='https://api-open.data.gov.sg/v2/real-time/api/weather-radar-images/70km?date=',pull=async d=>{const j=await (await get(api+d)).json();if(j.code!==0||!j.data)throw Error('data');const c=j.data.projection.center;if(Math.abs(c.longitude-103.972583)>1e-4||Math.abs(c.latitude-1.34911)>1e-4)throw Error('projection');return j.data.records};
   const prev=day(now-36e5),cross=prev!==day(now);let rec=await pull(day(now)).catch(e=>{if(cross)return [];throw e});if(cross)rec=rec.concat(await pull(prev).catch(()=>[]));
   const by=new Map(rec.filter(r=>r.image&&Date.parse(r.timestamp)<=now).map(r=>[Date.parse(r.timestamp),r])),t=Math.max(...by.keys());if(!by.size)throw Error('empty');
-  if(!radar||radar.t!==t){const gap=[10,15,5].find(m=>by.has(t-m*6e4));const [g,o]=await Promise.all([grid(by.get(t)),gap?grid(by.get(t-gap*6e4)):null]);if(!o)throw Error('history');radar={t,g,d:Nowcast.drift(g,o).map(v=>v*10/gap)}}
+  if(!radar||radar.t!==t){const gap=[10,15,5].find(m=>by.has(t-m*6e4));const [g,o]=await Promise.all([grid(by.get(t)),gap?grid(by.get(t-gap*6e4)):null]);if(!o)throw Error('history');radar={t,g,o,gap,d:Nowcast.drift(g,o).map(v=>v*10/gap)}}
   bad=''
  }catch{bad=navigator.onLine===false?'You are offline.':'The radar feed did not answer.'}
  busy=false;show()
@@ -338,6 +348,7 @@ function draw(){
 const state=p=>p<=LOW?'dry':p<=HIGH?'maybe':'wet',word={dry:'Dry',maybe:'Maybe',wet:'Rain'},title={dry:'No umbrella needed',maybe:'Bring one, just in case',wet:'Take an umbrella'};
 const mins=m=>Math.max(1,Math.round(m/80)),cover=w=>w.open<5?'all under cover':'about '+mins(w.open)+' min of it uncovered';
 const room={SEA:'seats free',SDA:'standing room',LSD:'nearly full'};
+const pct=p=>Math.max(5,Math.round(p*20)*5)+'%',drier=(ps,i)=>ps[i]>LOW?ps.findIndex((p,k)=>k>i&&p<=ps[i]/2):-1,odd=p=>p<=LOW?'under 5%':'about '+pct(p),likely=p=>(p<=LOW?'Rain on the open part: under 5% chance. ':'Rain on the open part: about '+pct(p)+' chance. ');
 function options(items){ // one row per bus
  const box=$('times');if(box.children.length!==items.length)box.replaceChildren(...items.map(()=>{const b=document.createElement('button');b.append(...['strong','span','em','small'].map(t=>document.createElement(t)));return b}));
  items.forEach(([t,on,go,s],k)=>{const b=box.children[k];[...b.children].forEach((c,j)=>c.textContent=t[j]||'');b.dataset.s=s||'';b.setAttribute('aria-pressed',on);b.onclick=go})
@@ -353,22 +364,22 @@ function render(){
  if(dir==='bus')return showBus(ready,now,age,ok,say,at);
  const trip=dir==='out'?me.name+' to '+me.exit:me.exit+' to '+me.name;
  if(!ok){options([]);say('',failed?'':trip);return}
- const s=WAITS.map(w=>state(Nowcast.risk(radar.g,radar.d,me,w,age,dir==='home',OPT))),i=WAITS.indexOf(wait),later=s.findIndex((v,k)=>k>i&&v==='dry');
- say(s[i],(s[i]!=='dry'&&later>0?'Leave at '+at(WAITS[later])+' instead and it looks dry. ':'')+trip+'. '+mins(me.len)+' min walk, '+cover(me)+'.');
- options([]);$('wait').value=wait;$('wait').setAttribute('aria-valuetext',(i?'Leave at '+at(wait):'Leave now')+', '+word[s[i]]);$('waitText').textContent=(i?'Leave at '+at(wait):'Leave now')+': '+word[s[i]].toLowerCase();[...$('strip').children].forEach((c,k)=>c.dataset.s=s[k])
+ const ps=WAITS.map(w=>Nowcast.odds(radar.g,radar.o,radar.d,me,w,age,dir==='home',radar.gap)),s=ps.map(state),i=WAITS.indexOf(wait),later=drier(ps,i);
+ say(s[i],(later>0?'Leave at '+at(WAITS[later])+' instead and the chance of rain is '+odd(ps[later])+'. ':'')+trip+'. '+mins(me.len)+' min walk, '+cover(me)+'. '+likely(ps[i]));
+ options([]);$('wait').value=wait;$('wait').setAttribute('aria-valuetext',(i?'Leave at '+at(wait):'Leave now')+', '+word[s[i]]);$('waitText').textContent=(i?'Leave at '+at(wait):'Leave now')+': '+(s[i]==='dry'?'dry':pct(ps[i])+' rain');[...$('strip').children].forEach((c,k)=>c.dataset.s=s[k])
 }
 function showBus(ready,now,age,ok,say,at){
- const risk=w=>ok?state(Nowcast.risk(radar.g,radar.d,walk,Math.max(0,w),age,false,OPT)):'';
+ const odds=w=>ok?Nowcast.odds(radar.g,radar.o,radar.d,walk,Math.max(0,w),age,false,radar.gap):null,risk=w=>ok?state(odds(w)):'';
  if(!ready||!bus.at){options([]);delete document.body.dataset.s;$('age').textContent='';$('say').textContent=busBad||ready?'No answer right now':'Finding your bus stops';$('why').textContent=busBad?busBad+' Check your connection.':ready?'No bus stop within a 600 m walk of '+me.name+'.':me.name;return}
  const walk=stopWalk(),name=bus.stops[bus.at][0],only=bus.only[bus.at]||[],fresh=arr?.code===bus.at&&now-arr.t<18e4,how=mins(walk.len)+' min walk to '+name+', '+(walk.guess?'a rough guess because the path is not mapped':cover(walk))+'.';
  // One spare minute at the stop. A bus stays listed until that minute is used up.
  const all=(fresh?arr.list:[]).filter(b=>!only.length||only.includes(b.no)).map(b=>({...b,go:(b.at-now)/6e4-walk.len/80-1})).filter(b=>b.go>=-1),can=all.filter(b=>b.go<=30).slice(0,5);
  if(!can.length){options([]);say(risk(0),(!fresh?busBad||'Checking bus times.':all.length?'Next bus you can catch: '+all[0].no+' at '+sgt(all[0].at)+'. Look again closer to then.':'No bus is listed that you can catch.')+' If you leave now: '+how);return}
- const s=can.map(b=>risk(b.go)),i=Math.max(0,pick?can.findIndex(b=>b.no===pick.no&&Math.abs(b.at-pick.at)<24e4):0),b=can[i],later=s.findIndex((v,k)=>k>i&&v==='dry'),l=can[later];if(pick&&can[i].no===pick.no)pick.at=b.at;
+ const ps=can.map(b=>odds(b.go)),s=ps.map(p=>p===null?'':state(p)),i=Math.max(0,pick?can.findIndex(b=>b.no===pick.no&&Math.abs(b.at-pick.at)<24e4):0),b=can[i],later=ok?drier(ps,i):-1,l=can[later];if(pick&&can[i].no===pick.no)pick.at=b.at;
  shown={wait:Math.max(0,b.go),buses:all.slice(0,8).map(q=>({...q,on:q===b}))};
- say(s[i],(b.go<1?'Leave now':'Leave in '+Math.floor(b.go)+' min')+' for the '+b.no+' at '+sgt(b.at)+'. '+(ok&&s[i]!=='dry'&&l?'The '+l.no+' at '+sgt(l.at)+' looks dry instead, if you leave at '+at(l.go)+'. ':'')+how);
+ say(s[i],(b.go<1?'Leave now':'Leave in '+Math.floor(b.go)+' min')+' for the '+b.no+' at '+sgt(b.at)+(ok?', '+odd(ps[i])+' chance of rain':'')+'. '+(ok&&s[i]!=='dry'&&l?'The '+l.no+' at '+sgt(l.at)+' is drier: '+odd(ps[later])+' if you leave at '+at(l.go)+'. ':'')+how);
  const q=bus.stops[bus.at],gap=b=>{if(!b.lat)return 'Timetable only, not tracked yet';const p=Scene.svy(b.lat,b.lng),m=Math.hypot(p[0]+3e4-q[4],p[1]+38e3-q[5]);return [m<950?Math.round(m/50)*50+' m away':(m/1000).toFixed(1)+' km away',room[b.load]].filter(Boolean).join(', ')};
- options(can.map((b,k)=>[[b.no,b.go<1?'Leave now':'Leave '+at(b.go),word[s[k]],gap(b)],k===i,()=>{pick={no:b.no,at:b.at};show();if(b.lat){const v=Scene.svy(b.lat,b.lng),l=unpack(walk.line),e=l.at(-1);if(Math.hypot(v[0]-e[0],v[1]-e[1])<1800)Scene.fit([...l,v])}},s[k]]))
+ options(can.map((b,k)=>[[b.no,b.go<1?'Leave now':'Leave '+at(b.go),s[k]&&(s[k]==='dry'?'Dry':pct(ps[k])+' rain'),gap(b)],k===i,()=>{pick={no:b.no,at:b.at};show();$('panel').scrollTop=0;if(b.lat){const v=Scene.svy(b.lat,b.lng),l=unpack(walk.line),e=l.at(-1);if(Math.hypot(v[0]-e[0],v[1]-e[1])<1800)Scene.fit([...l,v])}},s[k]]))
 }
 document.querySelectorAll('#way button').forEach(b=>b.onclick=()=>{dir=b.dataset.d;store.set('dir',dir);framed='';link();show();openBus()});$('wait').oninput=e=>{wait=+e.target.value;show()};
 $('share').onclick=async()=>{const url=location.href,b=$('share');try{if(navigator.share)await navigator.share({title:'Brolly',text:'Do I need an umbrella?',url});else{await navigator.clipboard.writeText(url);b.textContent='Link copied';setTimeout(()=>b.textContent='Share',2000)}}catch(e){if(e.name!=='AbortError')prompt('Copy this link',url)}};

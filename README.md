@@ -12,7 +12,8 @@
 
 - It moves the latest NEA radar scan along its recent path and checks the uncovered parts of the walk.
 - It compares leaving now with leaving in 10, 15, 20 or 30 minutes.
-- On six December days kept out of tuning, radar showed rain on about 3% of walks marked "No umbrella needed".
+- It gives a chance of rain, fitted on seven December days and tested on six others. Radar showed rain on 1% to 3% of walks marked "No umbrella needed".
+- From 11 am to 7 pm it missed about 1 in 15 wet walks. Outside those hours it rarely rained, and it missed about 4 in 10.
 - It gives no answer when the radar scan is more than 15 minutes old.
 
 ### The map
@@ -27,11 +28,9 @@ Brolly opens on a 3D map of your neighbourhood. Tap your block, search for it, o
 
 ### Pick a bus
 
-Select **To the bus** to see the next five buses you can catch and when to leave for each. If the first bus means a wet walk and a later one looks dry, Brolly names the later bus. Tap bus numbers to hide the rest.
+Select **To the bus** to see the next five buses you can catch and when to leave for each. If rain is likely on the first walk and a later bus at least halves the chance, Brolly names the later bus. Tap bus numbers to hide the rest.
 
 - Each block lists up to six stops within a 600 m walk. The timing leaves one spare minute at the stop.
-- On the same six days between 11 am and 7 pm, radar showed rain on 1% to 3% of walks to the nearest stop marked "No umbrella needed". That covers buses up to 30 minutes ahead.
-- It rarely rained before 11 am and after 7 pm on those days. Brolly missed about half of the wet walks in those hours.
 - Some paths to a stop are missing from the map. If no road, water or fence is in the way, Brolly estimates the walk and says it is a rough guess.
 - LTA bus times come through [ArriveLah](https://github.com/cheeaun/arrivelah). It receives the stop code, not your block.
 
