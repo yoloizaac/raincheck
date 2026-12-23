@@ -1,10 +1,22 @@
 # Monsoon Atlas
 
-**Monsoon Atlas is a rain and walking map for Singapore.** Compare shelter along two routes, replay a radar scan or find a meeting place everyone can reach. The repository and public URL use the name `raincheck`.
+**Would you walk another 2.7 minutes for more shelter?** Between Cove and Meridian Park in Punggol, the longer route cuts the distance in the open from 748 m to 325 m. Monsoon Atlas combines Singapore rain radar with mapped shelter so you can compare the walks yourself.
 
-[Open the map](https://yoloizaac.github.io/raincheck/) · [Try Rally with eight friends](https://yoloizaac.github.io/raincheck/rally/) · [View the route comparison](docs/showcase/journey.png) · [Project notes](https://yoloizaac.com/projects/raincheck/)
+[Open the map](https://yoloizaac.github.io/raincheck/) · [Replay the Punggol walk](https://yoloizaac.github.io/raincheck/#replay) · [Project notes](https://yoloizaac.com/projects/raincheck/)
 
 [![Two Punggol walks compared in the 19 December radar replay. The longer walk adds 2.7 minutes and cuts the uncovered distance by 423 metres.](docs/showcase/cover.png)](docs/showcase/journey.png)
+
+## Try a public example
+
+You can try all three tools without sharing your location.
+
+| Question | What to do |
+| --- | --- |
+| Should I take an umbrella? | [Open Brolly](https://yoloizaac.github.io/raincheck/brolly/) and search for Blk 342C Yishun Ring Rd. Compare the train and bus walks. |
+| What would one more roof change? | [Open the same block in Dry Run](https://yoloizaac.github.io/raincheck/dry/#blk=342c-yishun-ring-rd). Add 168 m of shelter. The open part of the walk falls from 540 m to 372 m. |
+| Where can eight friends meet? | [Open Rally](https://yoloizaac.github.io/raincheck/rally/) and undo the extra five minutes for one traveller. Watch the shared list change. |
+
+The [recorded walk](#try-the-recorded-walk) works without a live weather feed. Routes are estimates. A mapped roof may be inaccessible, and a radar signal cannot tell you whether a particular pavement is wet.
 
 ## Brolly
 
@@ -18,7 +30,7 @@
 
 ### How sure is it?
 
-The chances were checked at about 90 rain gauges on 32 days between August and December 2026. None of those days were used to build them. A gauge counts as wet from 0.2 mm in about ten minutes.
+The rain model was fitted on 40 days and checked against about 90 rain gauges on 32 other days between August and December 2026. A gauge counts as wet from 0.2 mm in about ten minutes. The cutoff for saying you can leave the umbrella at home changed from 5% to 4% after this check. The advice figures below use that revised cutoff, so they still need a test on fresh dates.
 
 | At the rain gauges | 11 am to 7 pm | Other hours |
 | --- | ---: | ---: |
@@ -105,6 +117,13 @@ Open **Reach**, choose **Meet halfway**, then enter two starting points and a ti
 **Today** shows weather readings. **3D city** puts a radar scan over the buildings. **Derby** lets you replay the same walk at different departure times.
 
 [See Marina Bay in 3D](docs/showcase/city.png)
+
+## What still needs checking
+
+- **Bus access.** Trace the paths from Blocks 770 to 773 Bedok Reservoir View to the nearest stops. A missing gate or crossing could explain why the map finds no route within 600 m.
+- **Shelter.** Check the void decks that affect the most walks. Record whether a person can actually pass through and whether the whole passage has cover.
+- **Rain advice.** Check the revised umbrella cutoff on new dates. Report missed wet walks alongside the number of warnings, split by time of day and departure delay.
+- **Phone use.** Try the map on a real commute with a weak signal. Check whether saved routes remain readable and whether the page makes stale weather obvious.
 
 ## Run locally
 
