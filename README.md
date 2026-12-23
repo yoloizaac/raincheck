@@ -27,7 +27,7 @@ The chances were checked at about 90 rain gauges on 32 days between August and D
 | It rained: Brolly had said no umbrella, leaving right away | 10% | 17% |
 | It rained: Brolly had said no umbrella, leaving in 30 minutes | 18% | 27% |
 
-The chance for the walk home later was checked on 78 days, for people who leave at 7 to 9 am and walk home at 5 to 8 pm. Brolly said to bring an umbrella for about 1 walk in 3, and that covered 3 in 4 of the wet ones.
+The test for the walk home covered 78 days, assuming a morning departure between 7 and 9 am and a return between 5 and 8 pm. For walks with 15 minutes in the open, Brolly recommended an umbrella 40% of the time and caught 82% of wet walks. For walks with 5 minutes in the open, it recommended one 25% of the time and caught 57% of wet walks.
 
 ### The map
 
@@ -46,14 +46,16 @@ Select **To the bus** to see the next five buses you can catch and when to leave
 
 - Select **Going home** to check the walk back. Choose the train exit or the bus stop where you get off.
 - Each place lists up to six stops within a 600 m walk. The timing leaves one spare minute at the stop.
+- At Blocks 770 to 773 Bedok Reservoir View, the map finds no walk to a bus stop within 600 m. A local shortcut may be missing.
 - Some estate paths are missing from the map. If no mapped road, water or fence is in the way, Brolly assumes you can cut through the estate and says the walk is a rough guess. Dry Run does the same for walks to the train.
+- Routes can use car park lanes beside HDB blocks. Brolly assumes you can walk under blocks built from 1972 onwards with more than four floors. A shop or wall may block the way.
 - LTA bus times come through [ArriveLah](https://github.com/cheeaun/arrivelah). It receives the stop code, not your place.
 
 ### Buildings that are not HDB blocks
 
 The walks from HDB blocks were worked out in advance. For any other building, your device works out the walk with the same rule.
 
-- As a check, the device code was run from 1,076 HDB blocks. It chose the same train exit for 1,073 of them and the same bus stops for 1,042.
+- As a check, the device code was run from 1,076 HDB blocks. It chose the same train exit for 1,067 of them and the same bus stops for 1,018.
 - From a condo, school or office, the walk first follows the private paths to a gate on the map. A side gate that is missing from the map can make the real walk shorter.
 - Mapped corridors and links below ground count as sheltered. Some of them close at night.
 - A large campus such as NUS is too big for one walk. Brolly shows it on the map and asks you to tap your building.
@@ -66,8 +68,9 @@ The walks from HDB blocks were worked out in advance. For any other building, yo
 - Search for a block to see its walk, or replay the radar from 19 December 2026.
 - Select **Add shelter** and tap an open path to roof it. The page reroutes every home.
 - Routes count an open metre as three covered ones. Cover comes from LTA covered linkways and sheltered bridges, building roofs and OpenStreetMap tags.
-- The map misses shortcuts through void decks. The middle home has 388 m of open sky. That falls to 302 m if every path within 10 m of an HDB block counts as covered.
-- For 1,227 blocks whose estate paths are not mapped, the walk starts with an assumed uncovered path and is marked as a rough guess. Without these, the middle home would have 419 m of open sky.
+- Routes can use car park lanes and pass under HDB blocks built from 1972 onwards with more than four floors. Where HDB's unit counts allow a check, about 9 in 10 of these blocks have no homes on the ground floor. Dry Run assumes you can walk through, though a shop or wall may block the way.
+- The median uncovered walk is 192 m. Excluding void decks in blocks with shops raises it to 219 m. Excluding all void decks raises it to 333 m. The earlier map, which also left out car park lanes, gave 388 m.
+- For 151 blocks with unmapped estate paths, Dry Run assumes an uncovered path at the start and marks the walk as a rough guess.
 - Train exits come from LTA's July 2026 list. Stations opening on 26 December 2026 are not included.
 
 ## Try the recorded walk

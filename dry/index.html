@@ -60,7 +60,7 @@ details{margin-top:28px;border-top:1px solid var(--hair);padding-top:8px;font-si
  <div id="keys"><span><i style="background:var(--dry)"></i>Under cover</span><span><i style="background:var(--open)"></i>Open sky</span><span id="builtKey" hidden><i style="background:var(--lime)"></i>Added</span></div>
  <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zall">Island</button></div>
  <p id="credit">&copy; OpenStreetMap contributors &middot; LTA &middot; HDB &middot; NEA</p>
- <div id="load" role="status"><b>Loading 10,752 blocks</b><span id="loadText">2.7 MB</span></div>
+ <div id="load" role="status"><b>Loading 10,752 blocks</b><span id="loadText">3.8 MB</span></div>
 </section>
 <aside id="panel">
  <header><a id="logo" href="./" aria-label="Dry Run home">DRY RUN</a><span><a id="back" href="../brolly/">Umbrella check</a> &nbsp; <a id="back2" href="../">Monsoon Atlas</a></span></header>
@@ -68,7 +68,7 @@ details{margin-top:28px;border-top:1px solid var(--hair);padding-top:8px;font-si
  <nav aria-label="View"><button data-v="sg" aria-pressed="true">Singapore</button><button data-v="block" aria-pressed="false">Block</button><button data-v="build" aria-pressed="false">Add shelter</button></nav>
 
  <div id="sg" class="view">
-  <h1><span id="med">388</span> metres of open sky</h1>
+  <h1><span id="med">192</span> metres of open sky</h1>
   <p id="lede">Half of HDB homes face at least that much uncovered walking to the nearest station.</p>
   <h2>Homes by uncovered distance</h2>
   <div id="hist" role="group" aria-label="Homes by uncovered metres on the walk"></div><p id="histNote" class="small">Hover or tap a bar for the count.</p>
@@ -93,19 +93,20 @@ details{margin-top:28px;border-top:1px solid var(--hair);padding-top:8px;font-si
  </div>
 
  <div id="build" class="view" hidden>
-  <h1>Add shelter</h1><p>Tap any orange path to roof it, or let the planner choose. Every home in Singapore reroutes.</p>
+  <h1>Add shelter</h1><p>Tap any orange path to roof it, or let the planner choose. Every HDB home reroutes.</p>
   <label for="metres">Planner budget <output id="mOut">0 m</output></label><input id="metres" type="range" min="0" value="0" step="1">
   <div class="nums"><p><b id="gHomes">0</b> homes with less open sky</p><p><b id="gAvg">0 m</b> less for the average home</p></div>
   <p id="gText" class="small" aria-live="polite"></p>
   <div class="row"><button id="undo" disabled>Undo last tap</button><button id="reset" disabled>Clear all</button><button id="planLink" disabled>Copy link</button></div>
   <h2>Where the planner starts</h2><ol id="plan"></ol>
-  <p class="small">The planner picks short open stretches that many homes share. It skips road crossings, construction sites and paths beside HDB blocks, where a void deck may already help. Treat each one as a place to check on foot.</p>
+  <p class="small">The planner picks short open stretches that many homes share. It skips road crossings, car park lanes, construction sites and paths beside HDB blocks, where a void deck may already help. Treat each one as a place to check on foot.</p>
  </div>
 
  <details><summary>How this works and what it misses</summary>
-  <p>Each home walks to the nearest train exit on a route that treats an open metre as three covered ones. Cover comes from LTA covered linkways and sheltered bridges (September 2026), building roofs and covered paths in OpenStreetMap.</p>
-  <p>The map misses cut-throughs under void decks. If every path within 10 m of an HDB block counted as covered, the middle home would have 302 m of open sky instead of 388 m. Trees, umbrellas and unmapped shelters are not counted.</p>
-  <p>Some estate paths are missing from the map. For 1,227 blocks this page assumes an uncovered path to a footpath up to 150 m away, where no mapped road, water or fence is in between. Those walks are marked as rough guesses. Without them, the middle home would have 419 m of open sky.</p>
+  <p>Each home walks to the nearest train exit on a route that treats an open metre as three covered ones. Cover comes from LTA covered linkways and sheltered bridges (September 2026), building roofs and covered paths in OpenStreetMap. A walk can leave from any side of its block and use the car park lanes beside it.</p>
+  <p>Walks can also pass under HDB blocks that were finished in 1972 or later and have more than 4 floors. Where HDB's unit counts can tell, about 9 in 10 of those have no homes on the ground floor. The page has not checked each block, so a shop or a wall can be in the way. The middle home has 192 m of open sky with these void decks, 219 m without the ones in blocks that have shops, and 333 m without any. Trees, umbrellas and unmapped shelters are not counted.</p>
+  <p>Some estate paths are missing from the map. For 151 blocks this page assumes an uncovered path to a footpath up to 150 m away, where no mapped road, water or fence is in between. Those walks are marked as rough guesses.</p>
+  <p>An earlier version of this page left out void decks and car park lanes and said 388 m.</p>
   <p>Train exits come from LTA's July 2026 list, so stations opening on 26 December 2026 are not included. Homes are dwelling units in HDB's records. Rain is a radar echo above the ground on a grid of about 290 m, so it cannot confirm a wet pavement.</p>
   <p>Blocks you search and shelter you add stay in this page unless you copy a link or save a picture.</p>
   <p>Sources: <a href="https://datamall.lta.gov.sg/content/datamall/en/static-data.html">LTA DataMall</a>, <a href="https://data.gov.sg/datasets/d_17f5382f26140b1fdae0ba2ef6239d2f/view">HDB property information</a>, <a href="https://github.com/ayaka14732/singapore-hdb-map">block coordinates</a>, <a href="https://data.gov.sg/datasets/d_418e9ac3414fd927b7405631e0a7bc82/view">NEA radar</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL).</p>
@@ -141,15 +142,16 @@ const DryCore=(()=>{
  // One search from every exit at once. Lengths are in tenths of a metre.
  function route(D,O,lam){
   const {n,m,M,L,cnt,to,ed}=D,d=new Float64Array(n).fill(Infinity),pn=new Int32Array(n).fill(-1),pe=new Int32Array(n).fill(-1),len=new Float64Array(n),open=new Float64Array(n),order=new Int32Array(n),done=new Uint8Array(n);
-  let hk=new Float64Array(m*2+M.nx+1),hv=new Int32Array(m*2+M.nx+1),h=0,q=0;
-  const push=(k,v)=>{let i=h++;while(i){const j=(i-1)>>1;if(hk[j]<=k)break;hk[i]=hk[j];hv[i]=hv[j];i=j}hk[i]=k;hv[i]=v};
+  // Costs are whole numbers, so points wait in one list per cost, used in a circle. That is faster than a heap.
+  let most=1;for(let e=0;e<m;e++)most=Math.max(most,L[e]+lam*O[e]+1);
+  const head=new Int32Array(most).fill(-1),next=new Int32Array(cnt[n]+M.nx),who=new Int32Array(cnt[n]+M.nx);let h=0,left=0,q=0;
+  const push=(k,v)=>{const b=k%most;who[h]=v;next[h]=head[b];head[b]=h++;left++};
   for(let i=M.ns+M.nh;i<n;i++){d[i]=0;push(0,i)}
-  while(h){
-   const u=hv[0],k=hk[--h],v=hv[h];
-   if(h){let i=0;for(;;){let j=i*2+1;if(j>=h)break;if(j+1<h&&hk[j+1]<hk[j])j++;if(hk[j]>=k)break;hk[i]=hk[j];hv[i]=hv[j];i=j}hk[i]=k;hv[i]=v}
+  for(let k=0;left;k++)for(let b=k%most,i;(i=head[b])>=0;){
+   head[b]=next[i];left--;const u=who[i];
    if(done[u])continue;done[u]=1;order[q++]=u;
    if(pn[u]>=0){len[u]=len[pn[u]]+L[pe[u]];open[u]=open[pn[u]]+O[pe[u]]}
-   for(let i=cnt[u];i<cnt[u+1];i++){const w=to[i],c=d[u]+L[ed[i]]+lam*O[ed[i]];if(c<d[w]){d[w]=c;pn[w]=u;pe[w]=ed[i];push(c,w)}}
+   for(let i=cnt[u];i<cnt[u+1];i++){const w=to[i],c=k+L[ed[i]]+lam*O[ed[i]];if(c<d[w]){d[w]=c;pn[w]=u;pe[w]=ed[i];push(c,w)}}
   }
   const load=new Float64Array(n),flow=new Float64Array(m);for(let i=0;i<M.nh;i++)load[M.ns+i]=D.units[i];
   for(let i=q-1;i>=0;i--){const u=order[i];if(pn[u]>=0&&load[u]){load[pn[u]]+=load[u];flow[pe[u]]+=load[u]}}
@@ -168,7 +170,7 @@ let toastT;const toast=s=>{$('toast').textContent=s;$('toast').hidden=false;clea
 const fail=s=>{$('load').hidden=false;$('load').firstElementChild.textContent='The map could not load';$('loadText').textContent=s};
 let D;
 try{
- const r=await fetch('dry.bin?v=2');if(!r.ok)throw Error('HTTP '+r.status);
+ const r=await fetch('dry.bin?v=3');if(!r.ok)throw Error('HTTP '+r.status);
  D=DryCore.parse(new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()))
 }catch(e){fail('Check your connection and reload the page.');throw e}
 const M=D.M,NB=M.nh,S0=M.ns,X=D.X,Y=D.Y,totalHomes=D.units.reduce((a,b)=>a+b,0);
@@ -220,31 +222,34 @@ void main(){vec3 c=k>1.5?vec3(.847,1.,.443):k>.5?vec3(1.,.49,.322):vec3(.247,.86
 const polys=prog(`layout(location=0) in vec2 p;layout(location=1) in float h;uniform vec2 c,v;uniform float z;out float e;void main(){e=h;gl_Position=vec4((p-c)*z/v*2.,0,1);}`,
 `in float e;uniform vec4 solid;uniform float dim;out vec4 o;void main(){if(solid.a>0.){o=vec4(solid.rgb*solid.a,solid.a);return;}
  vec3 a=vec3(.247,.863,.769),b=vec3(1.,.82,.4),c=vec3(1.,.42,.29);float x=clamp(e/800.,0.,1.);vec3 q=x<.45?mix(a,b,x/.45):mix(b,c,(x-.45)/.55);if(e<0.)q=vec3(.847,1.,.443);o=vec4(q*dim,dim);}`);
-function ears(r){ // ear clipping, enough for simple outlines
+function ears(r){ // ear clipping, enough for simple outlines and for ones cut open to a courtyard
  const n=r.length/2;let a=0;for(let i=0,j=n-1;i<n;j=i++)a+=r[j*2]*r[i*2+1]-r[i*2]*r[j*2+1];
  const id=[...Array(n).keys()];if(a<0)id.reverse();
- const out=[],cr=(i,j,k)=>(r[j*2]-r[i*2])*(r[k*2+1]-r[i*2+1])-(r[j*2+1]-r[i*2+1])*(r[k*2]-r[i*2]);
+ const out=[],cr=(i,j,k)=>(r[j*2]-r[i*2])*(r[k*2+1]-r[i*2+1])-(r[j*2+1]-r[i*2+1])*(r[k*2]-r[i*2]),at=(i,j)=>r[i*2]===r[j*2]&&r[i*2+1]===r[j*2+1];
  while(id.length>3){let cut=false;
   for(let q=0;q<id.length;q++){const i=id[(q+id.length-1)%id.length],j=id[q],k=id[(q+1)%id.length],w=cr(i,j,k);
-   if(w<0||w>0&&id.some(v=>v!==i&&v!==j&&v!==k&&cr(i,j,v)>=0&&cr(j,k,v)>=0&&cr(k,i,v)>=0))continue;
+   if(w<0||w>0&&id.some(v=>!at(v,i)&&!at(v,j)&&!at(v,k)&&cr(i,j,v)>=0&&cr(j,k,v)>=0&&cr(k,i,v)>=0))continue;
    if(w>0)out.push(i,j,k);id.splice(q,1);cut=true;break}
-  if(!cut)break}
+  if(!cut){let q=id.findIndex((j,q)=>cr(id[(q+id.length-1)%id.length],j,id[(q+1)%id.length])>0);if(q<0)break;out.push(id[(q+id.length-1)%id.length],id[q],id[(q+1)%id.length]);id.splice(q,1)}}
  if(id.length===3)out.push(...id);return out}
 function mesh(rings){const p=[],own=[];for(const [q,r] of rings)for(const i of ears(r)){p.push(r[i*2],r[i*2+1]);own.push(q)}return {p:new Float32Array(p),own:Int32Array.from(own)}}
 const have=new Set(D.feet.map(f=>f[0])),feet=D.feet.slice();for(let i=0;i<NB;i++)if(!have.has(i)){const x=X[S0+i],y=Y[S0+i];feet.push([i,new Float32Array([x-9,y-9,x+9,y-9,x+9,y+9,x-9,y+9])])}
 const fm=mesh(feet),lm=mesh(M.land.map(r=>[0,Float32Array.from(r.slice(0,-2),(v,i)=>i&1?v*10-20000:v*10)]));
-const nseg=D.G.length/2-D.m,ab=new Float32Array(nseg*4),st=new Float32Array(nseg*4),sl=new Float32Array(nseg);
-{let q=0;for(let e=0;e<D.m;e++)for(let i=D.gs[e];i<D.gs[e+1]-1;i++,q++){ab.set(D.G.subarray(i*2,i*2+4),q*4);sl[q]=Math.hypot(ab[q*4+2]-ab[q*4],ab[q*4+3]-ab[q*4+1])}}
+// Links as straight pieces, those of link e from D.gs[e]-e on. Links are sorted by the 400 m column they start in, and col holds the first piece of each. The first steps from blocks and exits come last and get no thin line.
+const nseg=D.G.length/2-D.m,ab=new Float32Array(nseg*4),bare=new Uint8Array(nseg),sl=new Float32Array(nseg),col=[];let nthin=0,nused=0;
+{let q=0;for(let e=0;e<D.m;e++){const a=D.A[e];if(a<S0)while(col.length<=X[a]/400)col.push(q);
+ for(let i=D.gs[e];i<D.gs[e+1]-1;i++,q++){ab.set(D.G.subarray(i*2,i*2+4),q*4);sl[q]=Math.hypot(ab[q*4+2]-ab[q*4],ab[q*4+3]-ab[q*4+1]);bare[q]=D.O[e]>D.L[e]*.5}if(a<S0)nthin=q}}
 const buf=(d,u=gl.STATIC_DRAW)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,u);return b};
-const abB=buf(ab),stB=buf(st,gl.DYNAMIC_DRAW),fp=buf(fm.p),fh=buf(new Float32Array(fm.own.length),gl.DYNAMIC_DRAW),lp=buf(lm.p);
-const vao=f=>{const v=gl.createVertexArray();gl.bindVertexArray(v);f();gl.bindVertexArray(null);return v},attr=(i,b,n,d)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,0,0);if(d)gl.vertexAttribDivisor(i,1)};
-const vL=vao(()=>{attr(0,abB,4,1);attr(1,stB,4,1)}),vF=vao(()=>{attr(0,fp,2);attr(1,fh,1)}),vG=vao(()=>attr(0,lp,2));
-function upload(){
- let q=0;for(let e=0;e<D.m;e++){
-  const n=D.gs[e+1]-D.gs[e]-1,k=built.has(e)?2:O[e]>D.L[e]*.5?1:0,up=R.pe[D.C[e]]===e; // s is metres to the station
-  let s=R.len[up?D.A[e]:D.C[e]]/10,c=0;if(!up)for(let i=0;i<n;i++)c+=sl[q+i];
-  for(let i=0;i<n;i++,q++){const c2=up?c+sl[q]:c-sl[q];st[q*4]=k;st[q*4+1]=R.flow[e];st[q*4+2]=s+c;st[q*4+3]=s+c2;c=c2}}
- gl.bindBuffer(gl.ARRAY_BUFFER,stB);gl.bufferSubData(gl.ARRAY_BUFFER,0,st);
+const abB=buf(ab),wB=buf(bare),usedB=gl.createBuffer(),fp=buf(fm.p),fh=buf(new Float32Array(fm.own.length),gl.DYNAMIC_DRAW),lp=buf(lm.p);
+const vao=f=>{const v=gl.createVertexArray();gl.bindVertexArray(v);f();gl.bindVertexArray(null);return v},attr=(i,b,n,d=0,step=0,from=0,type=gl.FLOAT)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,type,false,step,from);gl.vertexAttribDivisor(i,d)};
+const vL=vao(()=>{}),vU=vao(()=>{attr(0,usedB,4,1,32,0);attr(1,usedB,4,1,32,16)}),vF=vao(()=>{attr(0,fp,2);attr(1,fh,1)}),vG=vao(()=>attr(0,lp,2));
+function upload(){ // the links that homes use now, and added shelter
+ const on=e=>R.flow[e]>0||built.has(e);nused=0;for(let e=0;e<D.m;e++)if(on(e))nused+=D.gs[e+1]-D.gs[e]-1;const st=new Float32Array(nused*8);
+ let q=0;for(let e=0;e<D.m;e++)if(on(e)){
+  const a=D.gs[e]-e,z=D.gs[e+1]-1-e,k=built.has(e)?2:O[e]>D.L[e]*.5?1:0,up=R.pe[D.C[e]]===e; // s is metres to the station
+  let s=R.len[up?D.A[e]:D.C[e]]/10;if(!up)for(let i=a;i<z;i++)s+=sl[i];
+  for(let i=a;i<z;i++,q+=8){const s2=up?s+sl[i]:s-sl[i];st.set(ab.subarray(i*4,i*4+4),q);st[q+4]=k;st[q+5]=R.flow[e];st[q+6]=s;st[q+7]=s2;s=s2}}
+ gl.bindBuffer(gl.ARRAY_BUFFER,usedB);gl.bufferData(gl.ARRAY_BUFFER,st,gl.DYNAMIC_DRAW);
  const op=openOf(R),h=new Float32Array(fm.own.length);for(let i=0;i<h.length;i++){const b=fm.own[i];h[i]=view==='build'&&base[b]-op[b]>=50?-1:op[b]/10}
  gl.bindBuffer(gl.ARRAY_BUFFER,fh);gl.bufferSubData(gl.ARRAY_BUFFER,0,h);dirty=true
 }
@@ -253,7 +258,11 @@ function draw(t){
  const use=p=>{gl.useProgram(p.p);gl.uniform2f(p.u.c,cam.x,cam.y);gl.uniform2f(p.u.v,W,H);gl.uniform1f(p.u.z,cam.z);return p.u},focus=view==='block'&&sel>=0;
  let u=use(polys);gl.bindVertexArray(vG);gl.uniform4f(u.solid,.27,.45,.78,.2);gl.drawArrays(gl.TRIANGLES,0,lm.own.length);
  gl.uniform4f(u.solid,0,0,0,0);gl.uniform1f(u.dim,focus?.28:.68);gl.bindVertexArray(vF);gl.drawArrays(gl.TRIANGLES,0,fm.own.length);
- u=use(lines);gl.bindVertexArray(vL);gl.uniform1f(u.t,still?-1:t/1700%1);gl.uniform1f(u.dim,focus?.4:1);for(const p of [0,1]){gl.uniform1f(u.pass,p);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,nseg)}
+ u=use(lines);gl.uniform1f(u.t,still?-1:t/1700%1);gl.uniform1f(u.dim,focus?.4:1);
+ if(cam.z>.07){ // thin lines for all other paths, only the columns in view. They fade out before that zoom.
+  const c=x=>Math.max(0,Math.floor((cam.x+x*W/2/cam.z)/400)+x),a=col[c(-1)]??nthin,z=col[c(1)+1]??nthin;
+  if(z>a){gl.bindVertexArray(vL);attr(0,abB,4,1,0,a*16);attr(1,wB,1,1,0,a,gl.UNSIGNED_BYTE);gl.uniform1f(u.pass,0);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,z-a)}}
+ gl.bindVertexArray(vU);gl.uniform1f(u.pass,1);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,nused);
 }
 $('gl').addEventListener('webglcontextlost',e=>{e.preventDefault();fail('The browser released the map. Reload the page.')});
 
@@ -262,7 +271,8 @@ const homesAt=new Float64Array(M.stations.length);{const root=new Int32Array(D.n
 const sum=new Map();M.exits.forEach(([s],i)=>{const v=S0+NB+i,a=sum.get(s)||[0,0,0];a[0]+=X[v];a[1]+=Y[v];a[2]++;sum.set(s,a)});
 const stations=[...sum].map(([s,[x,y,n]])=>({name:stn(M.stations[s]).replace(/ (MRT|LRT)$/,''),x:x/n,y:y/n,homes:homesAt[s]})).sort((a,b)=>b.homes-a.homes);
 function edgePts(e,from){const a=[];for(let i=D.gs[e];i<D.gs[e+1];i++)a.push([D.G[i*2],D.G[i*2+1]]);if(D.A[e]!==from)a.reverse();return a}
-function routeOf(b){const r=current(),w=DryCore.walk(D,r,b);return {parts:w.steps.map(([e,v])=>({e,l:D.L[e]/10,o:O[e]/10,pts:edgePts(e,v),built:built.has(e)})),exit:w.exit,len:r.len[S0+b]/10,open:r.open[S0+b]/10,guess:w.steps.some(([e])=>guessed.has(e))}}
+function routeOf(b){const r=current(),w=DryCore.walk(D,r,b);return {parts:w.steps.flatMap(([e,v],i)=>{const p=edgePts(e,v),l=D.L[e]/10,o=O[e]/10,k=built.has(e),a=i||p.length!==3?0:Math.hypot(p[1][0]-p[0][0],p[1][1]-p[0][1]);return a&&l-a>.5?[{e:-1,l:a,o:0,pts:p.slice(0,2)},{e,l:l-a,o:Math.min(o,l-a),pts:p.slice(1),built:k}]:[{e,l,o,pts:p,built:k}]}), // the first link is covered up to the wall of the block
+  exit:w.exit,len:r.len[S0+b]/10,open:r.open[S0+b]/10,guess:w.steps.some(([e])=>guessed.has(e))}}
 const tone=p=>p.built?'#d8ff71':p.o>p.l*.5?'#ff7d52':'#3fdcc4';
 function trace(c,pts,f){c.beginPath();pts.forEach((q,i)=>{const [a,b]=f(...q);i?c.lineTo(a,b):c.moveTo(a,b)})}
 function pathOn(c,parts,f,w){c.lineCap=c.lineJoin='round';for(const back of [true,false])for(const p of parts){trace(c,p.pts,f);c.lineWidth=back?w+5:w;c.strokeStyle=back?'#081530':tone(p);c.setLineDash(!back&&guessed.has(p.e)?[w*.5,w*2]:[]);c.stroke()}c.setLineDash([])}
@@ -349,7 +359,7 @@ function showBlock(){
  $('strip').replaceChildren(...r.parts.map(p=>{const i=el('i');i.style.flex=p.l+' 0 0';i.style.background=p.o>0&&p.o<p.l?`linear-gradient(90deg,#3fdcc4 ${100-p.o/p.l*100}%,#ff7d52 0)`:tone(p);return i}));$('strip').setAttribute('aria-label',fmt(r.len-r.open)+' metres under cover and '+fmt(r.open)+' metres in the open, from home to the train');
  const k=Math.round(rankAt[sel]*100);$('bRank').textContent=mode==='fast'?'The more sheltered route has '+fmt(R.open[S0+sel]/10)+' m in the open and is '+fmt(R.len[S0+sel]/10)+' m long.':built.size&&was-r.open>=1?'Your added shelter cuts the open part from '+fmt(was)+' m to '+fmt(r.open)+' m.':(k<1?'Fewer than 1%':k+'%')+' of HDB homes have less open sky than this block.';
  const m=fixable(r).reduce((a,p)=>a+p.o,0);$('fix').hidden=mode!=='dry';$('fix').disabled=m<1;$('fix').textContent=m<1?'No open stretch left to roof':'Roof '+fmt(m)+' m of this walk';
- $('fixText').textContent=mode!=='dry'?'':fixNote||(m<1&&r.open>1?'What remains is road crossings, steps or places the planner leaves out.':'');fixNote='';
+ $('fixText').textContent=mode!=='dry'?'':fixNote||(m<1&&r.open>1?'What remains is road crossings, car park lanes, steps or places the planner leaves out.':'');fixNote='';
  $('useDry').setAttribute('aria-pressed',mode==='dry');$('useFast').setAttribute('aria-pressed',mode==='fast');blockRain();dirty=true
 }
 function blockRain(){if(!wetN){$('bRain').textContent='';return}const m=wetN[S0+sel]/10;$('bRain').textContent=(replay<0?'Radar at ':'19 December at ')+sgt(scan.t)+': '+(m>=1?'rain signal over '+fmt(m)+' m of the open part.':'no rain signal over the open part.')}
@@ -372,7 +382,7 @@ function showBuild(){
 $('undo').onclick=()=>{taps.pop();rebuild();setHash()};$('reset').onclick=()=>{taps=[];setBudget(0)};
 
 // Links
-const VER='2';
+const VER='3';
 function setHash(){const q=[];if(sel>=0&&view==='block')q.push('blk='+slugOf(sel));if(budget)q.push('plan='+budget);if(taps.length)q.push('add='+VER+'.'+[...new Set(taps.flat())].map(e=>e.toString(36)).join('.'));if(view==='build')q.push('view=build');history.replaceState(null,'',location.pathname+location.search+(q.length?'#'+q.join('&'):''))}
 function readHash(){const q=new URLSearchParams(location.hash.slice(1)),b=slugs.get(q.get('blk')||''),a=(q.get('add')||'').split('.');budget=Math.min(M.plan.length,Math.max(0,parseInt(q.get('plan'))||0));$('metres').value=budget;taps=[];
  if(a[0]===VER){const e=a.slice(1,3000).map(s=>parseInt(s,36)).filter(e=>e>=0&&e<D.m&&D.F[e]&1);if(e.length)taps=[[...new Set(e)]]}else if(a[0])toast('This link was made with an older map. Its hand-added shelter is not shown.')
@@ -435,10 +445,11 @@ $('save').onclick=async()=>{
  const l=el('a');l.href=URL.createObjectURL(await new Promise(k=>c.toBlob(k)));l.download='Dry Run - Blk '+bName(sel)+'.png';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),9e3);toast('Picture saved')
 };
 
-// Loop
+// Loop, at most 30 pictures a second while nothing moves
+let drawn=0;
 function tick(t){
  if(fly){const k=Math.min(1,(t-fly.t)/750),s=1-Math.pow(1-Math.max(0,k),3),{a,b}=fly;cam={z:a.z*Math.pow(b.z/a.z,s)};const q=Math.abs(b.z/a.z-1)<1e-3?s:(1/a.z-1/cam.z)/(1/a.z-1/b.z);cam.x=a.x+(b.x-a.x)*q;cam.y=a.y+(b.y-a.y)*q;if(k===1)fly=null;dirty=true}
- if(!still||dirty)draw(t);if(dirty){dirty=false;drawRain();overlay()}requestAnimationFrame(tick)}
+ if(dirty||!still&&t-drawn>30){draw(t);drawn=t}if(dirty){dirty=false;drawRain();overlay()}requestAnimationFrame(tick)}
 new ResizeObserver(size).observe(map);size();showSg();$('q').disabled=false;readHash();$('load').hidden=true;requestAnimationFrame(tick);
 pull();setInterval(()=>{if(!live||liveErr||Date.now()-live.t>36e4)pull()},6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
 window.dryRun={D,get state(){return {R,O,built,taps,sel,view,scan,replay,cam,budget,wet:wetN&&wetHomes()}},pick,setBudget,setReplay,setView,px,mid,box,fit,look(c){fly=null;cam=c;dirty=true}};

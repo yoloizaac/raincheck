@@ -1,4 +1,4 @@
-const V='brolly-5b57f60a6d',M='brolly-map-fa4943ce',F=['./','blocks.json?v=42b9e361','manifest.webmanifest','icon-192.png'];
+const V='brolly-d7c55ec30a',M='brolly-map-35930f77',F=['./','blocks.json?v=d393462b','manifest.webmanifest','icon-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('brolly-')&&n!==V&&n!==M).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;

@@ -53,9 +53,10 @@ h1{font-size:30px;line-height:1.05;letter-spacing:-.01em;font-weight:700;margin:
  <p>The chances were checked at about 90 rain gauges on 32 days between August and December 2026. None of those days were used to build them. When Brolly said about 80%, the gauge got wet 87% of the time from 11 am to 7 pm, and 75% at other hours. When it said about 14%, the gauge got wet 14% to 15% of the time.</p>
  <p>"No umbrella needed" means under 4%. Fewer than 1 in 200 of those got wet. A gauge counts as wet from 0.2 mm in about ten minutes, so a light drizzle can still catch you.</p>
  <p>New storms can form overhead within minutes. From 11 am to 7 pm, Brolly had said no umbrella for about 1 in 10 of the times it rained when leaving right away, and nearly 1 in 5 when leaving in half an hour. At other hours it was about 1 in 6, and more than 1 in 4.</p>
- <p>For the walk home later, Brolly uses NEA's 24-hour forecast and the minutes you walk without cover. Those chances come from rain gauges and forecasts in 2023 and 2024. They were checked on 78 days between August and December 2026, for people who leave at 7 to 9 am and walk home at 5 to 8 pm. Brolly said to bring an umbrella for about 1 walk in 3, and that covered 3 in 4 of the wet ones.</p>
+ <p>For the walk home later, Brolly uses NEA's 24-hour forecast and the minutes you walk without cover. Those chances come from rain gauges and forecasts in 2023 and 2024. They were checked on 78 days between August and December 2026, for people who leave at 7 to 9 am and walk home at 5 to 8 pm. With 15 minutes in the open, Brolly said to bring an umbrella for 2 walks in 5, and that covered 82% of the wet ones. With 5 minutes in the open it was 1 in 4, and 57%. Shorter walks get fewer warnings.</p>
  <p>The lightning warning counts strikes within 8 km of your walk in the last 30 minutes. If you see no warning, that does not mean it is safe. Check <a href="https://www.weather.gov.sg/lightning/">NEA</a>.</p>
- <p>Some estate paths are not on the map. If no mapped road, water or fence is in the way, Brolly assumes you can cut through the estate and calls the walk a rough guess. Leave earlier the first time you try it. Shortcuts under void decks are not on the map either.</p>
+ <p>Some estate paths are not on the map. If no mapped road, water or fence is in the way, Brolly assumes you can cut through the estate and calls the walk a rough guess. Leave earlier the first time you try it.</p>
+ <p>Walks can use the car park lanes beside HDB blocks. They can also pass under HDB blocks with more than 4 floors that were finished in 1972 or later. HDB's unit counts suggest that most of those have no homes on the ground floor, but Brolly has not checked each one.</p>
  <p>For HDB blocks, the walks were worked out in advance. For any other building, your device works out the walk with the same rule. From a condo, school or office, it first follows the private paths to a gate on the map. A side gate that is missing from the map can make your real walk shorter. Mapped corridors and links below ground count as sheltered. Some of them close at night. Names and addresses come from OpenStreetMap, so some are missing. You can tap any building instead.</p>
  <p>To the bus, Brolly allows one spare minute at the stop. Bus times come from LTA through <a href="https://github.com/cheeaun/arrivelah">ArriveLah</a>, which receives the stop code but not your place.</p>
  <p>Your place and your choices are saved only on this device. Your location is used only on this device. It is saved there only if you pick it as your place. The map loads in pieces of 1 km from GitHub, which hosts this page. If you allow it, Brolly shows the walk home when you open it away from your place. A link you share contains the place you picked.</p>
@@ -181,7 +182,7 @@ const fleet={};for(const k of ['SD','DD','BD'])fleet[k]=[busMesh(k,false),busMes
 const tiles=new Map(),tries={},home={id:-1,at:null,mesh:null};let news=0; // news: goes up when the scenery changes, so shadows are drawn again
 async function tile(k){
  const t={road:[],bld:[],mesh:null,tree:null,n:0,at:performance.now()};tiles.set(k,t);let b,none=!self.DecompressionStream; // none: the sea has no file. Anything else that fails is asked for again.
- try{const r=await fetch('map2/'+k+'.bin?v=fa4943ce',{signal:AbortSignal.timeout(2e4)});none||=r.status===404;if(!r.ok)throw Error();b=new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}catch{t.missing=true;const n=tries[k]=(tries[k]||0)+1;if(!none)setTimeout(()=>{if(tiles.get(k)===t)tiles.delete(k)},Math.min(3e4,5e3*n));return}delete tries[k];
+ try{const r=await fetch('map2/'+k+'.bin?v=35930f77',{signal:AbortSignal.timeout(2e4)});none||=r.status===404;if(!r.ok)throw Error();b=new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}catch{t.missing=true;const n=tries[k]=(tries[k]||0)+1;if(!none)setTimeout(()=>{if(tiles.get(k)===t)tiles.delete(k)},Math.min(3e4,5e3*n));return}delete tries[k];
  const [tx,ty]=k.split('_').map(Number),bx=t.x=tx*T-OX,by=t.y=ty*T-OY,m=new Mesh(),tr=[];let p=0;const u=()=>{let r=0,s=0,c;do{c=b[p++];r|=(c&127)<<s;s+=7}while(c&128);return r>>>0},g=()=>{const r=u();return r&1?-(r+1)/2:r/2},text=n=>new TextDecoder().decode(b.subarray(p,p+=n)),ring=()=>{const n=u(),o=[];let x=0,y=0;for(let i=0;i<n;i++){x+=g();y+=g();o.push([bx+x/4,by+y/4])}return o};
  for(let n=u();n--;)m.flat(ring(),0,3,0xd3d2c4);for(let n=u();n--;)m.flat(ring(),.14,5,0x6fa9b8);for(let n=u();n--;)m.flat(ring(),.07,3,0xa3bd84);
  for(let n=u();n--;){const r=ring();m.walls(r,2.9,3.3,0,0xe9f3ee);m.flat(r,3.3,4,0xf7fbf8)}
@@ -295,11 +296,11 @@ const Later=(()=>{
 })();
 if(typeof module!=='undefined')module.exports=Later;
 </script><script>// The sheltered walk from any building or spot, worked out on the device from net/ (net.py) and map/ (tiles.py).
-// Same rule as stops.py and Dry Run: the cheapest of length + 2 x open metres, 80 m a minute. Metres in SVY21.
+// Same rule as stops.py and Dry Run: the cheapest of length + 2 x open metres, 80 m a minute, starting up to 40 m past any wall of the building. Metres in SVY21.
 const Walk=(()=>{
 'use strict';
 const T=1000,U=10,LAM=2,FAR=600,KEEP=6,SP=80,E0=43498.6,N0=36803.8,CM=140000/480;
-const many=(n,f)=>{const o=[];for(let i=0;i<n;i++)o.push(f(i));return o},far=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],many=(n,f)=>{const o=[];for(let i=0;i<n;i++)o.push(f(i));return o},far=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 function reader(b){let p=0;const u=()=>{let r=0,k=1,c;do{c=b[p++];r+=(c&127)*k;k*=128}while(c&128);return r};return {u,g:()=>{const r=u();return r&1?-(r+1)/2:r/2},byte:()=>b[p++],text:n=>new TextDecoder().decode(b.subarray(p,p+=n)),rest:()=>b.subarray(p)}}
 // One tile of the walking network
 function net(b,k){
@@ -320,47 +321,51 @@ function cells(segs){const out=[];let at=0;for(const [a,b,l,o] of segs){const k=
 function flat(segs){const q=[[...segs[0][0],0],...segs.map(s=>[...s[1],+(s[3]>s[2]*.5)])].map(p=>[Math.round(p[0]*2),Math.round(p[1]*2),p[2]]),o=[q[0]];for(const c of q.slice(1)){const b=o.at(-1);if(c[0]===b[0]&&c[1]===b[1])continue;if(o.length>1&&b[2]===c[2]){const a=o.at(-2),n=Math.hypot(c[0]-a[0],c[1]-a[1]);if(n&&Math.abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))/n<1.2){o[o.length-1]=c;continue}}o.push(c)}return o.slice(1).reduce((f,b,i)=>f.concat(b[0]-o[i][0],b[1]-o[i][1],b[2]),o[0])}
 function heap(){const k=[],v=[];return {get n(){return k.length},push(a,b){let i=k.length;k.push(a);v.push(b);while(i){const j=i-1>>1;if(k[j]<=a)break;k[i]=k[j];v[i]=v[j];i=j}k[i]=a;v[i]=b},pop(){const r=[k[0],v[0]],a=k.pop(),b=v.pop(),n=k.length;if(n){let i=0;for(let j;(j=2*i+1)<n;i=j){if(j+1<n&&k[j+1]<k[j])j++;if(k[j]>=a)break;k[i]=k[j];v[i]=v[j]}k[i]=a;v[i]=b}return r}}}
 
-// Every walk from p over the loaded tiles. plain: only the rules stops.py knows, to compare with its walks.
-function find(tiles,covers,p,plain){
+// Every walk from p over the loaded tiles
+function find(tiles,covers,p){
  let N=0,M=0;for(const t of tiles.values()){t.base=N;N+=t.n;for(const [L] of t.kinds)M+=2*L.m}
  const X=new Float64Array(N),Y=new Float64Array(N),head=new Int32Array(N).fill(-1),nx=new Int32Array(M),to=new Int32Array(M),ln=new Float64Array(M),op=new Float64Array(M),priv=new Uint8Array(M),bits=new Uint8Array(M),has=new Uint8Array(N);let m=0;
  for(const t of tiles.values()){X.set(t.x,t.base);Y.set(t.y,t.base)}
  const id=(t,i)=>{if(i<t.n)return t.base+i;const [k,j]=t.away[i-t.n],q=tiles.get(k);return q?q.base+j:-1};
- for(const t of tiles.values())for(const [L,own,bit] of t.kinds){if(bit>1&&plain)continue; // 1 public, 2 private, 4 indoors
+ for(const t of tiles.values())for(const [L,own,bit] of t.kinds){ // 1 public, 2 private, 4 indoors
   for(let i=0;i<L.m;i++){const a=id(t,L.a[i]),b=id(t,L.b[i]);if(a<0||b<0)continue;const l=Math.max(.01,Math.hypot(X[a]-X[b],Y[a]-Y[b])),o=l*L.o[i]/255;has[a]|=bit;has[b]|=bit;for(const [u,v] of [[a,b],[b,a]]){to[m]=v;ln[m]=l;op[m]=o;priv[m]=own;bits[m]=bit;nx[m]=head[u];head[u]=m++}}}
  const at=i=>[X[i],Y[i]];
+ // The building p is in, and R: as far as its walls go, plus the 40 m a walk may cross to its first path
+ const own=[...covers.values()].flatMap(c=>c.bld).filter(s=>inside(p,s.r)),R=40+Math.max(0,...own.flatMap(s=>s.r.map(q=>far(q,p)))),close=(m,x0,x1,y0,y1)=>x0<p[0]+m&&x1>p[0]-m&&y0<p[1]+m&&y1>p[1]-m;
  // Lines nobody walks across, close to p
- const W=[];for(const t of tiles.values())t.walls.forEach((w,c)=>{if(c===2&&plain)return;for(const r of w)for(let i=1;i<r.length;i++){const a=r[i-1],b=r[i];if((a[0]!==b[0]||a[1]!==b[1])&&Math.min(a[0],b[0])<p[0]+210&&Math.max(a[0],b[0])>p[0]-210&&Math.min(a[1],b[1])<p[1]+210&&Math.max(a[1],b[1])>p[1]-210)W.push([a,b,c])}});
- const x=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),clear=q=>!W.some(([a,b])=>x(p,q,a)*x(p,q,b)<=0&&x(a,b,p)*x(a,b,q)<=0);
- // Open metres of a straight line from p: not in a building, not within 3 m of a shelter roof
- const C=[];for(const c of covers.values())for(const [L,g] of [[c.roof,3],[c.bld,0]])for(const s of L)if(s.x0<p[0]+155&&s.x1>p[0]-155&&s.y0<p[1]+155&&s.y1>p[1]-155)C.push([s,g]);
- const own=C.filter(([s,g])=>!g&&!plain&&inside(p,s.r)).map(c=>c[0]);
- function ray(q){const l=far(p,q),n=Math.max(1,Math.ceil(l)),near=C.filter(([s,g])=>s.x0<Math.max(p[0],q[0])+g&&s.x1>Math.min(p[0],q[0])-g&&s.y0<Math.max(p[1],q[1])+g&&s.y1>Math.min(p[1],q[1])-g);let o=0,out=0,shut=false;
-  for(let k=0;k<n;k++){const f=(k+.5)/n,z=[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f],on=near.filter(([s,g])=>z[0]>s.x0-g&&z[0]<s.x1+g&&z[1]>s.y0-g&&z[1]<s.y1+g&&(inside(z,s.r)||g&&rim(z,s.r)<=g));if(!on.length)o++;if(!on.some(c=>own.includes(c[0])))out++;if(on.some(([s])=>s.house&&!own.includes(s)))shut=true}
-  return {l,open:l*o/n,out:l*out/n,shut:shut||W.some(([a,b,c])=>c&&x(p,q,a)*x(p,q,b)<0&&x(a,b,p)*x(a,b,q)<0)}} // out: metres beyond the building p is in. shut: through someone else's house, a fence, or the edge of a private estate
+ const W=[];for(const t of tiles.values())t.walls.forEach((w,c)=>{for(const r of w)for(let i=1;i<r.length;i++){const a=r[i-1],b=r[i];if((a[0]!==b[0]||a[1]!==b[1])&&close(Math.max(210,R),Math.min(a[0],b[0]),Math.max(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[1],b[1])))W.push([a,b,c])}});
+ const x=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),clear=(s,q)=>!W.some(([a,b])=>x(s,q,a)*x(s,q,b)<=0&&x(a,b,s)*x(a,b,q)<=0);
+ // Where a walk to q leaves the building: the closest point of its walls, and the metres from there
+ const door=q=>{let d=far(p,q),e=p;if(own.length)d=1e9;for(const {r} of own){if(inside(q,r))return [0,q];for(let i=0,j=r.length-1;i<r.length;j=i++){const [m,t]=edge(q,r[j],r[i]);if(m<d){d=m;e=mix(r[j],r[i],t)}}}return [d,e]};
+ const leave=(q,e,out,l,o)=>{const a=far(p,e);return {out,e,len:a+l,open:o,segs:a>.5&&out>.5?[[p,e,a,0],[e,q,l,o]]:[[p,q,a+l,o]]}}; // covered up to the wall
+ const C=[];for(const c of covers.values())for(const [L,g] of [[c.roof,3],[c.bld,0]])for(const s of L)if(close(R+g,s.x0,s.x1,s.y0,s.y1))C.push([s,g]);
+ // A first step to q. Open metres: not in a building, not within 3 m of a shelter roof. shut: through someone else's house, a fence, or the edge of a private estate
+ function step(q){const [d,e]=door(q);if(d>40)return {out:d};const n=Math.max(1,Math.ceil(d)),near=C.filter(([s,g])=>s.x0<Math.max(e[0],q[0])+g&&s.x1>Math.min(e[0],q[0])-g&&s.y0<Math.max(e[1],q[1])+g&&s.y1>Math.min(e[1],q[1])-g);let o=0,shut=W.some(([a,b,c])=>c&&x(e,q,a)<0!==x(e,q,b)<0&&x(a,b,e)*x(a,b,q)<0);
+  for(let k=0;k<n;k++){const z=mix(e,q,(k+.5)/n),on=near.filter(([s,g])=>z[0]>s.x0-g&&z[0]<s.x1+g&&z[1]>s.y0-g&&z[1]<s.y1+g&&(inside(z,s.r)||g&&rim(z,s.r)<=g));if(!on.length)o++;if(on.some(([s])=>s.house&&!own.includes(s)))shut=true}
+  return {...leave(q,e,d,d,d*o/n),shut}}
  // Cheapest walk to every point. States 0 to N-1: still on private paths of the place it starts in. N to 2N-1: on public paths, for good.
  function reach(seeds,guess=0){const D=new Float64Array(2*N).fill(Infinity),from=new Int32Array(2*N),by=new Int32Array(2*N),h=heap();seeds.forEach((s,i)=>{const c=s.len+LAM*s.open,z=s.i+(street?N:0);if(c<D[z]){D[z]=c;from[z]=-1-i;h.push(c,z)}});
   while(h.n){const [d,s]=h.pop();if(d>D[s])continue;const out=s>=N;for(let e=head[out?s-N:s];e>=0;e=nx[e]){if(priv[e]&&out)continue;const z=to[e]+(priv[e]?0:N),c=d+ln[e]+LAM*op[e];if(c<D[z]){D[z]=c;from[z]=s;by[z]=e;h.push(c,z)}}}
   return (t,g)=>{let b=null;for(const [i,l,o] of g.to){const j=id(t,i);if(j<0)continue;for(const z of [j,j+N]){const c=D[z]+l+LAM*o;if(c<(b?.cost??Infinity))b={cost:c,z,l,o}}}if(!b)return null;const segs=[];let z=b.z,q=g.p,l=b.l,o=b.o;for(;;){const a=at(z%N);segs.push([a,q,l,o]);if(from[z]<0){segs.push(...[...seeds[-1-from[z]].segs].reverse());break}q=a;l=ln[by[z]];o=op[by[z]];z=from[z]}segs.reverse();return {guess,cost:b.cost,len:segs.reduce((s,q)=>s+q[2],0),open:segs.reduce((s,q)=>s+q[3],0),segs}}}
- const seed=(i,l,o,...via)=>({i,len:l,open:o,segs:via.length?via:[[p,at(i),l,o]]}),near=[];for(let i=0;i<N;i++)if(has[i]&&(!plain||has[i]&1)){const d=Math.hypot(X[i]-p[0],Y[i]-p[1]);if(d<=150)near.push([d,i])}near.sort((a,b)=>a[0]-b[0]);
+ const seed=(i,q,...more)=>({i,len:more.reduce((s,m)=>s+m[2],q.len),open:more.reduce((s,m)=>s+m[3],q.open),segs:[...q.segs,...more]}),near=[];for(let i=0;i<N;i++)if(has[i]){const d=Math.hypot(X[i]-p[0],Y[i]-p[1]);if(d<=Math.max(150,R))near.push([d,i])}near.sort((a,b)=>a[0]-b[0]);
  let first=[],rough=0,street=false;
- if(plain)first=near.filter(q=>q[0]<=40).map(([d,i])=>seed(i,d,ray(at(i)).open));
- else{ // Points and links up to 40 m from the building, or from p in the open
-  const R=40+Math.max(0,...own.flatMap(s=>s.r.map(q=>far(q,p)))),ways=[],mine=q=>own.some(s=>inside(q,s.r)); // corridors and links below ground count only inside the building, or where they come out
-  for(const [d,i] of near)if(d<=R&&(has[i]&3||mine(at(i))))ways.push([ray(at(i)),q=>[seed(i,q.l,q.open)],has[i]&1]);
-  for(let a=0;a<N;a++)if(has[a])for(let e=head[a];e>=0;e=nx[e]){const b=to[e];if(b<a||Math.min(X[a],X[b])>p[0]+R||Math.max(X[a],X[b])<p[0]-R||Math.min(Y[a],Y[b])>p[1]+R||Math.max(Y[a],Y[b])<p[1]-R)continue;const [d,t]=edge(p,at(a),at(b));if(d>R||t<=0||t>=1)continue;const f=[X[a]+(X[b]-X[a])*t,Y[a]+(Y[b]-Y[a])*t];if(bits[e]===4&&!mine(f))continue;const l=ln[e],o=op[e];
-   ways.push([ray(f),q=>[seed(a,q.l+t*l,q.open+t*o,[p,f,q.l,q.open],[f,at(a),t*l,t*o]),seed(b,q.l+(1-t)*l,q.open+(1-t)*o,[p,f,q.l,q.open],[f,at(b),(1-t)*l,(1-t)*o])],!priv[e]])}
+ { // Points and links up to 40 m from the building, or from p in the open
+  const ways=[],mine=q=>own.some(s=>inside(q,s.r)); // corridors and links below ground count only inside the building, or where they come out
+  for(const [d,i] of near)if(d<=R&&(has[i]&3||mine(at(i))))ways.push([step(at(i)),q=>[seed(i,q)],has[i]&1]);
+  for(let a=0;a<N;a++)if(has[a])for(let e=head[a];e>=0;e=nx[e]){const b=to[e];if(b<a||!close(R,Math.min(X[a],X[b]),Math.max(X[a],X[b]),Math.min(Y[a],Y[b]),Math.max(Y[a],Y[b])))continue;const [d,t]=edge(p,at(a),at(b));if(d>R||t<=0||t>=1)continue;const f=mix(at(a),at(b),t);if(bits[e]===4&&!mine(f))continue;const l=ln[e],o=op[e];
+   ways.push([step(f),q=>[seed(a,q,[f,at(a),t*l,t*o]),seed(b,q,[f,at(b),(1-t)*l,(1-t)*o])],!priv[e]])}
   let use=ways.filter(w=>w[0].out<=40);const free=use.filter(w=>!w[0].shut);if(free.length)use=free;else rough=1;
   street=!own.length&&use.some(w=>w[2]);if(street)use=use.filter(w=>w[2]); // someone on a public path does not walk through a private estate
   first=use.flatMap(w=>w[1](w[0]))}
- if(!first.length){rough=plain?0:1;let b=[1e9,-1];for(let i=0;i<N;i++)if(has[i]&1){const d=Math.hypot(X[i]-p[0],Y[i]-p[1]);if(d<b[0])b=[d,i]}if(b[1]>=0)first=[seed(b[1],b[0],ray(at(b[1])).open)]}
+ // Estates whose own paths are not mapped: an uncovered link to a path 40 to 150 m past the wall, 1.3 times the straight line, where nothing is in the way: the closest free one in each of eight directions and five rings
+ const gap=q=>{const [d,e]=door(q);return leave(q,e,d,1.3*d,1.3*d)};
+ const cnt={},link=[];for(const [i,g] of near.filter(([d,i])=>d<=150&&has[i]&3).map(([,i])=>[i,gap(at(i))]).filter(([,g])=>g.out>40).sort((a,b)=>a[1].len-b[1].len)){const s=Math.floor((Math.atan2(Y[i]-p[1],X[i]-p[0])+Math.PI)/(Math.PI/4))*9+[60,80,100,125].filter(r=>g.out>r).length;if((cnt[s]||0)>=4)continue;cnt[s]=(cnt[s]||0)+1;if(clear(g.e,at(i)))cnt[s]=4,link.push(seed(i,g))}
+ if(!first.length&&!link.length){rough=1;let b=[1e9,-1];for(let i=0;i<N;i++)if(has[i]&1){const d=Math.hypot(X[i]-p[0],Y[i]-p[1]);if(d<b[0])b=[d,i]}if(b[1]>=0)first=[seed(b[1],gap(at(b[1])))]} // the closest path, whatever is in between
  const walk=reach(first,rough);
- // Estates whose own paths are not mapped: an uncovered link to a path 40 to 150 m away, 1.3 times the straight line, where nothing is in the way
- const guessed=(q,d)=>1.3*(own.length?ray(q).out:d),cnt={},link=[];for(const [d,i] of near){if(d<=40||!(has[i]&3))continue;const s=Math.floor((Math.atan2(Y[i]-p[1],X[i]-p[0])+Math.PI)/(Math.PI/4));if((cnt[s]||0)>=3)continue;cnt[s]=(cnt[s]||0)+1;if(clear(at(i)))link.push(seed(i,1.3*d,guessed(at(i),d)))}
  const guess=reach(link,1),shorter=(a,b)=>b.len<a.len*.8&&a.len-b.len>=60,got=[];
  for(const t of tiles.values())for(const g of t.stops){if(far(g.p,p)>FAR)continue;let a=walk(t,g),b=guess(t,g),r=a;if(b&&(!a||shorter(a,b)&&!(b.cost>a.cost&&a.len<=FAR)))r=b;if(r&&r.len>FAR)r=null;
-  const d=1.3*far(g.p,p);if(d<=260&&d>5&&(!r||r.len>d*1.55)&&clear(g.p)){const o=guessed(g.p,d/1.3),c=d+LAM*o;if(!r||r.cost>=c)r={cost:c,len:d,open:o,segs:[[p,g.p,d,o]],guess:1}}if(r)got.push({...r,g})}
- let train=null,alt=null;for(const t of tiles.values())for(const g of t.exits){const a=walk(t,g),b=guess(t,g);if(a&&a.cost<(train?.cost??Infinity))train={...a,g};if(b&&b.cost<(alt?.cost??Infinity))alt={...b,g};if(own.length&&far(g.p,p)<400){const q=ray(g.p),c=q.l+LAM*q.open;if(q.out<=20&&!q.shut&&c<(train?.cost??Infinity))train={cost:c,len:q.l,open:q.open,segs:[[p,g.p,q.l,q.open]],g}}} // an exit in or beside the building
+  if(far(g.p,p)<=200){const k=gap(g.p),c=k.len+LAM*k.open;if(k.len>5&&(!r||r.len>k.len*1.55&&r.cost>=c)&&clear(k.e,mix(k.e,g.p,Math.max(0,1-3/Math.max(k.out,.01)))))r={...k,cost:c,guess:1}}if(r)got.push({...r,g})} // a stop's point can lie just past the middle of its own road, so the last 3 m do not count
+ let train=null,alt=null;for(const t of tiles.values())for(const g of t.exits){const a=walk(t,g),b=guess(t,g);if(a&&a.cost<(train?.cost??Infinity))train={...a,g};if(b&&b.cost<(alt?.cost??Infinity))alt={...b,g};if(own.length&&far(g.p,p)<400){const q=step(g.p),c=q.len+LAM*q.open;if(q.out<=20&&!q.shut&&c<(train?.cost??Infinity))train={...q,cost:c,g}}} // an exit in or beside the building
  if(alt&&(!train||shorter(train,alt)&&alt.cost<train.cost))train=alt;
  const tidy=w=>({len:Math.round(w.len),open:Math.round(w.open),cells:cells(w.segs),guess:w.guess||0,line:flat(w.segs)}),keep=[],seen=new Set();
  got.sort((a,b)=>a.cost-b.cost);for(const w of got){const fresh=w.g.info[3].flatMap((s,i)=>w.g.info[6][i]==='2'?[s+'/0',s+'/1']:[s+'/'+w.g.info[6][i]]).filter(s=>!seen.has(s));if(keep.length<KEEP&&(keep.length<2||fresh.length)){keep.push({code:w.g.code,info:w.g.info.slice(0,6),...tidy(w)});fresh.forEach(s=>seen.add(s))}}
@@ -368,7 +373,7 @@ function find(tiles,covers,p,plain){
 // The building at p, or what is closest
 function where(covers,p){let b=null,n=null;for(const c of covers.values())for(const s of c.bld){if(s.x0>p[0]+80||s.x1<p[0]-80||s.y0>p[1]+80||s.y1<p[1]-80)continue;const d=inside(p,s.r)?0:rim(p,s.r),k=d*1e6+(s.x1-s.x0)*(s.y1-s.y0);if(d<=15&&k<(b?.k??Infinity))b={k,d,s};if(s.name&&d<=80&&d<(n?.d??Infinity))n={d,s}}return {id:b?b.s.id:-1,name:b?.s.name||(n?'Near '+n.s.name:'')}}
 const got=new Map(),unzip=async r=>new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-function tile(dir,k,f){const u=(dir==='map'?'map2':dir)+'/'+k+'.bin?v=fa4943ce';if(!got.has(u)){const t=fetch(u,{signal:AbortSignal.timeout(2e4)}).then(async r=>{if(r.status===404)return null;if(!r.ok)throw Error();return f(await unzip(r),k)});t.catch(()=>got.delete(u));got.set(u,t)}return got.get(u)} // 404: the sea has no file
+function tile(dir,k,f){const u=(dir==='map'?'map2':dir)+'/'+k+'.bin?v=35930f77';if(!got.has(u)){const t=fetch(u,{signal:AbortSignal.timeout(2e4)}).then(async r=>{if(r.status===404)return null;if(!r.ok)throw Error();return f(await unzip(r),k)});t.catch(()=>got.delete(u));got.set(u,t)}return got.get(u)} // 404: the sea has no file
 async function around(dir,p,R,f){const o=new Map(),ks=[];for(let x=Math.floor((p[0]-R)/T);x<=Math.floor((p[0]+R)/T);x++)for(let y=Math.floor((p[1]-R)/T);y<=Math.floor((p[1]+R)/T);y++)if(Math.hypot(Math.max(x*T-p[0],0,p[0]-x*T-T),Math.max(y*T-p[1],0,p[1]-y*T-T))<=R)ks.push(x+'_'+y);(await Promise.all(ks.map(k=>tile(dir,k,f)))).forEach((t,i)=>t&&o.set(ks[i],t));return o}
 // A better walk is never longer than the cost of the best one found, so the search can stop there. Past 3.3 km there is no train walk.
 async function from(p,near=(R,dir)=>around(dir,p,R,dir==='net'?net:cover)){const covers=await near(160,'map');let r;for(const R of [800,1500,2400,3300]){r=find(await near(R,'net'),covers,p);if(r.train&&r.train.cost<=R)break}got.clear();if(r.train&&r.train.len>3300)r.train=null;return r}
@@ -376,7 +381,7 @@ return {net,cover,find,from,where:async p=>where(await around('map',p,80,cover),
 })();
 </script><script>(()=>{
 'use strict';
-const $=i=>document.getElementById(i),WAITS=[0,5,10,15,20,25,30],LOW=.04,HIGH=.5,LOW_HOME=.05,LATE=15,DIRS=['out','bus','home'],VER='42b9e361'; // LOW: no umbrella up to here. LOW_HOME: the same for the walk home later. VER changes with the walk data
+const $=i=>document.getElementById(i),WAITS=[0,5,10,15,20,25,30],LOW=.04,HIGH=.5,LOW_HOME=.05,LATE=15,DIRS=['out','bus','home'],VER='d393462b'; // LOW: no umbrella up to here. LOW_HOME: the same for the walk home later. VER changes with the walk data
 const store={get(k){try{return JSON.parse(localStorage.getItem('brolly-'+k))}catch{return null}},set(k,v){try{localStorage.setItem('brolly-'+k,JSON.stringify(v))}catch{}}};
 const sgt=t=>new Date(t+288e5).toISOString().slice(11,16),day=t=>new Date(t+288e5).toISOString().slice(0,10);
 let data=null,dataP=null,me=null,dir=DIRS.includes(store.get('dir'))?store.get('dir'):'out',wait=0,bus=null,arr=null,pick=null,busBad='',shown={wait:0,buses:[]},framed='',busId=0,radar=null,bad='',busy=0;
@@ -566,7 +571,7 @@ function draw(){
 const state=p=>p<=LOW?'dry':p<=HIGH?'maybe':'wet',word={dry:'Dry',maybe:'Maybe',wet:'Rain'},title={dry:'No umbrella needed',maybe:'Bring one, just in case',wet:'Take an umbrella',later:'Dry now, bring one for later'};
 const mins=m=>Math.max(1,Math.round(m/80)),cover=w=>(w.open<5?'all under cover':w.open>w.len*.9?'none of it covered':w.open<40?'under 1 min of it uncovered':'about '+mins(w.open)+' min of it uncovered')+'.'+(w.guess?' Part of the path is not mapped, so this route is a rough guess.':'');
 const room={SEA:'seats free',SDA:'standing room',LSD:'nearly full'};
-const pct=p=>Math.max(5,Math.round(p*20)*5)+'%',drier=(ps,i)=>ps[i]>LOW?ps.findIndex((p,k)=>k>i&&p<=ps[i]/2):-1,odd=p=>p<=LOW?'under 5%':'about '+pct(p),likely=p=>(p<=LOW?'Under 5%':'About '+pct(p))+' chance of rain on the open part of the walk.';
+const pct=p=>Math.max(5,Math.round(p*20)*5)+'%',drier=(ps,i)=>ps[i]>LOW?ps.findIndex((p,k)=>k>i&&p<=ps[i]/2):-1,odd=p=>p<=LOW?'under 5%':'about '+pct(p),likely=(p,w)=>p?(p<=LOW?'Under 5%':'About '+pct(p))+' chance of rain on the open part of the walk.':w.open<5?'You stay under cover all the way.':'Almost all of this walk is under cover.'; // the chance is 0 only when no open part is 5 m or longer
 // The headline covers the walk home too, when this walk is dry
 const whole=(s,L)=>s==='dry'&&L&&L.p>LOW_HOME?'later':s,home=(s,L)=>s==='dry'&&L&&L.p>LOW_HOME?' About '+pct(L.p)+' on the way home at '+clock(L.m)+'.':'';
 function options(items){ // one row per bus
@@ -588,7 +593,7 @@ function render(){
  if(!code&&!me.exit&&!loading){$('leave').hidden=$('later').hidden=$('homebox').hidden=true;delete document.body.dataset.s;put('age','');put('walk','');const lost=bus?.slug!==me.slug;put('say',lost?'No answer right now':dir==='home'?'No stop or station close by':'No station close by');put('why',lost?busBad+' Check your connection.':'No MRT or LRT station within a 3 km walk of '+me.name+(bus.at?'. Try the bus.':', and no bus stop within 600 m.'));return}
  if(!ok){say('','',walk);return}
  const ps=WAITS.map(w=>Nowcast.odds(radar.g,radar.o,radar.d,W,w,age,dir==='home',radar.gap,T?.in)),s=ps.map(state),i=WAITS.indexOf(wait),later=drier(ps,i);
- say(whole(s[i],L),likely(ps[i])+home(s[i],L)+(later>0?' '+(dir==='home'?'Start at ':'Leave at ')+at(WAITS[later])+' and it drops to '+odd(ps[later])+'.':''),walk);
+ say(whole(s[i],L),likely(ps[i],W)+home(s[i],L)+(later>0?' '+(dir==='home'?'Start at ':'Leave at ')+at(WAITS[later])+' and it drops to '+odd(ps[later])+'.':''),walk);
  put('leaveLabel',dir==='home'?'Chance of rain if you start walking at':'Chance of rain if you leave at');const box=$('slots');if(!box.children.length)box.append(...WAITS.map(w=>{const b=document.createElement('button');b.append(document.createElement('span'),document.createElement('b'));b.onclick=()=>{wait=w;show()};return b}));
  [...box.children].forEach((b,k)=>{const [t,p]=b.children,v=[k?at(WAITS[k]):'Now',s[k]==='dry'?'Dry':pct(ps[k])];if(t.textContent!==v[0])t.textContent=v[0];if(p.textContent!==v[1])p.textContent=v[1];b.dataset.s=s[k];b.setAttribute('aria-pressed',k===i)})
 }
